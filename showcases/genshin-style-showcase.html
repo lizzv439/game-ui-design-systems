@@ -1,0 +1,4771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>原神风格主题 — Genshin Impact Style Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM TOKENS (Mapped 1:1 from DESIGN-genshin.md YAML Frontmatter)
+       ========================================================================== */
+    :root {
+      /* Brand Gold & Celestial Glow */
+      --color-gold-primary: #d3bc8e;
+      --color-gold-hover: #dcc9a5;
+      --color-gold-pressed: #bb9b6c;
+      --color-gold-soft: #e7d8b3;
+      --color-gold-warm: #cca574;
+      --color-gold-dark: #997754;
+      --color-gold-tint: rgba(211, 188, 142, 0.16);
+      --color-glow-cyan: #69e0ff;
+      --color-glow-cyan-soft: rgba(105, 224, 255, 0.22);
+
+      /* Parchment & Light Surfaces */
+      --color-canvas-parchment: #ece5d8;
+      --color-surface-ivory: #f4efe8;
+      --color-surface-cream: #f0eae0;
+      --color-surface-paper-clean: #fafafa;
+      --color-canvas-light-neutral: #f0f0f0;
+      --color-border-parchment: #dbd1bf;
+      --color-border-parchment-strong: #cbbda7;
+
+      /* Twilight Slate & Glass Dark Surfaces */
+      --color-canvas-slate-deep: #2c323d;
+      --color-surface-slate: #3b4354;
+      --color-surface-slate-elevated: #4a5366;
+      --color-surface-slate-muted: #586172;
+      --color-surface-charcoal: #393b40;
+      --color-surface-shadow-dark: #313743;
+      --color-surface-footer: #121212;
+      --color-surface-glass-nav: rgba(17, 17, 17, 0.75);
+      --color-surface-glass-nav-scrolled: rgba(17, 17, 17, 0.88);
+      --color-surface-glass-dark: rgba(18, 18, 18, 0.8);
+      --color-surface-glass-light: rgba(255, 255, 255, 0.12);
+
+      /* Text Inks & Hairlines */
+      --color-ink-slate: #3b4255;
+      --color-ink-deep: #24333c;
+      --color-ink-muted: #6b655c;
+      --color-on-dark: #ffffff;
+      --color-on-dark-warm: #ece5d8;
+      --color-body-dark: rgba(255, 255, 255, 0.85);
+      --color-muted-dark: rgba(255, 255, 255, 0.65);
+      --color-hairline-dark: rgba(255, 255, 255, 0.12);
+      --color-hairline-gold: rgba(211, 188, 142, 0.45);
+
+      /* Optional Categorical & Semantic Accents */
+      --color-accent-coral: #ff6640;
+      --color-accent-azure: #00c0ff;
+      --color-accent-mint: #33d7a0;
+      --color-accent-violet: #cc80ff;
+      --color-accent-meadow: #90cc00;
+      --color-accent-ice: #7af2f2;
+      --color-accent-amber: #ffb00d;
+
+      /* Typography Families (Open-Source Substitutes per Spec) */
+      --font-display: 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --font-body: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --font-serif-accent: 'Cinzel', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+      /* Border Radii */
+      --rounded-none: 0px;
+      --rounded-sm: 4px;
+      --rounded-md: 8px;
+      --rounded-lg: 16px;
+      --rounded-xl: 20px;
+      --rounded-full: 9999px;
+
+      /* Spacing Scale (8px base + 4px fine) */
+      --space-xxs: 4px;
+      --space-xs: 8px;
+      --space-sm: 12px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-xxl: 48px;
+      --space-section: 88px;
+
+      /* Elevation & Lighting */
+      --shadow-level-2: inset 1px 1px 2px rgba(255, 255, 255, 0.1), 0 8px 16px rgba(0, 0, 0, 0.25);
+      --shadow-level-3: inset 1px 1px 2px rgba(255, 255, 255, 0.14), 0 4px 14px rgba(0, 0, 0, 0.32);
+      --shadow-level-4: inset 1px 1px 2px rgba(255, 255, 255, 0.1), 0 12px 28px rgba(0, 0, 0, 0.45);
+      --shadow-nav: 0 3px 7px rgba(0, 0, 0, 0.35);
+      --glow-cyan-text: 0 0 10px #69e0ff, 0 0 20px rgba(105, 224, 255, 0.65);
+
+      /* Layout Metrics */
+      --nav-height: 66px;
+      --container-max: 1280px;
+      --ease-refined: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE HYGIENE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--color-canvas-slate-deep);
+      color: var(--color-on-dark-warm);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-size: 15px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      background-color: var(--color-canvas-slate-deep);
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      margin: 0;
+      font-family: var(--font-display);
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--color-gold-primary);
+      outline-offset: 2px;
+    }
+
+    code.token-chip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: var(--rounded-sm);
+      background: rgba(211, 188, 142, 0.14);
+      border: 1px solid rgba(211, 188, 142, 0.28);
+      color: var(--color-gold-soft);
+      white-space: nowrap;
+    }
+
+    .surface-parchment code.token-chip,
+    .panel-parchment code.token-chip,
+    .mode-parchment code.token-chip {
+      background: rgba(59, 66, 85, 0.1);
+      border-color: var(--color-border-parchment-strong);
+      color: var(--color-ink-slate);
+      font-weight: 500;
+    }
+
+    /* Styled scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--color-canvas-slate-deep);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--color-surface-slate-muted);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--color-canvas-slate-deep);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--color-gold-dark);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--space-xl);
+    }
+
+    /* ==========================================================================
+       3. ORNAMENTAL MICRO-MOTIFS (Diamond Divider, Inset Frame, Star Points)
+       ========================================================================== */
+    .divider-diamond {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      margin: var(--space-lg) 0;
+    }
+
+    .divider-diamond .line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-hairline-gold), var(--color-hairline-gold));
+    }
+
+    .divider-diamond .line.right {
+      background: linear-gradient(90deg, var(--color-hairline-gold), var(--color-hairline-gold), transparent);
+    }
+
+    .divider-diamond .dot {
+      width: 4px;
+      height: 4px;
+      border-radius: var(--rounded-full);
+      background: var(--color-gold-primary);
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+
+    .divider-diamond .diamond {
+      width: 7px;
+      height: 7px;
+      background: var(--color-gold-primary);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+      box-shadow: 0 0 8px rgba(211, 188, 142, 0.45);
+    }
+
+    .divider-diamond.on-light .line {
+      background: linear-gradient(90deg, transparent, var(--color-border-parchment-strong), var(--color-gold-dark));
+      opacity: 0.65;
+    }
+    .divider-diamond.on-light .line.right {
+      background: linear-gradient(90deg, var(--color-gold-dark), var(--color-border-parchment-strong), transparent);
+      opacity: 0.65;
+    }
+    .divider-diamond.on-light .diamond {
+      background: var(--color-gold-dark);
+      box-shadow: none;
+    }
+    .divider-diamond.on-light .dot {
+      background: var(--color-gold-dark);
+    }
+
+    /* Double Inset Framed Container (5px inset gold hairline + 4 micro corner diamonds) */
+    .inset-framed {
+      position: relative;
+      border-radius: var(--rounded-lg);
+    }
+
+    .inset-framed::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--color-hairline-gold);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .inset-framed.on-light::before {
+      border-color: var(--color-border-parchment-strong);
+    }
+
+    .corner-ornaments {
+      position: absolute;
+      inset: 9px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .corner-ornaments span {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: var(--color-gold-primary);
+      transform: rotate(45deg);
+      opacity: 0.75;
+    }
+
+    .inset-framed.on-light .corner-ornaments span {
+      background: var(--color-gold-dark);
+      opacity: 0.55;
+    }
+
+    .corner-ornaments span:nth-child(1) { top: 0; left: 0; }
+    .corner-ornaments span:nth-child(2) { top: 0; right: 0; }
+    .corner-ornaments span:nth-child(3) { bottom: 0; left: 0; }
+    .corner-ornaments span:nth-child(4) { bottom: 0; right: 0; }
+
+    /* Section Header Pattern */
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto var(--space-xxl);
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-gold-primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .surface-parchment .section-eyebrow {
+      color: var(--color-gold-dark);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.03em;
+      color: var(--color-on-dark);
+      margin-bottom: var(--space-sm);
+    }
+
+    .surface-parchment .section-title {
+      color: var(--color-ink-slate);
+    }
+
+    .section-desc {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--color-muted-dark);
+    }
+
+    .surface-parchment .section-desc {
+      color: var(--color-ink-muted);
+    }
+
+    .section-header .divider-diamond {
+      max-width: 320px;
+      margin: var(--space-md) auto 0;
+    }
+
+    /* ==========================================================================
+       4. BUTTON PRIMITIVES (Strict Spec Mapping & Hygiene)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid transparent;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-display);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      position: relative;
+      transition: background-color 180ms var(--ease-refined),
+                  border-color 180ms var(--ease-refined),
+                  color 180ms var(--ease-refined),
+                  transform 180ms var(--ease-refined),
+                  box-shadow 180ms var(--ease-refined);
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Optional circular pill emblem inside primary buttons */
+    .pill-emblem {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--rounded-full);
+      font-size: 11px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* button-primary-dark */
+    .btn-primary-dark {
+      background-color: var(--color-surface-charcoal);
+      color: var(--color-gold-primary);
+      font-size: 16px;
+      padding: 12px 28px;
+      height: 46px;
+      box-shadow: inset 0 0 0 1px var(--color-hairline-gold), 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    .btn-primary-dark .pill-emblem {
+      background: rgba(211, 188, 142, 0.16);
+      border: 1px solid var(--color-hairline-gold);
+      color: var(--color-gold-primary);
+    }
+
+    /* button-primary-light */
+    .btn-primary-light {
+      background-color: var(--color-canvas-parchment);
+      color: var(--color-ink-slate);
+      font-size: 16px;
+      padding: 12px 28px;
+      height: 46px;
+      box-shadow: inset 0 0 0 1px var(--color-border-parchment-strong), 0 6px 14px rgba(0, 0, 0, 0.22);
+    }
+    .btn-primary-light .pill-emblem {
+      background: var(--color-surface-charcoal);
+      color: var(--color-gold-primary);
+      border: 1px solid var(--color-gold-dark);
+    }
+
+    /* button-gold-filled */
+    .btn-gold-filled {
+      background-color: var(--color-gold-primary);
+      color: var(--color-ink-deep);
+      font-size: 16px;
+      padding: 12px 28px;
+      height: 46px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    }
+    .btn-gold-filled .pill-emblem {
+      background: var(--color-ink-deep);
+      color: var(--color-gold-soft);
+    }
+    .btn-gold-filled:active {
+      background-color: var(--color-gold-pressed);
+    }
+
+    /* button-slate-pill */
+    .btn-slate-pill {
+      background: linear-gradient(180deg, var(--color-surface-slate-elevated), var(--color-surface-slate));
+      color: var(--color-on-dark-warm);
+      border: 1.5px solid var(--color-gold-primary);
+      font-size: 14px;
+      padding: 10px 24px;
+      height: 42px;
+      box-shadow: var(--shadow-level-2);
+    }
+
+    /* button-glass */
+    .btn-glass {
+      background-color: var(--color-surface-glass-light);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: var(--color-on-dark);
+      font-size: 14px;
+      padding: 10px 24px;
+      height: 44px;
+      box-shadow: var(--shadow-level-3);
+    }
+
+    /* button-outline-gold */
+    .btn-outline-gold {
+      background-color: transparent;
+      border: 1px solid var(--color-gold-primary);
+      color: var(--color-gold-primary);
+      font-size: 14px;
+      padding: 10px 24px;
+      height: 42px;
+    }
+
+    /* Circular Icon Button / Link (strict hygiene) */
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--color-hairline-gold);
+      background: rgba(59, 67, 84, 0.65);
+      color: var(--color-on-dark-warm);
+      cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    @media (any-hover: hover) {
+      .btn-primary-dark:hover {
+        background-color: #464950;
+        transform: translateY(-1px);
+        box-shadow: inset 0 0 0 1px var(--color-gold-primary), 0 8px 18px rgba(0, 0, 0, 0.28);
+      }
+      .btn-primary-light:hover {
+        background-color: var(--color-surface-ivory);
+        transform: translateY(-1px);
+        box-shadow: inset 0 0 0 1px var(--color-gold-primary), 0 8px 18px rgba(0, 0, 0, 0.28);
+      }
+      .btn-gold-filled:hover {
+        background-color: var(--color-gold-hover);
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(211, 188, 142, 0.28);
+      }
+      .btn-slate-pill:hover {
+        border-color: var(--color-gold-soft);
+        transform: translateY(-1px);
+        box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.16), 0 10px 20px rgba(0, 0, 0, 0.32);
+      }
+      .btn-glass:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 255, 255, 0.48);
+        transform: translateY(-1px);
+      }
+      .btn-outline-gold:hover {
+        background-color: var(--color-gold-tint);
+        color: var(--color-gold-soft);
+        transform: translateY(-1px);
+      }
+      .icon-btn:hover {
+        background: var(--color-gold-tint);
+        border-color: var(--color-gold-primary);
+        color: var(--color-gold-soft);
+        transform: translateY(-1px);
+      }
+    }
+
+    /* ==========================================================================
+       5. PRIMARY NAVIGATION (primary-nav) & MOBILE DRAWER (mobile-nav-drawer)
+       ========================================================================== */
+    .primary-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background-color: var(--color-surface-glass-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-nav);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 1000;
+      transition: background-color 240ms ease;
+    }
+
+    .primary-nav.scrolled {
+      background-color: var(--color-surface-glass-nav-scrolled);
+    }
+
+    .primary-nav-inner {
+      height: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--space-xl);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+
+    .primary-nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--color-on-dark);
+      flex-shrink: 0;
+    }
+
+    .brand-emblem {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--color-hairline-gold);
+      background: radial-gradient(circle at 30% 30%, rgba(211, 188, 142, 0.26), rgba(59, 67, 84, 0.65));
+      color: var(--color-gold-soft);
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--color-on-dark);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--color-gold-primary);
+      text-transform: uppercase;
+    }
+
+    .primary-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+    }
+
+    .primary-nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 0 16px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      transition: color 180ms ease, text-shadow 180ms ease;
+    }
+
+    .primary-nav-link::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16px;
+      right: 16px;
+      height: 3px;
+      background: var(--color-glow-cyan);
+      box-shadow: 0 0 10px var(--color-glow-cyan);
+      opacity: 0;
+      transform: scaleX(0.3);
+      transition: opacity 200ms var(--ease-refined), transform 200ms var(--ease-refined);
+    }
+
+    .primary-nav-link.active {
+      color: var(--color-on-dark);
+      text-shadow: var(--glow-cyan-text);
+    }
+
+    .primary-nav-link.active::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    @media (any-hover: hover) {
+      .primary-nav-link:hover {
+        color: var(--color-on-dark);
+        text-shadow: var(--glow-cyan-text);
+      }
+      .primary-nav-link:hover::after {
+        opacity: 0.85;
+        transform: scaleX(1);
+      }
+    }
+
+    .primary-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .nav-export-btn {
+      height: 38px;
+      padding: 0 18px;
+      font-size: 13px;
+    }
+
+    .nav-export-btn .btn-label-short {
+      display: none;
+    }
+
+    .nav-menu-toggle {
+      display: none;
+    }
+
+    /* Mobile Drawer (mobile-nav-drawer) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 15, 20, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 220ms ease, visibility 220ms ease;
+      z-index: 1100;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-nav-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 86vw);
+      background-color: var(--color-canvas-slate-deep);
+      color: var(--color-on-dark-warm);
+      padding: var(--space-lg);
+      border-left: 1px solid var(--color-hairline-gold);
+      box-shadow: -12px 0 32px rgba(0, 0, 0, 0.45);
+      transform: translateX(100%);
+      transition: transform 260ms var(--ease-refined);
+      z-index: 1110;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mobile-nav-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--color-hairline-dark);
+    }
+
+    .drawer-nav-list {
+      display: flex;
+      flex-direction: column;
+      margin-top: var(--space-sm);
+      flex: 1;
+    }
+
+    .drawer-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 52px;
+      padding: 0 8px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--color-on-dark-warm);
+      text-decoration: none;
+      border-bottom: 1px solid var(--color-hairline-dark);
+      transition: color 180ms ease, padding-left 180ms ease;
+    }
+
+    .drawer-nav-item .star-ind {
+      font-size: 12px;
+      color: var(--color-gold-primary);
+      opacity: 0;
+      transition: opacity 180ms ease;
+    }
+
+    .drawer-nav-item.active {
+      color: var(--color-gold-primary);
+    }
+
+    .drawer-nav-item.active .star-ind {
+      opacity: 1;
+    }
+
+    .drawer-footer {
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* ==========================================================================
+       6. VERTICAL DIAMOND ANCHOR RAIL (rail-diamond-node)
+       ========================================================================== */
+    .diamond-rail {
+      position: fixed;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      padding: 14px 6px;
+    }
+
+    .diamond-rail::before {
+      content: "";
+      position: absolute;
+      top: 14px;
+      bottom: 14px;
+      width: 2px;
+      background: rgba(211, 188, 142, 0.25);
+      pointer-events: none;
+    }
+
+    .rail-node-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      width: 22px;
+      height: 22px;
+      cursor: pointer;
+    }
+
+    .rail-node-core {
+      width: 8px;
+      height: 8px;
+      background: var(--color-on-dark);
+      transform: rotate(45deg) scale(0.45);
+      transition: transform 220ms var(--ease-refined), background-color 220ms ease, box-shadow 220ms ease;
+      border-radius: var(--rounded-none);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+    }
+
+    .rail-node-ring {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border: 1px solid var(--color-gold-primary);
+      transform: rotate(45deg) scale(0.6);
+      opacity: 0;
+      transition: transform 220ms var(--ease-refined), opacity 220ms ease;
+    }
+
+    .rail-node-link.active .rail-node-core {
+      background: var(--color-gold-soft);
+      transform: rotate(45deg) scale(1);
+      box-shadow: 0 0 10px rgba(211, 188, 142, 0.65);
+    }
+
+    .rail-node-link.active .rail-node-ring {
+      opacity: 1;
+      transform: rotate(45deg) scale(1.15);
+    }
+
+    .rail-node-tooltip {
+      position: absolute;
+      right: 28px;
+      padding: 4px 10px;
+      border-radius: var(--rounded-sm);
+      background: rgba(18, 18, 18, 0.88);
+      border: 1px solid var(--color-hairline-gold);
+      color: var(--color-on-dark-warm);
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(6px);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    @media (any-hover: hover) {
+      .rail-node-link:hover .rail-node-core {
+        transform: rotate(45deg) scale(0.85);
+        background: var(--color-glow-cyan);
+      }
+      .rail-node-link:hover .rail-node-tooltip {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* ==========================================================================
+       7. HERO SECTION (Twilight Slate Atmosphere + Interactive Live Specimen)
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      padding: calc(var(--nav-height) + 64px) 0 88px;
+      background:
+        radial-gradient(ellipse 80% 55% at 75% 15%, rgba(105, 224, 255, 0.09), transparent 60%),
+        radial-gradient(ellipse 65% 60% at 15% 85%, rgba(211, 188, 142, 0.12), transparent 65%),
+        linear-gradient(165deg, #252b35 0%, var(--color-canvas-slate-deep) 48%, #323947 100%);
+      overflow: hidden;
+    }
+
+    .hero-watermark {
+      position: absolute;
+      right: -80px;
+      top: 40px;
+      width: 680px;
+      height: 680px;
+      pointer-events: none;
+      opacity: 0.055;
+      z-index: 0;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xxl);
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: var(--rounded-full);
+      background: var(--color-gold-tint);
+      border: 1px solid var(--color-hairline-gold);
+      color: var(--color-gold-soft);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      margin-bottom: var(--space-lg);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+      color: var(--color-on-dark);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-title .gold-accent {
+      color: var(--color-gold-soft);
+    }
+
+    .hero-serif-tagline {
+      font-family: var(--font-serif-accent);
+      font-size: 14px;
+      letter-spacing: 0.22em;
+      color: var(--color-gold-primary);
+      text-transform: uppercase;
+      margin-bottom: var(--space-md);
+      display: block;
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--color-body-dark);
+      max-width: 560px;
+      margin-bottom: var(--space-xl);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    /* Three Tonal Anchors Bar */
+    .anchor-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--color-hairline-dark);
+    }
+
+    .anchor-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--rounded-md);
+      background: rgba(59, 67, 84, 0.55);
+      border: 1px solid var(--color-hairline-dark);
+    }
+
+    .anchor-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .anchor-meta {
+      min-width: 0;
+    }
+
+    .anchor-name {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-on-dark-warm);
+      line-height: 1.25;
+    }
+
+    .anchor-hex {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-muted-dark);
+    }
+
+    /* Interactive Hero Specimen Card */
+    .hero-specimen-shell {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .polarity-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: var(--rounded-full);
+      background: rgba(18, 18, 18, 0.45);
+      border: 1px solid var(--color-hairline-dark);
+      backdrop-filter: blur(12px);
+    }
+
+    .polarity-label {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--color-muted-dark);
+      padding-left: 8px;
+    }
+
+    .polarity-btns {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .filter-capsule {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 8px 18px;
+      border-radius: var(--rounded-full);
+      border: 1px solid transparent;
+      background-color: var(--color-surface-slate);
+      color: var(--color-on-dark-warm);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+
+    .filter-capsule.sm {
+      height: 30px;
+      padding: 4px 14px;
+      font-size: 12px;
+    }
+
+    .filter-capsule.active {
+      background-color: var(--color-gold-primary);
+      color: var(--color-ink-deep);
+    }
+
+    @media (any-hover: hover) {
+      .filter-capsule:not(.active):hover {
+        background-color: var(--color-surface-slate-elevated);
+        border-color: var(--color-hairline-gold);
+      }
+    }
+
+    /* Live Specimen Panel */
+    .specimen-stage {
+      position: relative;
+      border-radius: var(--rounded-xl);
+      padding: 20px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(105, 224, 255, 0.16), transparent 55%),
+        radial-gradient(circle at 85% 80%, rgba(211, 188, 142, 0.22), transparent 55%),
+        linear-gradient(135deg, #252c38, #364154);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-specimen-card {
+      position: relative;
+      border-radius: var(--rounded-lg);
+      padding: 28px;
+      background-color: var(--color-surface-slate);
+      color: var(--color-on-dark-warm);
+      box-shadow: var(--shadow-level-2);
+      transition: background-color 280ms var(--ease-refined),
+                  color 280ms var(--ease-refined),
+                  box-shadow 280ms var(--ease-refined),
+                  border-color 280ms var(--ease-refined);
+    }
+
+    .hero-specimen-card.mode-parchment {
+      background-color: var(--color-canvas-parchment);
+      color: var(--color-ink-slate);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .hero-specimen-card.mode-glass {
+      background-color: rgba(18, 18, 18, 0.62);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      color: var(--color-on-dark);
+      box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.18), 0 10px 26px rgba(0, 0, 0, 0.38);
+    }
+
+    .specimen-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: var(--space-md);
+      position: relative;
+      z-index: 3;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--rounded-sm);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+    }
+
+    .badge-gold {
+      background-color: var(--color-gold-warm);
+      color: var(--color-ink-deep);
+    }
+
+    .badge-category {
+      background-color: var(--color-surface-slate-elevated);
+      color: var(--color-on-dark-warm);
+    }
+
+    .mode-parchment .badge-category {
+      background-color: var(--color-surface-ivory);
+      color: var(--color-ink-slate);
+      border: 1px solid var(--color-border-parchment-strong);
+    }
+
+    .cat-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: var(--rounded-full);
+      flex-shrink: 0;
+    }
+
+    .specimen-visual-box {
+      position: relative;
+      z-index: 3;
+      border-radius: var(--rounded-md);
+      overflow: hidden;
+      background: rgba(44, 50, 61, 0.55);
+      border: 1px solid var(--color-hairline-dark);
+      margin-bottom: var(--space-md);
+    }
+
+    .mode-parchment .specimen-visual-box {
+      background: var(--color-surface-ivory);
+      border-color: var(--color-border-parchment);
+    }
+
+    .specimen-heading {
+      position: relative;
+      z-index: 3;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+
+    .specimen-copy {
+      position: relative;
+      z-index: 3;
+      font-size: 14px;
+      line-height: 1.6;
+      opacity: 0.85;
+      margin-bottom: var(--space-md);
+    }
+
+    .specimen-metrics {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: var(--space-lg);
+    }
+
+    .specimen-metric-box {
+      padding: 10px 12px;
+      border-radius: var(--rounded-md);
+      background: rgba(49, 55, 67, 0.65);
+      border: 1px solid var(--color-hairline-dark);
+    }
+
+    .mode-parchment .specimen-metric-box {
+      background: var(--color-surface-ivory);
+      border-color: var(--color-border-parchment);
+    }
+
+    .specimen-metric-val {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--color-gold-soft);
+    }
+
+    .mode-parchment .specimen-metric-val {
+      color: var(--color-ink-slate);
+    }
+
+    .specimen-metric-key {
+      display: block;
+      font-size: 11px;
+      opacity: 0.72;
+    }
+
+    .specimen-footer-actions {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       8. SURFACE BANDS (Parchment Light & Twilight Slate Dark)
+       ========================================================================== */
+    .surface-parchment {
+      position: relative;
+      background-color: var(--color-canvas-parchment);
+      color: var(--color-ink-slate);
+      padding: var(--space-section) 0;
+      border-top: 1px solid var(--color-border-parchment-strong);
+      border-bottom: 1px solid var(--color-border-parchment-strong);
+    }
+
+    .surface-slate-band {
+      position: relative;
+      background-color: var(--color-canvas-slate-deep);
+      color: var(--color-on-dark-warm);
+      padding: var(--space-section) 0;
+    }
+
+    /* ==========================================================================
+       9. SECTION 2: SIGNATURE LAYOUT PARADIGM & CARD MECHANICS (Parchment Band)
+       ========================================================================== */
+    .paradigm-tabs-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: var(--space-xl);
+    }
+
+    .paradigm-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: var(--rounded-lg);
+      background: var(--color-surface-slate);
+      box-shadow: var(--shadow-level-2);
+    }
+
+    .tab-ornament {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 10px 18px;
+      border-radius: var(--rounded-sm);
+      border: none;
+      background: transparent;
+      color: var(--color-muted-dark);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .tab-ornament .tab-star-bar {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 2px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--color-gold-primary), transparent);
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+
+    .tab-ornament .tab-star-bar::after {
+      content: "✦";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 9px;
+      color: var(--color-gold-soft);
+      text-shadow: 0 0 6px var(--color-gold-primary);
+    }
+
+    .tab-ornament.active {
+      background-color: var(--color-gold-tint);
+      color: var(--color-gold-soft);
+    }
+
+    .tab-ornament.active .tab-star-bar {
+      opacity: 1;
+    }
+
+    @media (any-hover: hover) {
+      .tab-ornament:not(.active):hover {
+        color: var(--color-on-dark-warm);
+        background: rgba(255, 255, 255, 0.05);
+      }
+    }
+
+    .paradigm-panel {
+      display: none;
+      animation: panelFade 240ms var(--ease-refined);
+    }
+
+    .paradigm-panel.active {
+      display: block;
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Paradigm 1: 240px + 1fr Editorial & Knowledge Base Layout */
+    .editorial-shell {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .editorial-sidebar {
+      background: var(--color-surface-ivory);
+      border: 1px solid var(--color-border-parchment-strong);
+      border-radius: var(--rounded-lg);
+      padding: 20px;
+    }
+
+    .sidebar-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-gold-dark);
+      margin-bottom: var(--space-sm);
+    }
+
+    .sidebar-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sidebar-filter-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      white-space: normal;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--rounded-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--color-ink-slate);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+
+    .sidebar-filter-btn.active {
+      background: var(--color-surface-charcoal);
+      color: var(--color-gold-primary);
+      border-color: var(--color-gold-dark);
+    }
+
+    @media (any-hover: hover) {
+      .sidebar-filter-btn:not(.active):hover {
+        background: var(--color-surface-cream);
+        border-color: var(--color-border-parchment-strong);
+      }
+    }
+
+    .editorial-main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .editorial-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* card-editorial-light */
+    .card-editorial-light {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      width: 100%;
+      white-space: normal;
+      text-align: left;
+      background-color: var(--color-surface-paper-clean);
+      color: var(--color-ink-slate);
+      border: 1px solid var(--color-border-parchment);
+      border-left: 3px solid var(--card-accent, var(--color-gold-warm));
+      border-radius: var(--rounded-sm);
+      padding: 20px;
+      cursor: pointer;
+      transition: background-color 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .card-editorial-light.selected {
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(59, 66, 85, 0.16);
+      border-color: var(--color-gold-dark);
+      border-left-color: var(--card-accent, var(--color-gold-warm));
+    }
+
+    @media (any-hover: hover) {
+      .card-editorial-light:hover {
+        background-color: #ffffff;
+        box-shadow: 0 0 0 3px rgba(57, 59, 64, 0.15);
+      }
+    }
+
+    .editorial-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--color-ink-muted);
+    }
+
+    .editorial-card-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--color-ink-slate);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .editorial-card-excerpt {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--color-ink-muted);
+    }
+
+    /* Parchment Reader Panel */
+    .panel-parchment {
+      background-color: var(--color-surface-ivory);
+      color: var(--color-ink-slate);
+      border: 1px solid var(--color-border-parchment-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Paradigm 2: card-framed-dark 3-col Showcase */
+    .framed-cards-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: var(--space-lg);
+    }
+
+    .framed-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-framed-dark {
+      background-color: var(--color-surface-slate);
+      color: var(--color-on-dark);
+      border-radius: var(--rounded-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-level-2);
+      display: flex;
+      flex-direction: column;
+      transition: transform 220ms var(--ease-refined), box-shadow 220ms var(--ease-refined);
+    }
+
+    @media (any-hover: hover) {
+      .card-framed-dark:hover {
+        transform: translateY(-4px);
+        box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.16), 0 14px 28px rgba(0, 0, 0, 0.34);
+      }
+    }
+
+    .framed-svg-stage {
+      position: relative;
+      z-index: 3;
+      border-radius: var(--rounded-md);
+      background: linear-gradient(150deg, #2b313d, #363f50);
+      border: 1px solid var(--color-hairline-dark);
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-framed-dark .divider-diamond {
+      margin: 14px 0 12px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .framed-card-body {
+      position: relative;
+      z-index: 3;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .framed-card-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--color-on-dark-warm);
+      margin-bottom: 8px;
+    }
+
+    .framed-card-desc {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--color-muted-dark);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .framed-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--color-hairline-dark);
+      font-size: 12px;
+      color: var(--color-gold-primary);
+    }
+
+    /* Paradigm 3: Atmospheric Glass Overlay Stage */
+    .glass-demo-stage {
+      position: relative;
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      min-height: 400px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: var(--space-xl);
+      gap: var(--space-lg);
+      box-shadow: 0 14px 32px rgba(36, 51, 60, 0.2);
+      border: 1px solid var(--color-border-parchment-strong);
+    }
+
+    .glass-demo-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .card-glass-overlay {
+      position: relative;
+      z-index: 2;
+      max-width: 480px;
+      background-color: var(--color-surface-glass-dark);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--color-on-dark);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--rounded-md);
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      transition: backdrop-filter 200ms ease, background-color 200ms ease;
+    }
+
+    .glass-controls-box {
+      position: relative;
+      z-index: 2;
+      background: rgba(18, 18, 18, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--color-hairline-gold);
+      border-radius: var(--rounded-lg);
+      padding: 20px;
+      min-width: 260px;
+      color: var(--color-on-dark-warm);
+    }
+
+    /* Do & Don't Strip */
+    .dos-donts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xxl);
+    }
+
+    .guideline-card {
+      background: var(--color-surface-ivory);
+      border: 1px solid var(--color-border-parchment-strong);
+      border-radius: var(--rounded-lg);
+      padding: 24px;
+    }
+
+    .guideline-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .guideline-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--color-ink-slate);
+    }
+
+    /* ==========================================================================
+       10. SECTION 3: COLOR SYSTEM & ELEVATION LADDER (Twilight Slate Band)
+       ========================================================================== */
+    .color-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: var(--space-xl);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: var(--space-xl);
+    }
+
+    /* Strict card-button hygiene on swatch cards */
+    .swatch-card {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      width: 100%;
+      white-space: normal;
+      text-align: left;
+      padding: 0;
+      border-radius: var(--rounded-lg);
+      background-color: var(--color-surface-slate);
+      border: 1px solid var(--color-hairline-dark);
+      box-shadow: var(--shadow-level-2);
+      overflow: hidden;
+      cursor: pointer;
+      color: var(--color-on-dark-warm);
+      transition: transform 180ms var(--ease-refined), border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .swatch-card.hidden-swatch {
+      display: none;
+    }
+
+    @media (any-hover: hover) {
+      .swatch-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--color-hairline-gold);
+        box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.14), 0 12px 24px rgba(0, 0, 0, 0.34);
+      }
+      .swatch-card:hover .swatch-copy-hint {
+        opacity: 1;
+      }
+    }
+
+    .swatch-preview {
+      position: relative;
+      height: 84px;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .swatch-preview.checkerboard {
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,0.06) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.06) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.06) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.06) 75%);
+      background-size: 14px 14px;
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+    }
+
+    .swatch-overlay-fill {
+      position: absolute;
+      inset: 0;
+    }
+
+    .swatch-hex-badge {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: var(--rounded-sm);
+      background: rgba(18, 18, 18, 0.68);
+      color: #ffffff;
+      backdrop-filter: blur(6px);
+    }
+
+    .swatch-copy-hint {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: var(--rounded-full);
+      background: rgba(18, 18, 18, 0.75);
+      color: var(--color-gold-soft);
+      opacity: 0.72;
+      transition: opacity 160ms ease;
+    }
+
+    .swatch-info {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .swatch-name-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .swatch-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-on-dark-warm);
+    }
+
+    .swatch-token-id {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-gold-primary);
+    }
+
+    .swatch-role {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--color-muted-dark);
+    }
+
+    /* Optional 7-Hue Categorical Palette Bar */
+    .categorical-bar-panel {
+      background: var(--color-surface-slate);
+      border-radius: var(--rounded-lg);
+      padding: 22px 24px;
+      border: 1px solid var(--color-hairline-dark);
+      box-shadow: var(--shadow-level-2);
+      margin-bottom: var(--space-xxl);
+    }
+
+    .categorical-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .categorical-pills {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .cat-accent-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      width: 100%;
+      white-space: normal;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--rounded-md);
+      background: var(--color-surface-shadow-dark);
+      border: 1px solid var(--color-hairline-dark);
+      border-top: 3px solid var(--accent-swatch);
+      color: var(--color-on-dark-warm);
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
+    }
+
+    @media (any-hover: hover) {
+      .cat-accent-btn:hover {
+        transform: translateY(-2px);
+        background: var(--color-surface-slate-elevated);
+      }
+    }
+
+    .cat-accent-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .cat-accent-hex {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-muted-dark);
+    }
+
+    /* Elevation Ladder (Levels 0-4) */
+    .elevation-stage {
+      margin-top: var(--space-xl);
+    }
+
+    .subsection-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: var(--space-lg);
+      color: var(--color-on-dark);
+    }
+
+    .surface-parchment .subsection-heading {
+      color: var(--color-ink-slate);
+    }
+
+    .elevation-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .elev-card {
+      position: relative;
+      border-radius: var(--rounded-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 230px;
+    }
+
+    .elev-level-0 {
+      background-color: var(--color-canvas-slate-deep);
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      box-shadow: none;
+    }
+
+    .elev-level-1 {
+      background-color: var(--color-surface-shadow-dark);
+      border: 1px solid var(--color-hairline-gold);
+      box-shadow: none;
+    }
+
+    .elev-level-2 {
+      background: linear-gradient(180deg, var(--color-surface-slate-elevated) 0%, var(--color-surface-slate) 100%);
+      box-shadow: var(--shadow-level-2);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .elev-level-3-wrap {
+      position: relative;
+      border-radius: var(--rounded-lg);
+      padding: 10px;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(105, 224, 255, 0.42), transparent 55%),
+        radial-gradient(circle at 85% 80%, rgba(211, 188, 142, 0.45), transparent 55%),
+        linear-gradient(135deg, #253447, #3e3a4a);
+      display: flex;
+    }
+
+    .elev-level-3 {
+      flex: 1;
+      background-color: rgba(18, 18, 18, 0.52);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: var(--shadow-level-3);
+      min-height: 210px;
+    }
+
+    .elev-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-gold-primary);
+      margin-bottom: 8px;
+    }
+
+    .elev-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--color-on-dark);
+      margin-bottom: 8px;
+    }
+
+    .elev-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--color-muted-dark);
+      margin-bottom: 14px;
+    }
+
+    .elev-spec {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-gold-soft);
+      padding-top: 10px;
+      border-top: 1px solid var(--color-hairline-dark);
+    }
+
+    .elev-level-4-banner {
+      margin-top: var(--space-lg);
+      padding: 20px 24px;
+      border-radius: var(--rounded-lg);
+      background: var(--color-surface-slate);
+      box-shadow: var(--shadow-level-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* ==========================================================================
+       11. SECTION 4: TYPOGRAPHY SCALE & GEOMETRIC MICRO-MOTIFS (Parchment Band)
+       ========================================================================== */
+    .type-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: var(--space-lg);
+    }
+
+    .type-specimen-board {
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--color-border-parchment-strong);
+      background-color: var(--color-surface-ivory);
+      color: var(--color-ink-slate);
+      overflow: hidden;
+      transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
+      margin-bottom: var(--space-xxl);
+    }
+
+    .type-specimen-board.dark-preview {
+      background-color: var(--color-surface-slate);
+      color: var(--color-on-dark-warm);
+      border-color: var(--color-hairline-gold);
+      box-shadow: var(--shadow-level-2);
+    }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr) 210px;
+      gap: var(--space-lg);
+      align-items: center;
+      padding: 20px 26px;
+      border-bottom: 1px solid var(--color-border-parchment);
+    }
+
+    .type-specimen-board.dark-preview .type-row {
+      border-bottom-color: var(--color-hairline-dark);
+    }
+
+    .type-row:last-child {
+      border-bottom: none;
+    }
+
+    .type-token-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .type-token-name {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-gold-dark);
+    }
+
+    .type-specimen-board.dark-preview .type-token-name {
+      color: var(--color-gold-primary);
+    }
+
+    .type-token-meta {
+      font-size: 12px;
+      color: var(--color-ink-muted);
+    }
+
+    .type-specimen-board.dark-preview .type-token-meta {
+      color: var(--color-muted-dark);
+    }
+
+    .type-sample {
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .type-usage {
+      font-size: 12px;
+      color: var(--color-ink-muted);
+      text-align: right;
+    }
+
+    .type-specimen-board.dark-preview .type-usage {
+      color: var(--color-muted-dark);
+    }
+
+    /* Border Radius Rhythm */
+    .radius-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: var(--space-xxl);
+    }
+
+    .radius-card {
+      background: var(--color-surface-ivory);
+      border: 1px solid var(--color-border-parchment-strong);
+      border-radius: var(--rounded-lg);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .radius-shape-box {
+      width: 64px;
+      height: 44px;
+      background: var(--color-surface-slate);
+      border: 1.5px solid var(--color-gold-primary);
+      box-shadow: var(--shadow-level-2);
+    }
+
+    .radius-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-ink-slate);
+    }
+
+    .radius-note {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--color-ink-muted);
+    }
+
+    /* 4 Signature Micro-Motifs Studio */
+    .motifs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .motif-card {
+      background: var(--color-surface-slate);
+      color: var(--color-on-dark-warm);
+      border-radius: var(--rounded-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-level-2);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .motif-stage {
+      background: var(--color-surface-shadow-dark);
+      border: 1px solid var(--color-hairline-dark);
+      border-radius: var(--rounded-md);
+      padding: 22px;
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .motif-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--color-gold-soft);
+    }
+
+    .motif-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--color-muted-dark);
+    }
+
+    /* Interactive Mini Rail Demo inside Motif Card */
+    .mini-rail-demo {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      position: relative;
+      padding: 8px 16px;
+    }
+
+    .mini-rail-demo::before {
+      content: "";
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      height: 2px;
+      background: rgba(211, 188, 142, 0.3);
+    }
+
+    .mini-rail-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      width: 28px;
+      height: 28px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .mini-rail-btn .core {
+      width: 9px;
+      height: 9px;
+      background: var(--color-on-dark);
+      transform: rotate(45deg) scale(0.45);
+      transition: transform 200ms var(--ease-refined), background-color 200ms ease;
+    }
+
+    .mini-rail-btn .halo {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border: 1px solid var(--color-gold-primary);
+      transform: rotate(45deg) scale(0.6);
+      opacity: 0;
+      transition: transform 200ms var(--ease-refined), opacity 200ms ease;
+    }
+
+    .mini-rail-btn.active .core {
+      transform: rotate(45deg) scale(1);
+      background: var(--color-gold-soft);
+      box-shadow: 0 0 8px var(--color-gold-primary);
+    }
+
+    .mini-rail-btn.active .halo {
+      opacity: 1;
+      transform: rotate(45deg) scale(1.1);
+    }
+
+    /* ==========================================================================
+       12. SECTION 5: INTERACTIVE COMPONENT MATRIX (Twilight Slate Band)
+       ========================================================================== */
+    .matrix-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .panel-slate {
+      background-color: var(--color-surface-slate);
+      color: var(--color-on-dark-warm);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-level-2);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .matrix-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--color-hairline-dark);
+    }
+
+    .matrix-card-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--color-gold-soft);
+    }
+
+    .button-stages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .btn-stage {
+      border-radius: var(--rounded-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .btn-stage.on-parchment {
+      background: var(--color-canvas-parchment);
+      color: var(--color-ink-slate);
+      border: 1px solid var(--color-border-parchment-strong);
+    }
+
+    .btn-stage.on-slate {
+      background: var(--color-canvas-slate-deep);
+      color: var(--color-on-dark-warm);
+      border: 1px solid var(--color-hairline-dark);
+    }
+
+    .btn-stage.on-atmosphere {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(105, 224, 255, 0.34), transparent 55%),
+        radial-gradient(circle at 20% 85%, rgba(211, 188, 142, 0.36), transparent 55%),
+        linear-gradient(135deg, #212e3f, #3a3d4e);
+      color: var(--color-on-dark);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .stage-caption {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.72;
+    }
+
+    .btn-row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Two-column component matrix row */
+    .matrix-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Inputs */
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .text-input-parchment {
+      width: 100%;
+      height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--rounded-md);
+      background-color: var(--color-surface-ivory);
+      border: 1px solid var(--color-border-parchment);
+      color: var(--color-ink-slate);
+      font-size: 15px;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .text-input-parchment::placeholder {
+      color: var(--color-ink-muted);
+      opacity: 0.75;
+    }
+
+    .text-input-parchment:focus {
+      outline: none;
+      border: 1.5px solid var(--color-gold-pressed);
+      box-shadow: 0 0 0 3px rgba(187, 155, 108, 0.18);
+    }
+
+    .text-input-slate {
+      width: 100%;
+      height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--rounded-md);
+      background-color: var(--color-surface-shadow-dark);
+      border: 1px solid var(--color-hairline-dark);
+      color: var(--color-on-dark-warm);
+      font-size: 15px;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .text-input-slate::placeholder {
+      color: var(--color-muted-dark);
+    }
+
+    .text-input-slate:focus {
+      outline: none;
+      border: 1.5px solid var(--color-gold-primary);
+      box-shadow: 0 0 0 3px rgba(211, 188, 142, 0.18);
+    }
+
+    .search-capsule-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-capsule {
+      width: 100%;
+      height: 40px;
+      padding: 8px 42px 8px 38px;
+      border-radius: var(--rounded-full);
+      background-color: var(--color-surface-shadow-dark);
+      border: 1px solid var(--color-hairline-dark);
+      color: var(--color-on-dark-warm);
+      font-size: 14px;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .search-capsule::placeholder {
+      color: var(--color-muted-dark);
+    }
+
+    .search-capsule:focus {
+      outline: none;
+      border-color: var(--color-gold-primary);
+      box-shadow: 0 0 0 3px rgba(211, 188, 142, 0.16);
+    }
+
+    .search-icon-left {
+      position: absolute;
+      left: 14px;
+      color: var(--color-gold-primary);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      border: none;
+      background: transparent;
+      color: var(--color-muted-dark);
+      cursor: pointer;
+    }
+
+    /* Interactive Switch Toggle */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--color-hairline-dark);
+    }
+
+    .toggle-row:last-child {
+      border-bottom: none;
+    }
+
+    .switch-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 46px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--color-hairline-gold);
+      background: var(--color-surface-shadow-dark);
+      padding: 2px;
+      cursor: pointer;
+      transition: background-color 200ms ease, border-color 200ms ease;
+    }
+
+    .switch-btn[aria-checked="true"] {
+      background: var(--color-gold-primary);
+      border-color: var(--color-gold-soft);
+    }
+
+    .switch-knob {
+      width: 18px;
+      height: 18px;
+      border-radius: var(--rounded-full);
+      background: var(--color-on-dark-warm);
+      transform: translateX(0);
+      transition: transform 200ms var(--ease-refined), background-color 200ms ease;
+    }
+
+    .switch-btn[aria-checked="true"] .switch-knob {
+      transform: translateX(20px);
+      background: var(--color-ink-deep);
+    }
+
+    /* ==========================================================================
+       13. FOOTER (footer-section)
+       ========================================================================== */
+    .footer-section {
+      background-color: var(--color-surface-footer);
+      color: var(--color-muted-dark);
+      padding: 48px 32px;
+      font-size: 12px;
+      line-height: 1.45;
+      letter-spacing: 0.02em;
+    }
+
+    .footer-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+
+    .footer-top-grid {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-xl);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .footer-link {
+      font-family: var(--font-display);
+      font-size: 13px;
+      color: var(--color-muted-dark);
+      text-decoration: none;
+      transition: color 180ms ease;
+    }
+
+    @media (any-hover: hover) {
+      .footer-link:hover {
+        color: var(--color-gold-primary);
+      }
+    }
+
+    .footer-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: var(--space-lg);
+    }
+
+    /* ==========================================================================
+       14. FRAMED MODALS (modal-framed: Token Export & Live Confirmation Dialog)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 15, 22, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 220ms ease, visibility 220ms ease;
+      z-index: 1200;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-framed {
+      position: relative;
+      width: min(760px, 94vw);
+      max-height: 88vh;
+      background-color: var(--color-surface-slate);
+      color: var(--color-on-dark-warm);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-level-4);
+      display: flex;
+      flex-direction: column;
+      transform: scale(0.96);
+      transition: transform 240ms var(--ease-refined);
+    }
+
+    .modal-framed.compact {
+      width: min(500px, 92vw);
+    }
+
+    .modal-backdrop.open .modal-framed {
+      transform: scale(1);
+    }
+
+    .modal-framed::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 11px;
+      border: 1px solid var(--color-hairline-gold);
+      pointer-events: none;
+    }
+
+    .modal-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--color-gold-soft);
+    }
+
+    .modal-code-box {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      min-height: 220px;
+      max-height: 46vh;
+      overflow: auto;
+      background: var(--color-surface-shadow-dark);
+      border: 1px solid var(--color-hairline-dark);
+      border-radius: var(--rounded-md);
+      padding: 18px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--color-on-dark-warm);
+      white-space: pre;
+      margin: var(--space-md) 0;
+    }
+
+    .modal-code-box::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    .modal-code-box::-webkit-scrollbar-track {
+      background: rgba(18, 18, 18, 0.35);
+      border-radius: var(--rounded-full);
+    }
+    .modal-code-box::-webkit-scrollbar-thumb {
+      background: var(--color-gold-dark);
+      border-radius: var(--rounded-full);
+    }
+
+    .modal-footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 8px;
+    }
+
+    /* ==========================================================================
+       15. STYLE-MATCHED TOAST NOTIFICATION
+       ========================================================================== */
+    .toast-pill {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translate(-50%, 18px);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 22px;
+      border-radius: var(--rounded-full);
+      background: rgba(44, 50, 61, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--color-gold-primary);
+      color: var(--color-on-dark-warm);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      box-shadow: var(--shadow-level-4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 220ms var(--ease-refined);
+      z-index: 1500;
+    }
+
+    .toast-pill.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .toast-star {
+      color: var(--color-gold-soft);
+    }
+
+    /* ==========================================================================
+       16. RESPONSIVE BREAKPOINTS (ultrawide / laptop / tablet / mobile <= 767px)
+       ========================================================================== */
+    @media (max-width: 1279px) {
+      .diamond-rail {
+        display: none;
+      }
+      .elevation-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .categorical-pills {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1023px) {
+      .primary-nav-links {
+        display: none;
+      }
+      .nav-menu-toggle {
+        display: inline-flex;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+      }
+      .editorial-shell {
+        grid-template-columns: 1fr;
+      }
+      .editorial-main-grid {
+        grid-template-columns: 1fr;
+      }
+      .framed-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .swatch-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .button-stages-grid {
+        grid-template-columns: 1fr;
+      }
+      .matrix-two-col {
+        grid-template-columns: 1fr;
+      }
+      .radius-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .motifs-grid {
+        grid-template-columns: 1fr;
+      }
+      .type-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .type-usage {
+        text-align: left;
+      }
+      .glass-demo-stage {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .dos-donts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 767px) {
+      :root {
+        --nav-height: 56px;
+        --space-section: 48px;
+      }
+      .container,
+      .primary-nav-inner {
+        padding: 0 var(--space-md);
+      }
+      .nav-export-btn .btn-label-full {
+        display: none;
+      }
+      .nav-export-btn .btn-label-short {
+        display: inline;
+      }
+      .nav-export-btn {
+        padding: 0 14px;
+      }
+      .hero-section {
+        padding: calc(var(--nav-height) + 32px) 0 48px;
+      }
+      .hero-title {
+        font-size: 32px;
+      }
+      .section-title {
+        font-size: 26px;
+      }
+      .anchor-strip {
+        grid-template-columns: 1fr;
+      }
+      .specimen-metrics {
+        grid-template-columns: 1fr;
+      }
+      .framed-card-grid,
+      .swatch-grid,
+      .elevation-grid {
+        grid-template-columns: 1fr;
+      }
+      .categorical-pills {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .radius-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .modal-framed {
+        padding: 20px;
+      }
+      .modal-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .modal-footer .btn {
+        width: 100%;
+      }
+      .footer-section {
+        padding: 36px 20px;
+      }
+      .btn-glass,
+      .card-glass-overlay,
+      .hero-specimen-card.mode-glass {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       PRIMARY NAVIGATION (primary-nav)
+       ====================================================================== -->
+  <header class="primary-nav" id="primaryNav">
+    <div class="primary-nav-inner">
+      <a href="#hero" class="primary-nav-brand" aria-label="Celestial Parchment &amp; Slate Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
+          </svg>
+        </span>
+        <span class="brand-text-wrap">
+          <span class="brand-title">GENSHIN IMPACT</span>
+          <span class="brand-sub">原神风格主题</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav-links" aria-label="Primary Sections">
+        <a href="#hero" class="primary-nav-link active" data-spy="hero">Overview</a>
+        <a href="#paradigm" class="primary-nav-link" data-spy="paradigm">Paradigm</a>
+        <a href="#colors" class="primary-nav-link" data-spy="colors">Colors &amp; Depth</a>
+        <a href="#typography" class="primary-nav-link" data-spy="typography">Type &amp; Motifs</a>
+        <a href="#components" class="primary-nav-link" data-spy="components">Components</a>
+      </nav>
+
+      <div class="primary-nav-actions">
+        <button type="button" class="btn btn-outline-gold nav-export-btn" id="openTokensModalNav">
+          <span aria-hidden="true">✦</span>
+          <span class="btn-label-full">Export Tokens</span>
+          <span class="btn-label-short">Tokens</span>
+        </button>
+        <button type="button" class="icon-btn nav-menu-toggle" id="openDrawerBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER (mobile-nav-drawer) -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-nav-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div>
+      <div class="drawer-header">
+        <span class="brand-title">NAVIGATION</span>
+        <button type="button" class="icon-btn" id="closeDrawerBtn" aria-label="Close navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <nav class="drawer-nav-list">
+        <a href="#hero" class="drawer-nav-item active" data-spy="hero"><span class="star-ind">✦</span><span>Overview · 视觉概览</span></a>
+        <a href="#paradigm" class="drawer-nav-item" data-spy="paradigm"><span class="star-ind">✦</span><span>Paradigm · 布局与卡片</span></a>
+        <a href="#colors" class="drawer-nav-item" data-spy="colors"><span class="star-ind">✦</span><span>Colors &amp; Depth · 色彩与层次</span></a>
+        <a href="#typography" class="drawer-nav-item" data-spy="typography"><span class="star-ind">✦</span><span>Type &amp; Motifs · 字排与微饰</span></a>
+        <a href="#components" class="drawer-nav-item" data-spy="components"><span class="star-ind">✦</span><span>Components · 组件矩阵</span></a>
+      </nav>
+    </div>
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-gold-filled" id="openTokensModalDrawer" style="width:100%;">
+        <span class="pill-emblem">✦</span>
+        <span>Export CSS Tokens</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- VERTICAL DIAMOND ANCHOR RAIL (rail-diamond-node) -->
+  <nav class="diamond-rail" aria-label="Section Scroll Rail">
+    <a href="#hero" class="rail-node-link active" data-spy="hero" aria-label="Overview">
+      <span class="rail-node-ring"></span>
+      <span class="rail-node-core"></span>
+      <span class="rail-node-tooltip">Overview</span>
+    </a>
+    <a href="#paradigm" class="rail-node-link" data-spy="paradigm" aria-label="Paradigm &amp; Cards">
+      <span class="rail-node-ring"></span>
+      <span class="rail-node-core"></span>
+      <span class="rail-node-tooltip">Paradigm</span>
+    </a>
+    <a href="#colors" class="rail-node-link" data-spy="colors" aria-label="Colors &amp; Depth">
+      <span class="rail-node-ring"></span>
+      <span class="rail-node-core"></span>
+      <span class="rail-node-tooltip">Colors &amp; Depth</span>
+    </a>
+    <a href="#typography" class="rail-node-link" data-spy="typography" aria-label="Type &amp; Motifs">
+      <span class="rail-node-ring"></span>
+      <span class="rail-node-core"></span>
+      <span class="rail-node-tooltip">Type &amp; Motifs</span>
+    </a>
+    <a href="#components" class="rail-node-link" data-spy="components" aria-label="Components">
+      <span class="rail-node-ring"></span>
+      <span class="rail-node-core"></span>
+      <span class="rail-node-tooltip">Components</span>
+    </a>
+  </nav>
+
+  <main>
+    <!-- ======================================================================
+         SECTION 1: HERO (Twilight Slate Atmosphere + Interactive Specimen)
+         ====================================================================== -->
+    <section id="hero" class="hero-section">
+      <!-- Subtle 5% Geometric Astrolabe Watermark SVG -->
+      <svg class="hero-watermark" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+        <circle cx="300" cy="300" r="270" stroke="#d3bc8e" stroke-width="1" stroke-dasharray="6 8" />
+        <circle cx="300" cy="300" r="210" stroke="#d3bc8e" stroke-width="1" />
+        <circle cx="300" cy="300" r="140" stroke="#69e0ff" stroke-width="0.8" stroke-dasharray="3 6" />
+        <rect x="195" y="195" width="210" height="210" stroke="#d3bc8e" stroke-width="1" transform="rotate(45 300 300)" />
+        <line x1="300" y1="10" x2="300" y2="590" stroke="#d3bc8e" stroke-width="0.8" />
+        <line x1="10" y1="300" x2="590" y2="300" stroke="#d3bc8e" stroke-width="0.8" />
+        <path d="M300 225L318 282L375 300L318 318L300 375L282 318L225 300L282 282L300 225Z" stroke="#e7d8b3" stroke-width="1.2" />
+      </svg>
+
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow">
+              <span>✦</span>
+              <span>CONTENT-AGNOSTIC UI DESIGN SYSTEM · ALPHA</span>
+            </div>
+            <span class="hero-serif-tagline">Genshin Impact Style Theme</span>
+            <h1 class="hero-title">
+              原神<span class="gold-accent">风格主题</span>
+            </h1>
+            <p class="hero-lead">
+              一套以温润象牙羊皮纸、沉静暮光蓝灰与哑光香槟金构建的通用现代古典 UI 设计语言。通过 16px 温润主容器、9999px 胶囊按钮、双层内缩金线与克制的四角星菱形微饰，为任意知识库、工具面板与内容平台提供通透而富仪式感的视觉秩序。
+            </p>
+            <div class="hero-cta-row">
+              <a href="#components" class="btn btn-gold-filled">
+                <span class="pill-emblem">✦</span>
+                <span>Explore Components</span>
+              </a>
+              <button type="button" class="btn btn-glass" id="openTokensModalHero">
+                <span>Export :root Tokens</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <div class="anchor-strip" aria-label="Core Tonal Anchors">
+              <div class="anchor-pill">
+                <span class="anchor-dot" style="background:#ece5d8;"></span>
+                <div class="anchor-meta">
+                  <span class="anchor-name">Parchment</span>
+                  <span class="anchor-hex">#ece5d8</span>
+                </div>
+              </div>
+              <div class="anchor-pill">
+                <span class="anchor-dot" style="background:#3b4354;"></span>
+                <div class="anchor-meta">
+                  <span class="anchor-name">Twilight Slate</span>
+                  <span class="anchor-hex">#3b4354</span>
+                </div>
+              </div>
+              <div class="anchor-pill">
+                <span class="anchor-dot" style="background:#d3bc8e;"></span>
+                <div class="anchor-meta">
+                  <span class="anchor-name">Champagne Gold</span>
+                  <span class="anchor-hex">#d3bc8e</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Live Surface Specimen -->
+          <div class="hero-specimen-shell">
+            <div class="polarity-bar" role="group" aria-label="Live Specimen Surface Polarity">
+              <span class="polarity-label">LIVE SPECIMEN SURFACE</span>
+              <div class="polarity-btns">
+                <button type="button" class="filter-capsule sm active" data-specimen-mode="slate">Slate</button>
+                <button type="button" class="filter-capsule sm" data-specimen-mode="parchment">Parchment</button>
+                <button type="button" class="filter-capsule sm" data-specimen-mode="glass">Glass</button>
+              </div>
+            </div>
+
+            <div class="specimen-stage">
+              <div class="hero-specimen-card inset-framed" id="heroSpecimenCard">
+                <div class="corner-ornaments" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+
+                <div class="specimen-top-row">
+                  <span class="badge badge-gold">SPECIMEN · 01</span>
+                  <span class="badge badge-category">
+                    <span class="cat-dot" style="background:var(--color-accent-mint);"></span>
+                    <span id="specimenModeBadge">Twilight Slate · Level 2</span>
+                  </span>
+                </div>
+
+                <div class="specimen-visual-box">
+                  <svg viewBox="0 0 420 132" width="100%" height="132" fill="none" role="img" aria-label="Abstract geometric proportion blueprint">
+                    <defs>
+                      <linearGradient id="specGrad" x1="0" y1="0" x2="420" y2="132" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#69e0ff" stop-opacity="0.22" />
+                        <stop offset="100%" stop-color="#d3bc8e" stop-opacity="0.28" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="420" height="132" fill="url(#specGrad)" />
+                    <g stroke="#d3bc8e" stroke-opacity="0.45" stroke-width="1">
+                      <line x1="24" y1="66" x2="396" y2="66" stroke-dasharray="4 4" />
+                      <circle cx="210" cy="66" r="46" />
+                      <circle cx="210" cy="66" r="28" stroke="#69e0ff" stroke-opacity="0.55" />
+                      <rect x="178" y="34" width="64" height="64" transform="rotate(45 210 66)" />
+                    </g>
+                    <path d="M210 42L215.5 60.5L234 66L215.5 71.5L210 90L204.5 71.5L186 66L204.5 60.5L210 42Z" fill="#d3bc8e" fill-opacity="0.88" />
+                    <circle cx="88" cy="66" r="5" fill="#69e0ff" fill-opacity="0.7" />
+                    <circle cx="332" cy="66" r="5" fill="#d3bc8e" fill-opacity="0.85" />
+                    <rect x="82" y="60" width="12" height="12" stroke="#69e0ff" stroke-opacity="0.5" transform="rotate(45 88 66)" />
+                    <rect x="326" y="60" width="12" height="12" stroke="#d3bc8e" stroke-opacity="0.6" transform="rotate(45 332 66)" />
+                  </svg>
+                </div>
+
+                <h2 class="specimen-heading" id="specimenTitle">Dual-Polarity Container Architecture</h2>
+                <p class="specimen-copy" id="specimenCopy">
+                  内缩 5px 双层微金细框配顶部 1px 玻璃倒角高光，可在暮光蓝灰、羊皮纸浅底与通透毛玻璃之间无缝切换，保持清晰层次与柔和呼吸感。
+                </p>
+
+                <div class="divider-diamond" id="specimenDivider" style="margin:12px 0 16px;">
+                  <span class="dot"></span><span class="line"></span><span class="diamond"></span><span class="line right"></span><span class="dot"></span>
+                </div>
+
+                <div class="specimen-metrics">
+                  <div class="specimen-metric-box">
+                    <span class="specimen-metric-val">16px</span>
+                    <span class="specimen-metric-key">Panel Radius</span>
+                  </div>
+                  <div class="specimen-metric-box">
+                    <span class="specimen-metric-val">7.9 : 1</span>
+                    <span class="specimen-metric-key">Ink Contrast</span>
+                  </div>
+                  <div class="specimen-metric-box">
+                    <span class="specimen-metric-val">5px Inset</span>
+                    <span class="specimen-metric-key">Hairline Frame</span>
+                  </div>
+                </div>
+
+                <div class="specimen-footer-actions">
+                  <button type="button" class="btn btn-primary-light" id="specimenActionBtn">
+                    <span class="pill-emblem">✓</span>
+                    <span>Inspect Framed Dialog</span>
+                  </button>
+                  <code class="token-chip" id="specimenTokenChip">panel-slate</code>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: SIGNATURE LAYOUT PARADIGM & CARD MECHANICS (Parchment Band)
+         ====================================================================== -->
+    <section id="paradigm" class="surface-parchment">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow"><span>✦</span><span>LAYOUT ARCHITECTURE &amp; CARDS</span><span>✦</span></div>
+          <h2 class="section-title">Signature Layout Paradigm &amp; Card Mechanics</h2>
+          <p class="section-desc">
+            展示规范定义的三大经典布局与卡片机制：高清晰度 240px + 1fr 羊皮纸知识库编排、双层金线暮光蓝灰展示卡，以及可实时调节通透度的暗色毛玻璃覆层视窗。
+          </p>
+          <div class="divider-diamond on-light">
+            <span class="dot"></span><span class="line"></span><span class="diamond"></span><span class="line right"></span><span class="dot"></span>
+          </div>
+        </div>
+
+        <!-- Ornamental Tabs -->
+        <div class="paradigm-tabs-wrap">
+          <div class="paradigm-tabs" role="tablist" aria-label="Layout Paradigm Modes">
+            <button type="button" class="tab-ornament active" role="tab" aria-selected="true" data-paradigm-tab="editorial">
+              <span>Editorial &amp; Docs (240px + 1fr)</span>
+              <span class="tab-star-bar"></span>
+            </button>
+            <button type="button" class="tab-ornament" role="tab" aria-selected="false" data-paradigm-tab="framed">
+              <span>Inset-Framed Cards</span>
+              <span class="tab-star-bar"></span>
+            </button>
+            <button type="button" class="tab-ornament" role="tab" aria-selected="false" data-paradigm-tab="glass">
+              <span>Glass Overlay Optics</span>
+              <span class="tab-star-bar"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 1: 240px + 1fr Knowledge & Editorial Layout -->
+        <div class="paradigm-panel active" id="panel-editorial" role="tabpanel">
+          <div class="editorial-shell">
+            <aside class="editorial-sidebar" aria-label="Knowledge Category Filter">
+              <div class="sidebar-title">✦ Document Index</div>
+              <div class="sidebar-nav-list">
+                <button type="button" class="sidebar-filter-btn active" data-doc-cat="all">
+                  <span>All Specifications</span>
+                  <span>04</span>
+                </button>
+                <button type="button" class="sidebar-filter-btn" data-doc-cat="layout">
+                  <span>Spatial Grid</span>
+                  <span>02</span>
+                </button>
+                <button type="button" class="sidebar-filter-btn" data-doc-cat="surface">
+                  <span>Surface Polarity</span>
+                  <span>01</span>
+                </button>
+                <button type="button" class="sidebar-filter-btn" data-doc-cat="motion">
+                  <span>Micro-Interaction</span>
+                  <span>01</span>
+                </button>
+              </div>
+              <div class="divider-diamond on-light" style="margin:18px 0 14px;">
+                <span class="line"></span><span class="diamond"></span><span class="line right"></span>
+              </div>
+              <p style="font-size:12px; color:var(--color-ink-muted); line-height:1.55;">
+                悬停右侧 <code class="token-chip">card-editorial-light</code> 卡片可见外圈柔和 3px 围框与左侧 3px 分类色条。
+              </p>
+            </aside>
+
+            <div class="editorial-main-grid">
+              <div class="editorial-card-list" id="editorialList">
+                <button type="button" class="card-editorial-light selected" data-doc-id="0" data-doc-cat="layout" style="--card-accent:var(--color-accent-azure);">
+                  <div class="editorial-meta-row">
+                    <span>SPATIAL GRID · 12-COL</span>
+                    <span>Updated v1.0</span>
+                  </div>
+                  <div class="editorial-card-title">1280px Expansive Reading Container &amp; Gutter Rhythm</div>
+                  <div class="editorial-card-excerpt">以 8px 基准节奏编排 24px 槽宽与 88px 章节留白，让高密度文档与图鉴类界面保持从容开阔。</div>
+                </button>
+
+                <button type="button" class="card-editorial-light" data-doc-id="1" data-doc-cat="surface" style="--card-accent:var(--color-accent-mint);">
+                  <div class="editorial-meta-row">
+                    <span>SURFACE POLARITY · DUAL</span>
+                    <span>Contrast 7.9:1</span>
+                  </div>
+                  <div class="editorial-card-title">Warm Parchment Light vs. Twilight Slate Dark</div>
+                  <div class="editorial-card-excerpt">用象牙羊皮纸 #ece5d8 与深蓝灰 #2c323d 取代刺眼纯白纯黑，单页保持清晰主导极性。</div>
+                </button>
+
+                <button type="button" class="card-editorial-light" data-doc-id="2" data-doc-cat="layout" style="--card-accent:var(--color-accent-amber);">
+                  <div class="editorial-meta-row">
+                    <span>NAVIGATION · ANCHOR</span>
+                    <span>Rail &amp; Bar</span>
+                  </div>
+                  <div class="editorial-card-title">Floating Glass Topbar &amp; Vertical Diamond Rail</div>
+                  <div class="editorial-card-excerpt">顶部 66px 磨砂黑纱配天光青微光指示当前模块，桌面宽屏右侧以 45° 菱形轨串联长页面章节。</div>
+                </button>
+
+                <button type="button" class="card-editorial-light" data-doc-id="3" data-doc-cat="motion" style="--card-accent:var(--color-accent-violet);">
+                  <div class="editorial-meta-row">
+                    <span>INTERACTION · TACTILE</span>
+                    <span>180ms–260ms</span>
+                  </div>
+                  <div class="editorial-card-title">Gentle Spring Micro-Scale &amp; Hover Isolation</div>
+                  <div class="editorial-card-excerpt">弹窗入场与胶囊按压使用轻缓缩放，所有悬停光晕均包裹于 any-hover:hover，避免触屏粘滞。</div>
+                </button>
+              </div>
+
+              <!-- Live Reader Detail Panel -->
+              <article class="panel-parchment inset-framed on-light" id="editorialReader" aria-live="polite">
+                <div class="corner-ornaments" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <div style="position:relative; z-index:3;">
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+                    <span class="badge badge-gold" id="readerBadge">SPATIAL GRID</span>
+                    <code class="token-chip" id="readerToken">card-editorial-light</code>
+                  </div>
+                  <h3 style="font-size:21px; font-weight:700; color:var(--color-ink-slate); margin-bottom:10px;" id="readerTitle">
+                    1280px Expansive Reading Container &amp; Gutter Rhythm
+                  </h3>
+                  <p style="font-size:15px; line-height:1.7; color:var(--color-ink-slate); margin-bottom:16px;" id="readerBody">
+                    桌面端主内容区限定在 1200px 至 1360px 之间，槽宽 24px；信息密集型页面采用左侧 240px 粘性目录栏配合主阅读画布。卡片使用 4px 俐落圆角与清爽 #fafafa 纸面，悬停时浮现外圈柔和描边而不破坏版面稳重度。
+                  </p>
+                  <div class="divider-diamond on-light" style="margin:14px 0;">
+                    <span class="dot"></span><span class="line"></span><span class="diamond"></span><span class="line right"></span><span class="dot"></span>
+                  </div>
+                  <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:18px;" id="readerSpecs">
+                    <div style="padding:10px 12px; border-radius:8px; background:var(--color-canvas-parchment); border:1px solid var(--color-border-parchment-strong);">
+                      <div style="font-size:11px; color:var(--color-ink-muted);">Container Max</div>
+                      <div style="font-family:var(--font-display); font-weight:700; font-size:15px;">1200–1360px</div>
+                    </div>
+                    <div style="padding:10px 12px; border-radius:8px; background:var(--color-canvas-parchment); border:1px solid var(--color-border-parchment-strong);">
+                      <div style="font-size:11px; color:var(--color-ink-muted);">Editorial Card Radius</div>
+                      <div style="font-family:var(--font-display); font-weight:700; font-size:15px;">4px (rounded.sm)</div>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-primary-dark" id="copyReaderSummaryBtn" style="width:100%;">
+                    <span class="pill-emblem">✦</span>
+                    <span>Copy Layout Pattern Spec</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 2: Inset-Framed Dark Cards -->
+        <div class="paradigm-panel" id="panel-framed" role="tabpanel">
+          <div class="framed-cards-toolbar">
+            <div style="display:flex; flex-wrap:wrap; gap:8px;" role="group" aria-label="Filter Framed Cards">
+              <button type="button" class="filter-capsule active" data-framed-filter="all">All Diagrams (3)</button>
+              <button type="button" class="filter-capsule" data-framed-filter="structure">Structure</button>
+              <button type="button" class="filter-capsule" data-framed-filter="optics">Optics</button>
+              <button type="button" class="filter-capsule" data-framed-filter="geometry">Geometry</button>
+            </div>
+            <span style="font-size:13px; color:var(--color-ink-muted);">Surface: <code class="token-chip">card-framed-dark</code> · 16px Radius + 5px Gold Inset</span>
+          </div>
+
+          <div class="framed-card-grid" id="framedCardGrid">
+            <!-- Card 1 -->
+            <article class="card-framed-dark inset-framed" data-framed-cat="structure">
+              <div class="corner-ornaments" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <div class="framed-svg-stage">
+                <svg viewBox="0 0 320 200" width="100%" height="100%" fill="none" role="img" aria-label="Double Inset Framing Blueprint">
+                  <rect x="28" y="24" width="264" height="152" rx="16" stroke="#ece5d8" stroke-opacity="0.35" stroke-width="1.5" />
+                  <rect x="38" y="34" width="244" height="132" rx="11" stroke="#d3bc8e" stroke-opacity="0.85" stroke-width="1" stroke-dasharray="4 3" />
+                  <rect x="44" y="40" width="6" height="6" fill="#d3bc8e" transform="rotate(45 47 43)" />
+                  <rect x="270" y="40" width="6" height="6" fill="#d3bc8e" transform="rotate(45 273 43)" />
+                  <rect x="44" y="154" width="6" height="6" fill="#d3bc8e" transform="rotate(45 47 157)" />
+                  <rect x="270" y="154" width="6" height="6" fill="#d3bc8e" transform="rotate(45 273 157)" />
+                  <line x1="76" y1="100" x2="244" y2="100" stroke="#69e0ff" stroke-opacity="0.6" stroke-width="1" />
+                  <rect x="155" y="95" width="10" height="10" fill="#69e0ff" transform="rotate(45 160 100)" />
+                  <text x="160" y="76" text-anchor="middle" fill="#e7d8b3" font-size="11" font-family="JetBrains Mono, monospace">5px INSET HAIRLINE</text>
+                  <text x="160" y="132" text-anchor="middle" fill="#ece5d8" fill-opacity="0.7" font-size="10" font-family="JetBrains Mono, monospace">16px OUTER · 12px INNER</text>
+                </svg>
+              </div>
+              <div class="divider-diamond"><span class="dot"></span><span class="line"></span><span class="diamond"></span><span class="line right"></span><span class="dot"></span></div>
+              <div class="framed-card-body">
+                <h3 class="framed-card-title">Inset Double Hairline Frame</h3>
+                <p class="framed-card-desc">抛弃笨重的外描边，在 16px 圆角蓝灰面板内侧缩进 5px 勾勒 1px 香槟细金框，并于四角点缀微菱形，形成外圆润、内精致的器物感。</p>
+                <div class="framed-card-footer">
+                  <span>STRUCTURE</span>
+                  <span>hairline-gold</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="card-framed-dark inset-framed" data-framed-cat="optics">
+              <div class="corner-ornaments" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <div class="framed-svg-stage">
+                <svg viewBox="0 0 320 200" width="100%" height="100%" fill="none" role="img" aria-label="Beveled Specular Light Diagram">
+                  <defs>
+                    <linearGradient id="bevelCardGrad" x1="60" y1="30" x2="260" y2="170" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#4a5366" />
+                      <stop offset="100%" stop-color="#313743" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="52" y="34" width="216" height="132" rx="16" fill="url(#bevelCardGrad)" stroke="rgba(255,255,255,0.16)" />
+                  <path d="M53 50 C53 41 60 35 68 35 L252 35" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round" />
+                  <path d="M53 50 L53 150" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round" />
+                  <circle cx="222" cy="116" r="30" fill="#69e0ff" fill-opacity="0.14" stroke="#69e0ff" stroke-opacity="0.65" />
+                  <circle cx="122" cy="110" r="24" fill="#d3bc8e" fill-opacity="0.16" stroke="#d3bc8e" stroke-opacity="0.7" />
+                  <text x="160" y="74" text-anchor="middle" fill="#ffffff" font-size="11" font-family="JetBrains Mono, monospace">inset 1px 1px 2px</text>
+                </svg>
+              </div>
+              <div class="divider-diamond"><span class="dot"></span><span class="line"></span><span class="diamond"></span><span class="line right"></span><span class="dot"></span></div>
+              <div class="framed-card-body">
+                <h3 class="framed-card-title">Beveled Specular Lighting</h3>
+                <p class="framed-card-desc">在蓝灰面板左上缘施加极细 1px 柔和内高光，并叠加 0 8px 16px 漫射阴影，使扁平信息模块呈现温润玉石般的微立体浮感。</p>
+                <div class="framed-card-footer">
+                  <span>OPTICS</span>
+                  <span>Level 2 Surface</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="card-framed-dark inset-framed" data-framed-cat="geometry">
+              <div class="corner-ornaments" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <div class="framed-svg-stage">
+                <svg viewBox="0 0 320 200" width="100%" height="100%" fill="none" role="img" aria-label="Four-Point Star and Diamond Symmetry">
+                  <circle cx="160" cy="100" r="64" stroke="#d3bc8e" stroke-opacity="0.3" stroke-dasharray="4 4" />
+                  <circle cx="160" cy="100" r="40" stroke="#d3bc8e" stroke-opacity="0.6" />
+                  <line x1="48" y1="100" x2="272" y2="100" stroke="#d3bc8e" stroke-opacity="0.5" />
+                  <path d="M160 56L169 91L204 100L169 109L160 144L151 109L116 100L151 91L160 56Z" fill="#d3bc8e" fill-opacity="0.9" />
+                  <rect x="66" y="96" width="8" height="8" fill="#ece5d8" transform="rotate(45 70 100)" />
+                  <rect x="246" y="96" width="8" height="8" fill="#ece5d8" transform="rotate(45 250 100)" />
+                  <circle cx="48" cy="100" r="3" fill="#d3bc8e" />
+                  <circle cx="272" cy="100" r="3" fill="#d3bc8e" />
+                </svg>
+              </div>
+              <div class="divider-diamond"><span class="dot"></span><span class="line"></span><span class="diamond"></span><span class="line right"></span><span class="dot"></span></div>
+              <div class="framed-card-body">
+                <h3 class="framed-card-title">Symmetrical Geometric Micro-Motifs</h3>
+                <p class="framed-card-desc">四角星与 45° 旋转菱形完全脱离具体叙事题材，仅作为轴对称分割线、激活态光点与导览锚点，以极低视觉噪音建立独特品牌辨识度。</p>
+                <div class="framed-card-footer">
+                  <span>GEOMETRY</span>
+                  <span>divider-diamond</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 3: Glass Overlay Optics -->
+        <div class="paradigm-panel" id="panel-glass" role="tabpanel">
+          <div class="glass-demo-stage">
+            <!-- Crisp Abstract Dusk Atmospheric SVG Backdrop -->
+            <svg class="glass-demo-bg-svg" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="duskSky" x1="0" y1="0" x2="1200" y2="460" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1e2736" />
+                  <stop offset="48%" stop-color="#35465e" />
+                  <stop offset="100%" stop-color="#6d5e52" />
+                </linearGradient>
+                <radialGradient id="duskSun" cx="72%" cy="32%" r="42%">
+                  <stop offset="0%" stop-color="#e7d8b3" stop-opacity="0.72" />
+                  <stop offset="45%" stop-color="#69e0ff" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#2c323d" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <rect width="1200" height="460" fill="url(#duskSky)" />
+              <rect width="1200" height="460" fill="url(#duskSun)" />
+              <!-- Abstract Geometric Horizon Arcs & Ridges -->
+              <circle cx="860" cy="148" r="190" fill="none" stroke="#e7d8b3" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="6 8" />
+              <circle cx="860" cy="148" r="115" fill="none" stroke="#69e0ff" stroke-opacity="0.32" stroke-width="1" />
+              <path d="M0 320 Q 260 220 520 295 T 1200 250 L 1200 460 L 0 460 Z" fill="#2c323d" fill-opacity="0.58" />
+              <path d="M0 375 Q 340 285 680 345 T 1200 315 L 1200 460 L 0 460 Z" fill="#1e242e" fill-opacity="0.82" />
+              <path d="M860 112L867 141L896 148L867 155L860 184L853 155L824 148L853 141L860 112Z" fill="#e7d8b3" fill-opacity="0.9" />
+            </svg>
+
+            <div class="card-glass-overlay" id="glassOverlaySpecimen">
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                <span class="badge badge-gold">LEVEL 3 · GLASS</span>
+                <code class="token-chip" id="glassSpecReadout">blur(12px) · alpha 0.80</code>
+              </div>
+              <h3 style="font-size:20px; font-weight:700; color:#ffffff; margin-bottom:8px;">Atmospheric Overlay Information Card</h3>
+              <p style="font-size:14px; line-height:1.65; color:var(--color-body-dark); margin-bottom:18px;">
+                当深色卡片叠加于摄影大图、渐变横幅或数据背景之上时，使用半透明黑纱与高通透毛玻璃模糊，配合顶部极细 1px 高光边，确保正文清晰可读同时保留背景呼吸感。
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <button type="button" class="btn btn-glass" id="glassDemoActionBtn">
+                  <span>Floating Glass Action</span>
+                  <span aria-hidden="true">✦</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="glass-controls-box">
+              <div style="font-family:var(--font-display); font-size:13px; font-weight:700; letter-spacing:0.06em; color:var(--color-gold-soft); margin-bottom:14px;">
+                ✦ OPTICS CONTROLLER
+              </div>
+              <div style="margin-bottom:14px;">
+                <div style="font-size:12px; color:var(--color-muted-dark); margin-bottom:8px;">Backdrop Blur Strength</div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" class="filter-capsule sm active" data-glass-blur="12">12px</button>
+                  <button type="button" class="filter-capsule sm" data-glass-blur="24">24px</button>
+                  <button type="button" class="filter-capsule sm" data-glass-blur="40">40px</button>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:12px; color:var(--color-muted-dark); margin-bottom:8px;">Surface Opacity</div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" class="filter-capsule sm" data-glass-alpha="0.55">55%</button>
+                  <button type="button" class="filter-capsule sm active" data-glass-alpha="0.8">80%</button>
+                  <button type="button" class="filter-capsule sm" data-glass-alpha="0.92">92%</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Do's and Don'ts Architecture Summary -->
+        <div class="dos-donts-grid">
+          <div class="guideline-card">
+            <div class="guideline-card-header" style="color:#216e54;">
+              <span class="cat-dot" style="width:10px; height:10px; background:var(--color-accent-mint);"></span>
+              <span>Design Principles — Do</span>
+            </div>
+            <ul class="guideline-list">
+              <li>严守内容解耦原则：只借用色彩、字排、圆角与通用组件语言，100% 服务于产品本身题材。</li>
+              <li>用羊皮纸 #ece5d8 与蓝灰 #3b4354 替代生硬纯白纯黑，在所有金色底面上坚持深海墨字 #24333c。</li>
+              <li>保持清晰圆角层级：9999px 胶囊主按钮、16px 核心面板、8px 输入框、4px 清爽列表卡片。</li>
+              <li>在弹窗与精选卡片内克制使用 5px 内缩细金框与居中菱形分割线，保留充足空气留白。</li>
+            </ul>
+          </div>
+          <div class="guideline-card">
+            <div class="guideline-card-header" style="color:#a9381f;">
+              <span class="cat-dot" style="width:10px; height:10px; background:var(--color-accent-coral);"></span>
+              <span>Anti-Patterns — Don't</span>
+            </div>
+            <ul class="guideline-list">
+              <li>切勿强行编造无关奇幻题材或虚拟世界观文案，保持通用数字产品的中立与专业性。</li>
+              <li>切勿使用高饱和亮黄替代哑光香槟金 #d3bc8e，或堆砌厚重巴洛克卷草花纹与泛黄做旧贴图。</li>
+              <li>切勿将 7 种可选分类强调色大面积铺满背景，仅限用于圆点、细边、徽章与图表区分。</li>
+              <li>切勿在长文正文使用天光青发光阴影或生硬零圆角粗野按钮，以免破坏温润秩序。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: COLOR SYSTEM & ELEVATION LADDER (Twilight Slate Band)
+         ====================================================================== -->
+    <section id="colors" class="surface-slate-band">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow"><span>✦</span><span>CHROMATIC ARCHITECTURE &amp; DEPTH</span><span>✦</span></div>
+          <h2 class="section-title">Color System &amp; Elevation Ladder</h2>
+          <p class="section-desc">
+            三大优雅基调（香槟金、羊皮纸、暮光蓝灰）与完整墨色细线体系。点击任意色卡即可一键复制色值；下方的可选七色分类带与物理层级展台直观呈现光影深度。
+          </p>
+          <div class="divider-diamond">
+            <span class="dot"></span><span class="line"></span><span class="diamond"></span><span class="line right"></span><span class="dot"></span>
+          </div>
+        </div>
+
+        <!-- Category Filters (Balanced 6 swatches per category / 24 total -> zero orphan rows on 3-col & 2-col!) -->
+        <div class="color-filter-bar" role="group" aria-label="Color Palette Category Filter">
+          <button type="button" class="filter-capsule active" data-color-filter="all">All Core (24)</button>
+          <button type="button" class="filter-capsule" data-color-filter="gold">Gold &amp; Glow (6)</button>
+          <button type="button" class="filter-capsule" data-color-filter="parchment">Parchment Light (6)</button>
+          <button type="button" class="filter-capsule" data-color-filter="slate">Twilight Slate (6)</button>
+          <button type="button" class="filter-capsule" data-color-filter="ink">Inks &amp; Hairlines (6)</button>
+        </div>
+
+        <!-- 3-Column Balanced Swatch Grid (Rendered cleanly via JS from exact spec tokens) -->
+        <div class="swatch-grid" id="swatchGrid" aria-live="polite"></div>
+
+        <!-- Optional 7-Hue Categorical & Semantic Accents Strip -->
+        <div class="categorical-bar-panel">
+          <div class="categorical-header">
+            <div>
+              <h3 style="font-size:17px; font-weight:600; color:var(--color-gold-soft); margin-bottom:4px;">Optional Seven-Hue Categorical &amp; Semantic Accents</h3>
+              <p style="font-size:13px; color:var(--color-muted-dark);">清透高辨识度点缀色：仅限状态圆点、徽章细边与多维图表，严禁大面积铺底。点击色块即可复制。</p>
+            </div>
+            <code class="token-chip">accent-* (7 tokens)</code>
+          </div>
+          <div class="categorical-pills" id="categoricalPills"></div>
+        </div>
+
+        <!-- Physical Elevation & Depth Ladder (Levels 0-4) -->
+        <div class="elevation-stage">
+          <h3 class="subsection-heading">
+            <span style="color:var(--color-gold-primary);">✦</span>
+            <span>Elevation &amp; Depth Ladder (Levels 0–4)</span>
+          </h3>
+
+          <div class="elevation-grid">
+            <!-- Level 0 -->
+            <div class="elev-card elev-level-0">
+              <div>
+                <div class="elev-tag">LEVEL 0 · QUIET CANVAS</div>
+                <div class="elev-title">静谧画布底幕</div>
+                <p class="elev-desc">零投影、低干扰纯色或 3%–6% 极淡几何暗纹，构建页面的底层视觉场域（羊皮纸 / 深蓝灰 / 页脚）。</p>
+              </div>
+              <div class="elev-spec">box-shadow: none</div>
+            </div>
+
+            <!-- Level 1 -->
+            <div class="elev-card elev-level-1 inset-framed">
+              <div class="corner-ornaments" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <div style="position:relative; z-index:3;">
+                <div class="elev-tag">LEVEL 1 · INSET FRAME</div>
+                <div class="elev-title">细框与双层内描边</div>
+                <p class="elev-desc">依靠 1px 微金线或羊皮纸框线界定容器边界与输入框凹槽，无需沉重投影即清晰分层。</p>
+              </div>
+              <div class="elev-spec" style="position:relative; z-index:3;">1px solid hairline-gold</div>
+            </div>
+
+            <!-- Level 2 -->
+            <div class="elev-card elev-level-2">
+              <div>
+                <div class="elev-tag">LEVEL 2 · BEVELED SURFACE</div>
+                <div class="elev-title">倒角高光浮面</div>
+                <p class="elev-desc">左上角 1px 柔和白光倒角配 8px/16px 漫射投影，赋予蓝灰核心面板与胶囊按钮温润实体感。</p>
+              </div>
+              <div class="elev-spec">inset 1px 1px 2px + 0 8px 16px</div>
+            </div>
+
+            <!-- Level 3 -->
+            <div class="elev-level-3-wrap">
+              <div class="elev-card elev-level-3">
+                <div>
+                  <div class="elev-tag">LEVEL 3 · FROSTED GLASS</div>
+                  <div class="elev-title">通透毛玻璃层</div>
+                  <p class="elev-desc">16px–40px 背景模糊叠加半透暗纱与 1px 高光边，专为顶栏导航、悬浮玻璃按钮与大图覆层而生。</p>
+                </div>
+                <div class="elev-spec">backdrop-filter: blur(24px)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Level 4 Interactive Launcher -->
+          <div class="elev-level-4-banner inset-framed">
+            <div class="corner-ornaments" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <div style="position:relative; z-index:3; max-width:680px;">
+              <div class="elev-tag">LEVEL 4 · FOCUSED MODAL LAYER</div>
+              <div style="font-family:var(--font-display); font-size:18px; font-weight:700; color:var(--color-on-dark); margin-bottom:4px;">
+                聚焦双层金线模态浮层 (modal-framed)
+              </div>
+              <p style="font-size:13.5px; color:var(--color-muted-dark);">
+                底层全屏暗化并施加 16px 毛玻璃模糊，主体悬浮于 0 12px 28px rgba(0,0,0,0.45) 强柔和阴影之上，内缩 6px 勾勒金线与菱形标题分割线。
+              </p>
+            </div>
+            <div style="position:relative; z-index:3; display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary-light" id="openConfirmModalFromElev">
+                <span class="pill-emblem">✦</span>
+                <span>Launch Level 4 Modal</span>
+              </button>
+              <button type="button" class="btn btn-outline-gold" id="openTokensModalFromElev">
+                <span>Token Export Modal</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: TYPOGRAPHY SCALE & GEOMETRIC MICRO-MOTIFS (Parchment Band)
+         ====================================================================== -->
+    <section id="typography" class="surface-parchment">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow"><span>✦</span><span>TYPOGRAPHY &amp; ORNAMENTAL GEOMETRY</span><span>✦</span></div>
+          <h2 class="section-title">Typography Scale &amp; Micro-Motifs</h2>
+          <p class="section-desc">
+            采用 Plus Jakarta Sans + Noto Sans SC + Inter 开源字体栈模拟开阔温润的展示骨架与清晰高效的正文排版，并完整呈现圆角节奏与四大标志性平面微饰。
+          </p>
+          <div class="divider-diamond on-light">
+            <span class="dot"></span><span class="line"></span><span class="diamond"></span><span class="line right"></span><span class="dot"></span>
+          </div>
+        </div>
+
+        <!-- Typography Polarity Toggle -->
+        <div class="type-toolbar">
+          <h3 class="subsection-heading" style="margin-bottom:0;">
+            <span style="color:var(--color-gold-dark);">✦</span>
+            <span>Complete Type Hierarchy</span>
+          </h3>
+          <div style="display:flex; align-items:center; gap:8px;" role="group" aria-label="Typography Preview Surface">
+            <button type="button" class="filter-capsule sm active" data-type-polarity="light">Parchment Surface</button>
+            <button type="button" class="filter-capsule sm" data-type-polarity="dark">Twilight Slate Surface</button>
+          </div>
+        </div>
+
+        <div class="type-specimen-board" id="typeSpecimenBoard">
+          <div class="type-row">
+            <div class="type-token-col">
+              <span class="type-token-name">display-xl</span>
+              <span class="type-token-meta">48px · 700 · LH 1.2 · +0.04em</span>
+            </div>
+            <div class="type-sample" style="font-family:var(--font-display); font-size:clamp(28px, 4vw, 48px); font-weight:700; line-height:1.2; letter-spacing:0.04em;">
+              Celestial Clarity 典雅开阔
+            </div>
+            <div class="type-usage">首屏主视觉大标题</div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-token-col">
+              <span class="type-token-name">display-lg</span>
+              <span class="type-token-meta">36px · 700 · LH 1.25 · +0.03em</span>
+            </div>
+            <div class="type-sample" style="font-family:var(--font-display); font-size:clamp(24px, 3vw, 36px); font-weight:700; line-height:1.25; letter-spacing:0.03em;">
+              Structured Visual Rhythm 章节主标
+            </div>
+            <div class="type-usage">页面核心章节大标题</div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-token-col">
+              <span class="type-token-name">heading-xl</span>
+              <span class="type-token-meta">28px · 700 · LH 1.3 · +0.02em</span>
+            </div>
+            <div class="type-sample" style="font-family:var(--font-display); font-size:28px; font-weight:700; line-height:1.3; letter-spacing:0.02em;">
+              Framed Modal &amp; Module Heading 弹窗主标
+            </div>
+            <div class="type-usage">弹窗主标题、重要区块标头</div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-token-col">
+              <span class="type-token-name">heading-lg / md</span>
+              <span class="type-token-meta">22px &amp; 18px · 600 · LH 1.35 · +0.02em</span>
+            </div>
+            <div class="type-sample" style="display:flex; flex-direction:column; gap:4px;">
+              <span style="font-family:var(--font-display); font-size:22px; font-weight:600; line-height:1.35; letter-spacing:0.02em;">Secondary Group Heading 二级区块标题</span>
+              <span style="font-family:var(--font-display); font-size:18px; font-weight:600; line-height:1.35; letter-spacing:0.02em; opacity:0.88;">Panel Section Header &amp; Ornament Tab 面板标题</span>
+            </div>
+            <div class="type-usage">卡片组大标、标签页与面板标头</div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-token-col">
+              <span class="type-token-name">nav-link</span>
+              <span class="type-token-meta">15px · 500 · LH 1.2 · +0.06em</span>
+            </div>
+            <div class="type-sample" style="display:flex; flex-wrap:wrap; gap:20px; align-items:center; font-family:var(--font-display); font-size:15px; font-weight:500; letter-spacing:0.06em;">
+              <span>OVERVIEW</span>
+              <span style="padding:4px 10px; border-radius:4px; background:#1c212b; color:#ffffff; text-shadow:0 0 10px #69e0ff, 0 0 20px rgba(105,224,255,0.6);">ACTIVE CYAN GLOW</span>
+              <span>COMPONENTS</span>
+            </div>
+            <div class="type-usage">顶栏链接与抽屉导航条目</div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-token-col">
+              <span class="type-token-name">body-lg / md / sm</span>
+              <span class="type-token-meta">16px · 15px · 14px · LH 1.55–1.65</span>
+            </div>
+            <div class="type-sample" style="display:flex; flex-direction:column; gap:6px;">
+              <span style="font-size:16px; font-weight:500; line-height:1.6;">Lead paragraph with balanced weight for effortless scanning.</span>
+              <span style="font-size:15px; font-weight:400; line-height:1.65;">标准正文段落使用中性易读的无衬线常规字重与 1.65 舒展行高，在羊皮纸与暮光蓝灰界面上均可长时间舒适阅读。</span>
+              <span style="font-size:14px; font-weight:400; line-height:1.55; opacity:0.82;">Compact summary line for cards, search capsules, and supporting annotations.</span>
+            </div>
+            <div class="type-usage">导语、长文正文与卡片摘要</div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-token-col">
+              <span class="type-token-name">button / badge / caption</span>
+              <span class="type-token-meta">16px · 14px · 13px · 12px</span>
+            </div>
+            <div class="type-sample" style="display:flex; flex-wrap:wrap; align-items:center; gap:14px;">
+              <span style="font-family:var(--font-display); font-size:16px; font-weight:600; letter-spacing:0.04em;">Button LG</span>
+              <span style="font-family:var(--font-display); font-size:14px; font-weight:600; letter-spacing:0.04em;">Button MD</span>
+              <span class="badge badge-gold">BADGE SM · 0.06EM</span>
+              <span style="font-size:13px; opacity:0.78;">Caption MD · 2026-12-01</span>
+              <span style="font-size:12px; letter-spacing:0.02em; opacity:0.7;">Caption SM · Metadata</span>
+            </div>
+            <div class="type-usage">控件文字、徽章角标与元信息</div>
+          </div>
+        </div>
+
+        <!-- Border Radius Rhythm -->
+        <h3 class="subsection-heading">
+          <span style="color:var(--color-gold-dark);">✦</span>
+          <span>Border Radius Rhythm</span>
+        </h3>
+        <div class="radius-grid">
+          <div class="radius-card">
+            <div class="radius-shape-box" style="border-radius:0px;"></div>
+            <div class="radius-label">none · 0px</div>
+            <div class="radius-note">导航栏、页脚、旋转菱形</div>
+          </div>
+          <div class="radius-card">
+            <div class="radius-shape-box" style="border-radius:4px;"></div>
+            <div class="radius-label">sm · 4px</div>
+            <div class="radius-note">浅色文章卡、徽章、标签底</div>
+          </div>
+          <div class="radius-card">
+            <div class="radius-shape-box" style="border-radius:8px;"></div>
+            <div class="radius-label">md · 8px</div>
+            <div class="radius-note">输入框、暗玻璃覆层卡片</div>
+          </div>
+          <div class="radius-card">
+            <div class="radius-shape-box" style="border-radius:16px;"></div>
+            <div class="radius-label">lg · 16px</div>
+            <div class="radius-note">核心面板、弹窗、展示主卡</div>
+          </div>
+          <div class="radius-card">
+            <div class="radius-shape-box" style="border-radius:20px;"></div>
+            <div class="radius-label">xl · 20px</div>
+            <div class="radius-note">大号动作容器、底部悬浮条</div>
+          </div>
+          <div class="radius-card">
+            <div class="radius-shape-box" style="border-radius:9999px;"></div>
+            <div class="radius-label">full · 9999px</div>
+            <div class="radius-note">胶囊按钮、筛选器、正圆标</div>
+          </div>
+        </div>
+
+        <!-- Four Signature Ornamental Micro-Motifs -->
+        <h3 class="subsection-heading">
+          <span style="color:var(--color-gold-dark);">✦</span>
+          <span>Four Signature Geometric Micro-Motifs</span>
+        </h3>
+        <div class="motifs-grid">
+          <!-- Motif 1 -->
+          <div class="motif-card">
+            <div class="motif-stage">
+              <div class="divider-diamond" style="margin:0; max-width:290px;">
+                <span class="dot"></span><span class="line"></span><span class="diamond"></span><span class="line right"></span><span class="dot"></span>
+              </div>
+              <div style="display:flex; align-items:center; width:100%; max-width:290px; gap:10px;">
+                <span style="width:7px; height:7px; background:var(--color-gold-primary); transform:rotate(45deg);"></span>
+                <span style="flex:1; height:1px; background:var(--color-hairline-gold);"></span>
+                <span style="width:7px; height:7px; background:var(--color-gold-primary); transform:rotate(45deg);"></span>
+              </div>
+            </div>
+            <div class="motif-title">1. Diamond-Terminal Dividers</div>
+            <p class="motif-desc">以 1px 香槟金细线串联两端圆点或 6px–8px 实心 45° 旋转菱形，优雅替代平庸的实线横杠。</p>
+          </div>
+
+          <!-- Motif 2 -->
+          <div class="motif-card">
+            <div class="motif-stage">
+              <div style="display:flex; align-items:center; gap:14px; font-family:var(--font-display); font-size:17px; font-weight:600; letter-spacing:0.06em; color:var(--color-gold-soft);">
+                <span style="color:var(--color-gold-primary);">✦</span>
+                <span>SYMMETRICAL HEADER</span>
+                <span style="color:var(--color-gold-primary);">✦</span>
+              </div>
+              <div style="display:inline-flex; flex-direction:column; align-items:center; gap:4px;">
+                <span style="font-size:13px; color:var(--color-on-dark-warm);">Active Tab Indicator</span>
+                <span style="display:inline-flex; align-items:center; gap:6px;">
+                  <span style="width:32px; height:1px; background:linear-gradient(90deg, transparent, var(--color-gold-primary));"></span>
+                  <span style="font-size:10px; color:var(--color-gold-soft); text-shadow:0 0 8px var(--color-gold-primary);">✦</span>
+                  <span style="width:32px; height:1px; background:linear-gradient(90deg, var(--color-gold-primary), transparent);"></span>
+                </span>
+              </div>
+            </div>
+            <div class="motif-title">2. Four-Point Star Punctuation</div>
+            <p class="motif-desc">克制地用于对称标题两侧、重要列表前导符、激活标签底部的居中微光星点与 4% 淡底纹。</p>
+          </div>
+
+          <!-- Motif 3 -->
+          <div class="motif-card">
+            <div class="motif-stage" style="padding:14px;">
+              <div class="inset-framed" style="width:100%; max-width:280px; height:84px; background:var(--color-surface-slate); display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-level-2);">
+                <div class="corner-ornaments" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                <span style="position:relative; z-index:3; font-family:var(--font-mono); font-size:12px; color:var(--color-gold-soft);">inset: 5px · corner diamonds</span>
+              </div>
+            </div>
+            <div class="motif-title">3. Double Inset Frame &amp; Corner Finials</div>
+            <p class="motif-desc">在 16px 主容器内侧 5px–6px 勾勒 1px 金色细框，四角配微菱形角标，保留清晰内边距。</p>
+          </div>
+
+          <!-- Motif 4 -->
+          <div class="motif-card">
+            <div class="motif-stage">
+              <div class="mini-rail-demo" role="group" aria-label="Interactive Diamond Rail Demo">
+                <button type="button" class="mini-rail-btn active" data-mini-rail="0" aria-label="Node 1"><span class="halo"></span><span class="core"></span></button>
+                <button type="button" class="mini-rail-btn" data-mini-rail="1" aria-label="Node 2"><span class="halo"></span><span class="core"></span></button>
+                <button type="button" class="mini-rail-btn" data-mini-rail="2" aria-label="Node 3"><span class="halo"></span><span class="core"></span></button>
+                <button type="button" class="mini-rail-btn" data-mini-rail="3" aria-label="Node 4"><span class="halo"></span><span class="core"></span></button>
+              </div>
+              <span style="font-family:var(--font-mono); font-size:11px; color:var(--color-gold-primary);" id="miniRailReadout">Node 01 Active · scale(1.0) + outer halo</span>
+            </div>
+            <div class="motif-title">4. Interactive Diamond Anchor Rail</div>
+            <p class="motif-desc">点击上方任意菱形节点：未激活态缩放至 0.45 附着轨道，激活态平滑放大至 1.0 并浮现外圈细金框。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: INTERACTIVE COMPONENT MATRIX (Twilight Slate Band)
+         ====================================================================== -->
+    <section id="components" class="surface-slate-band">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow"><span>✦</span><span>INTERACTIVE UI PRIMITIVES</span><span>✦</span></div>
+          <h2 class="section-title">Interactive Component Matrix</h2>
+          <p class="section-desc">
+            完整覆盖规范中定义的全部通用组件原语：六大胶囊按钮变体、双极性可聚焦输入框、胶囊搜索框、装饰标签页、筛选胶囊、分类徽章以及双层金线弹窗。
+          </p>
+          <div class="divider-diamond">
+            <span class="dot"></span><span class="line"></span><span class="diamond"></span><span class="line right"></span><span class="dot"></span>
+          </div>
+        </div>
+
+        <div class="matrix-stack">
+          <!-- 1. Button Primitives across 3 Authentic Surfaces -->
+          <div class="panel-slate">
+            <div class="matrix-card-header">
+              <h3 class="matrix-card-title">Capsule Button Family (6 Spec Variants)</h3>
+              <span style="font-size:12px; color:var(--color-muted-dark);">Click any button to test tactile press &amp; feedback</span>
+            </div>
+            <div class="button-stages-grid">
+              <div class="btn-stage on-parchment">
+                <span class="stage-caption">On Parchment Canvas</span>
+                <div class="btn-row-wrap">
+                  <button type="button" class="btn btn-primary-dark" data-demo-toast="button-primary-dark · Charcoal + Champagne Gold">
+                    <span class="pill-emblem">✦</span>
+                    <span>Primary Dark</span>
+                  </button>
+                  <button type="button" class="btn btn-gold-filled" data-demo-toast="button-gold-filled · #d3bc8e on Deep Ink">
+                    <span>Gold Filled</span>
+                  </button>
+                </div>
+                <span style="font-size:12px; color:var(--color-ink-muted);">46px height · 9999px pill · 1px inner gold ring</span>
+              </div>
+
+              <div class="btn-stage on-slate">
+                <span class="stage-caption">On Twilight Slate</span>
+                <div class="btn-row-wrap">
+                  <button type="button" class="btn btn-primary-light" data-demo-toast="button-primary-light · Parchment Confirmation Pill">
+                    <span class="pill-emblem">✓</span>
+                    <span>Primary Light</span>
+                  </button>
+                  <button type="button" class="btn btn-slate-pill" data-demo-toast="button-slate-pill · 1.5px Gold Border">
+                    <span>Slate Pill</span>
+                  </button>
+                  <button type="button" class="btn btn-outline-gold" data-demo-toast="button-outline-gold · Secondary Ghost">
+                    <span>Outline Gold</span>
+                  </button>
+                </div>
+                <span style="font-size:12px; color:var(--color-muted-dark);">42–46px touch targets · clear visual weight ladder</span>
+              </div>
+
+              <div class="btn-stage on-atmosphere">
+                <span class="stage-caption">Over Hero &amp; Media</span>
+                <div class="btn-row-wrap">
+                  <button type="button" class="btn btn-glass" data-demo-toast="button-glass · backdrop-filter blur(24px)">
+                    <span>Glass Action</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                  <button type="button" class="icon-btn" aria-label="Circular action icon" data-demo-toast="Circular 40px Icon Button">
+                    <span>✦</span>
+                  </button>
+                </div>
+                <span style="font-size:12px; color:var(--color-body-dark);">rgba(255,255,255,0.12) + blur(24px)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Dual-Polarity Inputs & Search Capsule -->
+          <div class="matrix-two-col">
+            <!-- Parchment Input Panel -->
+            <div class="panel-parchment" style="border-radius:var(--rounded-lg);">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid var(--color-border-parchment-strong);">
+                <h3 style="font-size:17px; font-weight:700; color:var(--color-ink-slate);">Parchment Form Inputs</h3>
+                <code class="token-chip">text-input-parchment</code>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="parchmentTitleInput" style="color:var(--color-ink-slate);">Document Title</label>
+                <input id="parchmentTitleInput" type="text" class="text-input-parchment" value="Design Architecture Overview" placeholder="Enter title..." />
+              </div>
+              <div class="form-field" style="margin-bottom:0;">
+                <label class="form-label" for="parchmentTagInput" style="color:var(--color-ink-slate);">Reference Identifier</label>
+                <input id="parchmentTagInput" type="text" class="text-input-parchment" placeholder="Focus to inspect 1.5px #bb9b6c gold ring..." />
+              </div>
+            </div>
+
+            <!-- Twilight Slate Inputs + Search Capsule -->
+            <div class="panel-slate">
+              <div class="matrix-card-header" style="margin-bottom:16px;">
+                <h3 class="matrix-card-title">Twilight Slate Inputs &amp; Search</h3>
+                <code class="token-chip">text-input-slate</code>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="slateInputField">Recessed Slate Field</label>
+                <input id="slateInputField" type="text" class="text-input-slate" placeholder="Focus for #d3bc8e champagne border..." />
+              </div>
+              <div class="form-field" style="margin-bottom:8px;">
+                <label class="form-label" for="liveSearchCapsule">Search Capsule (Live Filter Demo)</label>
+                <div class="search-capsule-wrap">
+                  <span class="search-icon-left" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                      <circle cx="11" cy="11" r="7"></circle>
+                      <line x1="20" y1="20" x2="16.5" y2="16.5"></line>
+                    </svg>
+                  </span>
+                  <input id="liveSearchCapsule" type="text" class="search-capsule" placeholder="Type gold, slate, blur, pill..." />
+                  <button type="button" class="search-clear-btn" id="clearSearchBtn" aria-label="Clear search">×</button>
+                </div>
+              </div>
+              <div style="font-size:12px; color:var(--color-muted-dark);" id="searchResultStatus">
+                Ready — try typing a token keyword to query the system index.
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Ornamental Tabs, Filter Capsules, Badges & Interactive Switches -->
+          <div class="matrix-two-col">
+            <div class="panel-slate">
+              <div class="matrix-card-header">
+                <h3 class="matrix-card-title">Ornament Tabs &amp; Category Badges</h3>
+                <code class="token-chip">tab-ornament-*</code>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:6px; border-bottom:1px solid var(--color-hairline-dark); padding-bottom:10px; margin-bottom:16px;" role="tablist" aria-label="Component Detail Tabs">
+                <button type="button" class="tab-ornament active" role="tab" aria-selected="true" data-comp-tab="tokens">
+                  <span>Tokens</span><span class="tab-star-bar"></span>
+                </button>
+                <button type="button" class="tab-ornament" role="tab" aria-selected="false" data-comp-tab="contrast">
+                  <span>Contrast</span><span class="tab-star-bar"></span>
+                </button>
+                <button type="button" class="tab-ornament" role="tab" aria-selected="false" data-comp-tab="touch">
+                  <span>Touch Targets</span><span class="tab-star-bar"></span>
+                </button>
+              </div>
+
+              <div id="compTabOutput" style="padding:14px 16px; border-radius:8px; background:var(--color-surface-shadow-dark); border:1px solid var(--color-hairline-dark); font-size:13.5px; line-height:1.6; color:var(--color-on-dark-warm); margin-bottom:18px;">
+                全部 42 项色彩、14 项字排、6 项圆角与 8 项间距均已建立 1:1 CSS 自定义属性映射，支持零断链引用。
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <span class="badge badge-gold">FEATURED · GOLD</span>
+                <span class="badge badge-category"><span class="cat-dot" style="background:var(--color-accent-azure);"></span>Architecture</span>
+                <span class="badge badge-category"><span class="cat-dot" style="background:var(--color-accent-mint);"></span>Verified</span>
+                <span class="badge badge-category"><span class="cat-dot" style="background:var(--color-accent-amber);"></span>Alpha</span>
+                <span class="badge badge-category"><span class="cat-dot" style="background:var(--color-accent-violet);"></span>Optics</span>
+                <span class="badge badge-category"><span class="cat-dot" style="background:var(--color-accent-coral);"></span>Alert</span>
+              </div>
+            </div>
+
+            <div class="panel-slate inset-framed">
+              <div class="corner-ornaments" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <div style="position:relative; z-index:3;">
+                <div class="matrix-card-header">
+                  <h3 class="matrix-card-title">Interactive Panel &amp; Dialog Controls</h3>
+                  <code class="token-chip">modal-framed</code>
+                </div>
+
+                <div class="toggle-row">
+                  <div>
+                    <div style="font-family:var(--font-display); font-size:14px; font-weight:600;">Double Inset Hairline Framing</div>
+                    <div style="font-size:12px; color:var(--color-muted-dark);">Toggle subtle 5px gold inner border preview</div>
+                  </div>
+                  <button type="button" class="switch-btn" role="switch" aria-checked="true" id="toggleInsetSwitch" aria-label="Toggle inset framing">
+                    <span class="switch-knob"></span>
+                  </button>
+                </div>
+
+                <div class="toggle-row">
+                  <div>
+                    <div style="font-family:var(--font-display); font-size:14px; font-weight:600;">Celestial Cyan Nav Glow</div>
+                    <div style="font-size:12px; color:var(--color-muted-dark);">Luminous #69e0ff indicator on active links</div>
+                  </div>
+                  <button type="button" class="switch-btn" role="switch" aria-checked="true" id="toggleCyanSwitch" aria-label="Toggle cyan nav glow">
+                    <span class="switch-knob"></span>
+                  </button>
+                </div>
+
+                <div class="divider-diamond" style="margin:14px 0 16px;">
+                  <span class="dot"></span><span class="line"></span><span class="diamond"></span><span class="line right"></span><span class="dot"></span>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                  <button type="button" class="btn btn-gold-filled" id="openConfirmModalFromMatrix">
+                    <span class="pill-emblem">✦</span>
+                    <span>Preview Framed Dialog</span>
+                  </button>
+                  <button type="button" class="btn btn-slate-pill" id="openTokensModalFromMatrix">
+                    <span>Export All Tokens</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER (footer-section)
+       ====================================================================== -->
+  <footer class="footer-section">
+    <div class="footer-inner">
+      <div class="divider-diamond" style="margin:0 0 12px;">
+        <span class="dot"></span><span class="line"></span><span class="diamond"></span><span class="line right"></span><span class="dot"></span>
+      </div>
+
+      <div class="footer-top-grid">
+        <div style="max-width:440px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="color:var(--color-gold-primary); font-size:14px;">✦</span>
+            <span style="font-family:var(--font-display); font-size:15px; font-weight:700; letter-spacing:0.06em; color:var(--color-on-dark-warm);">
+              CELESTIAL PARCHMENT &amp; SLATE MINIMALISM
+            </span>
+          </div>
+          <p style="color:var(--color-muted-dark); line-height:1.6;">
+            Content-agnostic modern-classical UI design system showcase built strictly from the specification tokens, geometry, and component primitives. Open-source typography powered by Plus Jakarta Sans, Noto Sans SC, Inter &amp; Cinzel.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#hero" class="footer-link">Overview</a>
+          <a href="#paradigm" class="footer-link">Paradigm</a>
+          <a href="#colors" class="footer-link">Colors &amp; Depth</a>
+          <a href="#typography" class="footer-link">Type &amp; Motifs</a>
+          <a href="#components" class="footer-link">Components</a>
+          <a href="#hero" class="icon-btn" aria-label="Back to top" title="Back to top">↑</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
+        <span>Specification Version: Alpha · Pure Visual Language Showcase (Zero Domain Coupling)</span>
+        <span>Parchment #ece5d8 · Twilight Slate #3b4354 · Champagne Gold #d3bc8e</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODAL 1: TOKEN EXPORT MODAL (modal-framed)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="tokensModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="tokensModalTitle" aria-hidden="true">
+    <div class="modal-framed">
+      <div class="corner-ornaments" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="tokensModalTitle">Export Design System Tokens</h2>
+          <p style="font-size:13px; color:var(--color-muted-dark); margin-top:2px;">Complete 1:1 mapping of all YAML frontmatter colors, radii, spacing &amp; typography.</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeTokensModalBtn" aria-label="Close token export modal">×</button>
+      </div>
+
+      <div class="divider-diamond" style="margin:14px 0 12px;">
+        <span class="dot"></span><span class="line"></span><span class="diamond"></span><span class="line right"></span><span class="dot"></span>
+      </div>
+
+      <div style="position:relative; z-index:2; display:flex; gap:8px; flex-wrap:wrap;" role="group" aria-label="Export Format">
+        <button type="button" class="filter-capsule sm active" data-export-fmt="css">:root CSS Variables</button>
+        <button type="button" class="filter-capsule sm" data-export-fmt="json">JSON Token Dictionary</button>
+      </div>
+
+      <pre class="modal-code-box" id="tokensCodeOutput" tabindex="0"></pre>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-gold" id="cancelTokensModalBtn">Close</button>
+        <button type="button" class="btn btn-gold-filled" id="copyAllTokensBtn">
+          <span class="pill-emblem">✦</span>
+          <span>Copy All Tokens</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: LIVE FRAMED CONFIRMATION DIALOG (modal-framed specimen)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="confirmModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" aria-hidden="true">
+    <div class="modal-framed compact">
+      <div class="corner-ornaments" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="modal-header">
+        <h2 class="modal-title" id="confirmModalTitle" style="font-size:21px;">Framed Confirmation Dialog</h2>
+        <button type="button" class="icon-btn" id="closeConfirmModalBtn" aria-label="Close confirmation dialog">×</button>
+      </div>
+      <div class="divider-diamond" style="margin:14px 0;">
+        <span class="dot"></span><span class="line"></span><span class="diamond"></span><span class="line right"></span><span class="dot"></span>
+      </div>
+      <p style="position:relative; z-index:2; font-size:15px; line-height:1.65; color:var(--color-on-dark-warm); margin-bottom:22px;">
+        这是 Level 4 标准模态弹窗原语（<code class="token-chip">modal-framed</code>）：采用 #3b4354 暮光蓝灰底、16px 圆角、6px 内缩金线框与居中菱形分割线，底部搭配羊皮纸确认胶囊与金线取消胶囊。
+      </p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-gold" id="confirmCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-primary-light" id="confirmProceedBtn">
+          <span class="pill-emblem">✓</span>
+          <span>Confirm Action</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STYLE-MATCHED TOAST -->
+  <div class="toast-pill" id="toastPill" role="status" aria-live="polite">
+    <span class="toast-star" aria-hidden="true">✦</span>
+    <span id="toastText">Copied to clipboard</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------
+         1. TOAST & CLIPBOARD UTILITY
+         ------------------------------------------------------------------ */
+      const toastPill = document.getElementById('toastPill');
+      const toastText = document.getElementById('toastText');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastText.textContent = message;
+        toastPill.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastPill.classList.remove('show');
+        }, 2300);
+      }
+
+      async function copyText(text, label) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          showToast(label || ('Copied: ' + text));
+        } catch (err) {
+          showToast('Copy unavailable — select manually');
+        }
+      }
+
+      /* ------------------------------------------------------------------
+         2. NAVBAR SCROLL EFFECT, ACTIVE SCROLL SPY & MOBILE DRAWER
+         ------------------------------------------------------------------ */
+      const primaryNav = document.getElementById('primaryNav');
+      const spyTargets = ['hero', 'paradigm', 'colors', 'typography', 'components'];
+      const spyLinks = document.querySelectorAll('[data-spy]');
+
+      function updateNavOnScroll() {
+        if (window.scrollY > 20) {
+          primaryNav.classList.add('scrolled');
+        } else {
+          primaryNav.classList.remove('scrolled');
+        }
+
+        const scrollPos = window.scrollY + 140;
+        let currentId = spyTargets[0];
+        for (const id of spyTargets) {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= scrollPos) {
+            currentId = id;
+          }
+        }
+        spyLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('data-spy') === currentId);
+        });
+      }
+
+      window.addEventListener('scroll', updateNavOnScroll, { passive: true });
+      updateNavOnScroll();
+
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const openDrawerBtn = document.getElementById('openDrawerBtn');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+      function setDrawerOpen(isOpen) {
+        mobileDrawer.classList.toggle('open', isOpen);
+        drawerBackdrop.classList.toggle('open', isOpen);
+        mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+        drawerBackdrop.setAttribute('aria-hidden', String(!isOpen));
+        openDrawerBtn.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      openDrawerBtn.addEventListener('click', () => setDrawerOpen(true));
+      closeDrawerBtn.addEventListener('click', () => setDrawerOpen(false));
+      drawerBackdrop.addEventListener('click', () => setDrawerOpen(false));
+      mobileDrawer.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => setDrawerOpen(false));
+      });
+
+      /* ------------------------------------------------------------------
+         3. HERO INTERACTIVE LIVE SPECIMEN POLARITY SWITCHER
+         ------------------------------------------------------------------ */
+      const heroSpecimenCard = document.getElementById('heroSpecimenCard');
+      const specimenModeBadge = document.getElementById('specimenModeBadge');
+      const specimenDivider = document.getElementById('specimenDivider');
+      const specimenActionBtn = document.getElementById('specimenActionBtn');
+      const specimenTokenChip = document.getElementById('specimenTokenChip');
+      const specimenModeBtns = document.querySelectorAll('[data-specimen-mode]');
+
+      const specimenModes = {
+        slate: {
+          cardClass: 'hero-specimen-card inset-framed',
+          badge: 'Twilight Slate · Level 2',
+          dividerLight: false,
+          btnClass: 'btn btn-primary-light',
+          token: 'panel-slate'
+        },
+        parchment: {
+          cardClass: 'hero-specimen-card inset-framed on-light mode-parchment',
+          badge: 'Parchment Light · Level 1',
+          dividerLight: true,
+          btnClass: 'btn btn-primary-dark',
+          token: 'panel-parchment'
+        },
+        glass: {
+          cardClass: 'hero-specimen-card inset-framed mode-glass',
+          badge: 'Frosted Glass · Level 3',
+          dividerLight: false,
+          btnClass: 'btn btn-gold-filled',
+          token: 'card-glass-overlay'
+        }
+      };
+
+      specimenModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-specimen-mode');
+          const cfg = specimenModes[mode];
+          if (!cfg) return;
+          specimenModeBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          heroSpecimenCard.className = cfg.cardClass;
+          specimenModeBadge.textContent = cfg.badge;
+          specimenDivider.classList.toggle('on-light', cfg.dividerLight);
+          specimenActionBtn.className = cfg.btnClass;
+          specimenTokenChip.textContent = cfg.token;
+        });
+      });
+
+      /* ------------------------------------------------------------------
+         4. SECTION 2: PARADIGM TABS, EDITORIAL READER, FRAMED FILTERS & GLASS OPTICS
+         ------------------------------------------------------------------ */
+      const paradigmTabs = document.querySelectorAll('[data-paradigm-tab]');
+      const paradigmPanels = {
+        editorial: document.getElementById('panel-editorial'),
+        framed: document.getElementById('panel-framed'),
+        glass: document.getElementById('panel-glass')
+      };
+
+      paradigmTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.getAttribute('data-paradigm-tab');
+          paradigmTabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          Object.entries(paradigmPanels).forEach(([k, panel]) => {
+            panel.classList.toggle('active', k === key);
+          });
+        });
+      });
+
+      // Editorial Document Reader Data
+      const editorialDocs = [
+        {
+          badge: 'SPATIAL GRID',
+          token: 'card-editorial-light',
+          title: '1280px Expansive Reading Container & Gutter Rhythm',
+          body: '桌面端主内容区限定在 1200px 至 1360px 之间，槽宽 24px；信息密集型页面采用左侧 240px 粘性目录栏配合主阅读画布。卡片使用 4px 俐落圆角与清爽 #fafafa 纸面，悬停时浮现外圈柔和描边而不破坏版面稳重度。',
+          spec1Key: 'Container Max', spec1Val: '1200–1360px',
+          spec2Key: 'Editorial Radius', spec2Val: '4px (rounded.sm)'
+        },
+        {
+          badge: 'SURFACE POLARITY',
+          token: 'canvas-parchment',
+          title: 'Warm Parchment Light vs. Twilight Slate Dark',
+          body: '整套系统支持温润羊皮纸浅色面（#ece5d8 + #3b4255 深蓝灰墨字）与暮光蓝灰深色面（#2c323d + #ece5d8 温润米白字）。单个页面或模块明确主极性，弹窗与抽屉可适度反差提亮层次。',
+          spec1Key: 'Light Contrast', spec1Val: '7.9 : 1 (AAA)',
+          spec2Key: 'Dark Contrast', spec2Val: '7.8 : 1 (AAA)'
+        },
+        {
+          badge: 'NAVIGATION',
+          token: 'primary-nav',
+          title: 'Floating Glass Topbar & Vertical Diamond Rail',
+          body: '顶部 66px 固定导航采用 rgba(17,17,17,0.75) 半透黑纱与 12px 毛玻璃模糊，激活链接点亮标志性 #69e0ff 天光青微光；1280px 以上宽屏右侧以极细竖线串联 45° 旋转菱形锚点轨。',
+          spec1Key: 'Nav Bar Height', spec1Val: '66px / 56px Mobile',
+          spec2Key: 'Active Glow', spec2Val: '#69e0ff Cyan'
+        },
+        {
+          badge: 'INTERACTION',
+          token: 'button-gold-filled',
+          title: 'Gentle Spring Micro-Scale & Hover Isolation',
+          body: '弹窗浮现与胶囊按压均使用轻盈的缓出微缩放（180ms–260ms），保持克制高级的反馈手感。所有悬停描边、光晕与位移均包裹在 @media (any-hover: hover) 中，杜绝移动端粘滞高亮。',
+          spec1Key: 'Motion Duration', spec1Val: '180ms – 260ms',
+          spec2Key: 'Touch Target', spec2Val: '42px – 48px'
+        }
+      ];
+
+      const editorialCards = document.querySelectorAll('.card-editorial-light');
+      const sidebarFilterBtns = document.querySelectorAll('.sidebar-filter-btn');
+      const readerBadge = document.getElementById('readerBadge');
+      const readerToken = document.getElementById('readerToken');
+      const readerTitle = document.getElementById('readerTitle');
+      const readerBody = document.getElementById('readerBody');
+      const readerSpecs = document.getElementById('readerSpecs');
+      let activeDocIndex = 0;
+
+      function renderEditorialReader(index) {
+        const d = editorialDocs[index];
+        if (!d) return;
+        activeDocIndex = index;
+        readerBadge.textContent = d.badge;
+        readerToken.textContent = d.token;
+        readerTitle.textContent = d.title;
+        readerBody.textContent = d.body;
+        readerSpecs.innerHTML =
+          '<div style="padding:10px 12px; border-radius:8px; background:var(--color-canvas-parchment); border:1px solid var(--color-border-parchment-strong);">' +
+            '<div style="font-size:11px; color:var(--color-ink-muted);">' + d.spec1Key + '</div>' +
+            '<div style="font-family:var(--font-display); font-weight:700; font-size:15px;">' + d.spec1Val + '</div>' +
+          '</div>' +
+          '<div style="padding:10px 12px; border-radius:8px; background:var(--color-canvas-parchment); border:1px solid var(--color-border-parchment-strong);">' +
+            '<div style="font-size:11px; color:var(--color-ink-muted);">' + d.spec2Key + '</div>' +
+            '<div style="font-family:var(--font-display); font-weight:700; font-size:15px;">' + d.spec2Val + '</div>' +
+          '</div>';
+      }
+
+      editorialCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const idx = Number(card.getAttribute('data-doc-id'));
+          editorialCards.forEach((c) => c.classList.toggle('selected', c === card));
+          renderEditorialReader(idx);
+        });
+      });
+
+      sidebarFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-doc-cat');
+          sidebarFilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          let firstVisible = null;
+          editorialCards.forEach((card) => {
+            const match = cat === 'all' || card.getAttribute('data-doc-cat') === cat;
+            card.style.display = match ? 'flex' : 'none';
+            if (match && !firstVisible) firstVisible = card;
+          });
+          if (firstVisible) {
+            editorialCards.forEach((c) => c.classList.toggle('selected', c === firstVisible));
+            renderEditorialReader(Number(firstVisible.getAttribute('data-doc-id')));
+          }
+        });
+      });
+
+      document.getElementById('copyReaderSummaryBtn').addEventListener('click', () => {
+        const d = editorialDocs[activeDocIndex];
+        copyText(d.title + ' [' + d.token + ']: ' + d.body, 'Copied specification summary');
+      });
+
+      // Framed Cards Filter
+      const framedFilterBtns = document.querySelectorAll('[data-framed-filter]');
+      const framedCards = document.querySelectorAll('#framedCardGrid [data-framed-cat]');
+      framedFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-framed-filter');
+          framedFilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          framedCards.forEach((card) => {
+            const show = cat === 'all' || card.getAttribute('data-framed-cat') === cat;
+            card.style.display = show ? 'flex' : 'none';
+          });
+        });
+      });
+
+      // Glass Overlay Optics Controller
+      const glassOverlaySpecimen = document.getElementById('glassOverlaySpecimen');
+      const glassSpecReadout = document.getElementById('glassSpecReadout');
+      let currentBlur = 12;
+      let currentAlpha = 0.8;
+
+      function updateGlassOptics() {
+        glassOverlaySpecimen.style.backdropFilter = 'blur(' + currentBlur + 'px)';
+        glassOverlaySpecimen.style.webkitBackdropFilter = 'blur(' + currentBlur + 'px)';
+        glassOverlaySpecimen.style.backgroundColor = 'rgba(18, 18, 18, ' + currentAlpha + ')';
+        glassSpecReadout.textContent = 'blur(' + currentBlur + 'px) · alpha ' + currentAlpha.toFixed(2);
+      }
+
+      document.querySelectorAll('[data-glass-blur]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentBlur = Number(btn.getAttribute('data-glass-blur'));
+          document.querySelectorAll('[data-glass-blur]').forEach((b) => b.classList.toggle('active', b === btn));
+          updateGlassOptics();
+        });
+      });
+
+      document.querySelectorAll('[data-glass-alpha]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentAlpha = Number(btn.getAttribute('data-glass-alpha'));
+          document.querySelectorAll('[data-glass-alpha]').forEach((b) => b.classList.toggle('active', b === btn));
+          updateGlassOptics();
+        });
+      });
+
+      document.getElementById('glassDemoActionBtn').addEventListener('click', () => {
+        showToast('Glass Layer · blur(' + currentBlur + 'px) · alpha ' + currentAlpha.toFixed(2));
+      });
+
+      /* ------------------------------------------------------------------
+         5. SECTION 3: BALANCED 24-SWATCH COLOR SYSTEM (6 x 4) & 7-HUE ACCENTS
+         ------------------------------------------------------------------ */
+      const coreSwatches = [
+        // Gold & Celestial Glow (6)
+        { cat: 'gold', name: 'Champagne Gold', token: 'gold-primary', value: '#d3bc8e', role: '核心哑光香槟金：边框、金字与主高亮按钮底色。' },
+        { cat: 'gold', name: 'Gold Hover', token: 'gold-hover', value: '#dcc9a5', role: '金色实心按钮悬停时的柔和提亮态。' },
+        { cat: 'gold', name: 'Gold Pressed', token: 'gold-pressed', value: '#bb9b6c', role: '按压沉降态与羊皮纸输入框聚焦描边。' },
+        { cat: 'gold', name: 'Soft Pale Gold', token: 'gold-soft', value: '#e7d8b3', role: '暗底高亮金字、激活标签文字与光效高光点。' },
+        { cat: 'gold', name: 'Warm Ochre Gold', token: 'gold-warm', value: '#cca574', role: '精选实心徽章底色与装饰性重点提示带。' },
+        { cat: 'gold', name: 'Celestial Cyan Glow', token: 'glow-cyan', value: '#69e0ff', role: '顶部导航激活项标志性星光青晕与细光带。' },
+
+        // Parchment & Light Surfaces (6)
+        { cat: 'parchment', name: 'Parchment Canvas', token: 'canvas-parchment', value: '#ece5d8', role: '最具辨识度的浅色主面板与浅色确认胶囊底。' },
+        { cat: 'parchment', name: 'Warm Ivory', token: 'surface-ivory', value: '#f4efe8', role: '羊皮纸上的提亮输入区、内嵌卡片与重点阅读块。' },
+        { cat: 'parchment', name: 'Cream Surface', token: 'surface-cream', value: '#f0eae0', role: '浅色界面柔和过渡中间层与次级面板。' },
+        { cat: 'parchment', name: 'Clean Paper Card', token: 'surface-paper-clean', value: '#fafafa', role: '资讯与文档列表页的高清晰清爽卡片表面。' },
+        { cat: 'parchment', name: 'Parchment Border', token: 'border-parchment', value: '#dbd1bf', role: '浅色面板双层内描边、输入框边界与细分割线。' },
+        { cat: 'parchment', name: 'Parchment Strong', token: 'border-parchment-strong', value: '#cbbda7', role: '浅色卡片清晰外轮廓与结构分隔线。' },
+
+        // Twilight Slate & Dark Surfaces (6)
+        { cat: 'slate', name: 'Deep Twilight Slate', token: 'canvas-slate-deep', value: '#2c323d', role: '深色界面主画布与移动端抽屉底色，沉静通透。' },
+        { cat: 'slate', name: 'Slate Card Surface', token: 'surface-slate', value: '#3b4354', role: '核心蓝灰卡片、弹窗与胶囊按钮标准面。' },
+        { cat: 'slate', name: 'Slate Elevated', token: 'surface-slate-elevated', value: '#4a5366', role: '蓝灰容器悬停态、分类徽章底与渐变起色。' },
+        { cat: 'slate', name: 'Charcoal Action', token: 'surface-charcoal', value: '#393b40', role: '搭配香槟金字的深炭灰主确认胶囊按钮底。' },
+        { cat: 'slate', name: 'Recessed Shadow', token: 'surface-shadow-dark', value: '#313743', role: '暗色输入框、搜索胶囊内凹槽与沉降底面。' },
+        { cat: 'slate', name: 'Footer Obsidian', token: 'surface-footer', value: '#121212', role: '页面最底部稳重收尾的极深炭灰页脚。' },
+
+        // Text Inks & Hairlines (6)
+        { cat: 'ink', name: 'Slate Ink', token: 'ink-slate', value: '#3b4255', role: '羊皮纸与白纸卡主墨字，柔和高级（7.9:1）。' },
+        { cat: 'ink', name: 'Deep Navy Ink', token: 'ink-deep', value: '#24333c', role: '香槟金与暖金底色上的高对比深墨字。' },
+        { cat: 'ink', name: 'Muted Warm Ink', token: 'ink-muted', value: '#6b655c', role: '浅底日期、摘要与辅注说明文字（4.7:1）。' },
+        { cat: 'ink', name: 'On Dark Warm', token: 'on-dark-warm', value: '#ece5d8', role: '蓝灰面板上的温润米白正文，久读耐看（7.8:1）。' },
+        { cat: 'ink', name: 'Hairline Gold', token: 'hairline-gold', value: 'rgba(211,188,142,0.45)', role: '经典 5px 内缩双层金框与菱形分割细线。', alpha: true },
+        { cat: 'ink', name: 'Hairline Dark', token: 'hairline-dark', value: 'rgba(255,255,255,0.12)', role: '暗底卡片分割线、毛玻璃边界与微高光边。', alpha: true }
+      ];
+
+      const categoricalAccents = [
+        { name: 'Coral Red', token: 'accent-coral', value: '#ff6640' },
+        { name: 'Sky Azure', token: 'accent-azure', value: '#00c0ff' },
+        { name: 'Mint Teal', token: 'accent-mint', value: '#33d7a0' },
+        { name: 'Luminous Violet', token: 'accent-violet', value: '#cc80ff' },
+        { name: 'Meadow Green', token: 'accent-meadow', value: '#90cc00' },
+        { name: 'Ice Cyan', token: 'accent-ice', value: '#7af2f2' },
+        { name: 'Warm Amber', token: 'accent-amber', value: '#ffb00d' }
+      ];
+
+      const swatchGrid = document.getElementById('swatchGrid');
+      coreSwatches.forEach((s) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'swatch-card';
+        btn.setAttribute('data-swatch-cat', s.cat);
+        btn.setAttribute('aria-label', 'Copy ' + s.name + ' ' + s.value);
+        btn.innerHTML =
+          '<div class="swatch-preview' + (s.alpha ? ' checkerboard' : '') + '">' +
+            '<span class="swatch-overlay-fill" style="background:' + s.value + ';"></span>' +
+            '<span class="swatch-hex-badge">' + s.value + '</span>' +
+            '<span class="swatch-copy-hint">Click to Copy</span>' +
+          '</div>' +
+          '<div class="swatch-info">' +
+            '<div class="swatch-name-row">' +
+              '<span class="swatch-title">' + s.name + '</span>' +
+              '<span class="swatch-token-id">' + s.token + '</span>' +
+            '</div>' +
+            '<div class="swatch-role">' + s.role + '</div>' +
+          '</div>';
+        btn.addEventListener('click', () => copyText(s.value, 'Copied ' + s.token + ' (' + s.value + ')'));
+        swatchGrid.appendChild(btn);
+      });
+
+      const colorFilterBtns = document.querySelectorAll('[data-color-filter]');
+      colorFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-color-filter');
+          colorFilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          swatchGrid.querySelectorAll('.swatch-card').forEach((card) => {
+            const match = cat === 'all' || card.getAttribute('data-swatch-cat') === cat;
+            card.classList.toggle('hidden-swatch', !match);
+          });
+        });
+      });
+
+      const categoricalPills = document.getElementById('categoricalPills');
+      categoricalAccents.forEach((a) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cat-accent-btn';
+        btn.style.setProperty('--accent-swatch', a.value);
+        btn.innerHTML =
+          '<span class="cat-accent-top"><span class="cat-dot" style="background:' + a.value + ';"></span><span>' + a.name + '</span></span>' +
+          '<span class="cat-accent-hex">' + a.value + '</span>';
+        btn.addEventListener('click', () => copyText(a.value, 'Copied ' + a.token + ' (' + a.value + ')'));
+        categoricalPills.appendChild(btn);
+      });
+
+      /* ------------------------------------------------------------------
+         6. SECTION 4: TYPOGRAPHY POLARITY & MINI DIAMOND RAIL DEMO
+         ------------------------------------------------------------------ */
+      const typeSpecimenBoard = document.getElementById('typeSpecimenBoard');
+      const typePolarityBtns = document.querySelectorAll('[data-type-polarity]');
+      typePolarityBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isDark = btn.getAttribute('data-type-polarity') === 'dark';
+          typePolarityBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          typeSpecimenBoard.classList.toggle('dark-preview', isDark);
+        });
+      });
+
+      const miniRailBtns = document.querySelectorAll('[data-mini-rail]');
+      const miniRailReadout = document.getElementById('miniRailReadout');
+      miniRailBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const n = Number(btn.getAttribute('data-mini-rail')) + 1;
+          miniRailBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          miniRailReadout.textContent = 'Node 0' + n + ' Active · scale(1.0) + outer halo';
+        });
+      });
+
+      /* ------------------------------------------------------------------
+         7. SECTION 5: COMPONENT MATRIX INTERACTIONS
+         ------------------------------------------------------------------ */
+      document.querySelectorAll('[data-demo-toast]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          showToast(btn.getAttribute('data-demo-toast'));
+        });
+      });
+
+      const compTabContent = {
+        tokens: '全部 42 项色彩、14 项字排、6 项圆角与 8 项间距均已建立 1:1 CSS 自定义属性映射，支持零断链引用。',
+        contrast: '羊皮纸 #ece5d8 配蓝灰墨字 #3b4255 达 7.9:1；香槟金 #d3bc8e 配深海墨字 #24333c 达 8.3:1，全面超越 WCAG AA 标准。',
+        touch: '主/次胶囊按钮高度严格保持 42px–46px，输入框高度 44px，移动端抽屉菜单条目高度 52px，保障精准触控。'
+      };
+
+      const compTabs = document.querySelectorAll('[data-comp-tab]');
+      const compTabOutput = document.getElementById('compTabOutput');
+      compTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.getAttribute('data-comp-tab');
+          compTabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          compTabOutput.textContent = compTabContent[key] || '';
+        });
+      });
+
+      // Live Search Capsule Filter Feedback
+      const liveSearchCapsule = document.getElementById('liveSearchCapsule');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const searchResultStatus = document.getElementById('searchResultStatus');
+      const searchIndex = [
+        'gold-primary (#d3bc8e)', 'glow-cyan (#69e0ff)', 'canvas-parchment (#ece5d8)',
+        'surface-slate (#3b4354)', 'button-gold-filled (9999px pill)', 'button-glass (blur 24px)',
+        'modal-framed (16px + 6px inset)', 'divider-diamond (1px hairline)', 'rail-diamond-node (8px 45deg)'
+      ];
+
+      function runCapsuleSearch() {
+        const q = liveSearchCapsule.value.trim().toLowerCase();
+        if (!q) {
+          searchResultStatus.textContent = 'Ready — try typing a token keyword to query the system index.';
+          return;
+        }
+        const matches = searchIndex.filter((item) => item.toLowerCase().includes(q));
+        if (matches.length > 0) {
+          searchResultStatus.textContent = 'Matched (' + matches.length + '): ' + matches.slice(0, 3).join(' · ');
+        } else {
+          searchResultStatus.textContent = 'No token matched "' + q + '" — try gold, slate, pill, blur, or diamond.';
+        }
+      }
+
+      liveSearchCapsule.addEventListener('input', runCapsuleSearch);
+      clearSearchBtn.addEventListener('click', () => {
+        liveSearchCapsule.value = '';
+        runCapsuleSearch();
+        liveSearchCapsule.focus();
+      });
+
+      // Interactive Switches
+      const toggleInsetSwitch = document.getElementById('toggleInsetSwitch');
+      const toggleCyanSwitch = document.getElementById('toggleCyanSwitch');
+
+      toggleInsetSwitch.addEventListener('click', () => {
+        const next = toggleInsetSwitch.getAttribute('aria-checked') !== 'true';
+        toggleInsetSwitch.setAttribute('aria-checked', String(next));
+        const panel = toggleInsetSwitch.closest('.panel-slate');
+        panel.classList.toggle('inset-framed', next);
+        showToast('Double inset hairline: ' + (next ? 'Enabled' : 'Disabled'));
+      });
+
+      toggleCyanSwitch.addEventListener('click', () => {
+        const next = toggleCyanSwitch.getAttribute('aria-checked') !== 'true';
+        toggleCyanSwitch.setAttribute('aria-checked', String(next));
+        document.documentElement.style.setProperty('--glow-cyan-text', next ? '0 0 10px #69e0ff, 0 0 20px rgba(105, 224, 255, 0.65)' : 'none');
+        showToast('Nav celestial cyan glow: ' + (next ? 'Active' : 'Muted'));
+      });
+
+      /* ------------------------------------------------------------------
+         8. MODALS (TOKEN EXPORT MODAL & FRAMED CONFIRMATION DIALOG)
+         ------------------------------------------------------------------ */
+      const tokensModalBackdrop = document.getElementById('tokensModalBackdrop');
+      const confirmModalBackdrop = document.getElementById('confirmModalBackdrop');
+      const tokensCodeOutput = document.getElementById('tokensCodeOutput');
+
+      const cssTokensExport = `:root {
+  /* Brand Gold & Celestial Glow */
+  --color-gold-primary: #d3bc8e;
+  --color-gold-hover: #dcc9a5;
+  --color-gold-pressed: #bb9b6c;
+  --color-gold-soft: #e7d8b3;
+  --color-gold-warm: #cca574;
+  --color-gold-dark: #997754;
+  --color-gold-tint: rgba(211, 188, 142, 0.16);
+  --color-glow-cyan: #69e0ff;
+  --color-glow-cyan-soft: rgba(105, 224, 255, 0.22);
+
+  /* Parchment & Light Surfaces */
+  --color-canvas-parchment: #ece5d8;
+  --color-surface-ivory: #f4efe8;
+  --color-surface-cream: #f0eae0;
+  --color-surface-paper-clean: #fafafa;
+  --color-canvas-light-neutral: #f0f0f0;
+  --color-border-parchment: #dbd1bf;
+  --color-border-parchment-strong: #cbbda7;
+
+  /* Twilight Slate & Glass Dark Surfaces */
+  --color-canvas-slate-deep: #2c323d;
+  --color-surface-slate: #3b4354;
+  --color-surface-slate-elevated: #4a5366;
+  --color-surface-slate-muted: #586172;
+  --color-surface-charcoal: #393b40;
+  --color-surface-shadow-dark: #313743;
+  --color-surface-footer: #121212;
+  --color-surface-glass-nav: rgba(17, 17, 17, 0.75);
+  --color-surface-glass-dark: rgba(18, 18, 18, 0.8);
+  --color-surface-glass-light: rgba(255, 255, 255, 0.12);
+
+  /* Text Inks & Hairlines */
+  --color-ink-slate: #3b4255;
+  --color-ink-deep: #24333c;
+  --color-ink-muted: #6b655c;
+  --color-on-dark: #ffffff;
+  --color-on-dark-warm: #ece5d8;
+  --color-body-dark: rgba(255, 255, 255, 0.85);
+  --color-muted-dark: rgba(255, 255, 255, 0.65);
+  --color-hairline-dark: rgba(255, 255, 255, 0.12);
+  --color-hairline-gold: rgba(211, 188, 142, 0.45);
+
+  /* Optional Categorical & Semantic Accents */
+  --color-accent-coral: #ff6640;
+  --color-accent-azure: #00c0ff;
+  --color-accent-mint: #33d7a0;
+  --color-accent-violet: #cc80ff;
+  --color-accent-meadow: #90cc00;
+  --color-accent-ice: #7af2f2;
+  --color-accent-amber: #ffb00d;
+
+  /* Typography Families (Open-Source Substitutes) */
+  --font-display: 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', sans-serif;
+  --font-body: 'Inter', 'Noto Sans SC', 'PingFang SC', sans-serif;
+  --font-serif-accent: 'Cinzel', Georgia, serif;
+
+  /* Border Radii */
+  --rounded-none: 0px;
+  --rounded-sm: 4px;
+  --rounded-md: 8px;
+  --rounded-lg: 16px;
+  --rounded-xl: 20px;
+  --rounded-full: 9999px;
+
+  /* Spacing Rhythm (8px Base) */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  --space-section: 88px;
+
+  /* Elevation & Specular Bevel */
+  --shadow-level-2: inset 1px 1px 2px rgba(255,255,255,0.1), 0 8px 16px rgba(0,0,0,0.25);
+  --shadow-level-4: inset 1px 1px 2px rgba(255,255,255,0.1), 0 12px 28px rgba(0,0,0,0.45);
+}`;
+
+      const jsonTokensExport = JSON.stringify({
+        name: 'Celestial-Parchment-and-Slate-Minimalism',
+        version: 'alpha',
+        colors: {
+          'gold-primary': '#d3bc8e', 'gold-hover': '#dcc9a5', 'gold-pressed': '#bb9b6c',
+          'gold-soft': '#e7d8b3', 'gold-warm': '#cca574', 'gold-dark': '#997754',
+          'gold-tint': 'rgba(211,188,142,0.16)', 'glow-cyan': '#69e0ff', 'glow-cyan-soft': 'rgba(105,224,255,0.22)',
+          'canvas-parchment': '#ece5d8', 'surface-ivory': '#f4efe8', 'surface-cream': '#f0eae0',
+          'surface-paper-clean': '#fafafa', 'canvas-light-neutral': '#f0f0f0',
+          'border-parchment': '#dbd1bf', 'border-parchment-strong': '#cbbda7',
+          'canvas-slate-deep': '#2c323d', 'surface-slate': '#3b4354', 'surface-slate-elevated': '#4a5366',
+          'surface-slate-muted': '#586172', 'surface-charcoal': '#393b40', 'surface-shadow-dark': '#313743',
+          'surface-footer': '#121212', 'surface-glass-nav': 'rgba(17,17,17,0.75)',
+          'surface-glass-dark': 'rgba(18,18,18,0.8)', 'surface-glass-light': 'rgba(255,255,255,0.12)',
+          'ink-slate': '#3b4255', 'ink-deep': '#24333c', 'ink-muted': '#6b655c',
+          'on-dark': '#ffffff', 'on-dark-warm': '#ece5d8', 'body-dark': 'rgba(255,255,255,0.85)',
+          'muted-dark': 'rgba(255,255,255,0.65)', 'hairline-dark': 'rgba(255,255,255,0.12)',
+          'hairline-gold': 'rgba(211,188,142,0.45)',
+          'accent-coral': '#ff6640', 'accent-azure': '#00c0ff', 'accent-mint': '#33d7a0',
+          'accent-violet': '#cc80ff', 'accent-meadow': '#90cc00', 'accent-ice': '#7af2f2', 'accent-amber': '#ffb00d'
+        },
+        rounded: { none: '0px', sm: '4px', md: '8px', lg: '16px', xl: '20px', full: '9999px' },
+        spacing: { xxs: '4px', xs: '8px', sm: '12px', md: '16px', lg: '24px', xl: '32px', xxl: '48px', section: '88px' }
+      }, null, 2);
+
+      let currentExportFmt = 'css';
+      tokensCodeOutput.textContent = cssTokensExport;
+
+      document.querySelectorAll('[data-export-fmt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentExportFmt = btn.getAttribute('data-export-fmt');
+          document.querySelectorAll('[data-export-fmt]').forEach((b) => b.classList.toggle('active', b === btn));
+          tokensCodeOutput.textContent = currentExportFmt === 'css' ? cssTokensExport : jsonTokensExport;
+        });
+      });
+
+      function setModalOpen(backdrop, open) {
+        backdrop.classList.toggle('open', open);
+        backdrop.setAttribute('aria-hidden', String(!open));
+      }
+
+      ['openTokensModalNav', 'openTokensModalDrawer', 'openTokensModalHero', 'openTokensModalFromElev', 'openTokensModalFromMatrix'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', () => {
+            setDrawerOpen(false);
+            setModalOpen(tokensModalBackdrop, true);
+          });
+        }
+      });
+
+      ['closeTokensModalBtn', 'cancelTokensModalBtn'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', () => setModalOpen(tokensModalBackdrop, false));
+      });
+      tokensModalBackdrop.addEventListener('click', (e) => {
+        if (e.target === tokensModalBackdrop) setModalOpen(tokensModalBackdrop, false);
+      });
+
+      document.getElementById('copyAllTokensBtn').addEventListener('click', () => {
+        const payload = currentExportFmt === 'css' ? cssTokensExport : jsonTokensExport;
+        copyText(payload, 'Copied complete ' + currentExportFmt.toUpperCase() + ' design tokens');
+      });
+
+      ['specimenActionBtn', 'openConfirmModalFromElev', 'openConfirmModalFromMatrix'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', () => setModalOpen(confirmModalBackdrop, true));
+        }
+      });
+
+      ['closeConfirmModalBtn', 'confirmCancelBtn'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', () => setModalOpen(confirmModalBackdrop, false));
+      });
+      confirmModalBackdrop.addEventListener('click', (e) => {
+        if (e.target === confirmModalBackdrop) setModalOpen(confirmModalBackdrop, false);
+      });
+      document.getElementById('confirmProceedBtn').addEventListener('click', () => {
+        setModalOpen(confirmModalBackdrop, false);
+        showToast('Confirmed · modal-framed action completed');
+      });
+
+      // Global Escape handler
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          setDrawerOpen(false);
+          setModalOpen(tokensModalBackdrop, false);
+          setModalOpen(confirmModalBackdrop, false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

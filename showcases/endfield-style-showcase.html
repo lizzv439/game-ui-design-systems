@@ -1,0 +1,5098 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>明日方舟：终末地风格主题 — Endfield Style Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+SC:wght@400;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — MAPPED DIRECTLY FROM DESIGN-endfield.md YAML FRONTMATTER
+       ========================================================================== */
+    :root {
+      /* Brand Yellow & High-Key Accents */
+      --brand-yellow: #ffd800;
+      --brand-yellow-deep: #e9ba15;
+      --brand-yellow-wash: rgba(255, 216, 0, 0.16);
+      --accent-volt: #cbff40;
+      --accent-volt-tint: rgba(203, 255, 64, 0.14);
+      --on-yellow: #000000;
+
+      /* Architectural Light Surfaces */
+      --canvas-white: #ffffff;
+      --surface-offwhite: #f5f6fa;
+      --surface-warm-grey: #f2f1ef;
+      --surface-soft-grey: #f8f8f8;
+      --surface-concrete: #eeeeee;
+      --surface-cool-grey: #e6e8ed;
+
+      /* Carbon Dark Surfaces */
+      --canvas-obsidian: #101010;
+      --canvas-dark: #191919;
+      --surface-carbon: #262626;
+      --surface-dark-card: #282828;
+      --surface-carbon-hover: #484848;
+      --surface-dark-item: rgba(255, 255, 255, 0.06);
+      --surface-scrim: rgba(0, 0, 0, 0.4);
+
+      /* Text Inks */
+      --ink-primary: #262626;
+      --ink-secondary: #4d4d4d;
+      --ink-muted: #787878;
+      --on-dark: #ffffff;
+      --body-dark: #d4d8dd;
+      --muted-dark: #9b9b9b;
+      --disabled-bg-light: #b4b4b4;
+      --disabled-text-dark: #6e6e6e;
+
+      /* Hairline Borders */
+      --border-light: #eeeeee;
+      --border-concrete: #d2d2d2;
+      --border-mid: #9b9b9b;
+      --border-dark: rgba(255, 255, 255, 0.12);
+      --border-dark-strong: rgba(255, 255, 255, 0.3);
+
+      /* CMY Print Calibration & Semantic States */
+      --cmy-cyan: #0098dc;
+      --cmy-magenta: #e6007a;
+      --error: #f96f68;
+      --warning: #f5a623;
+      --success: #48d2a0;
+
+      /* Typography Font Stacks (Open-Source Substitutes per Spec) */
+      --font-display-wide: 'Montserrat', 'Space Grotesk', sans-serif;
+      --font-tech: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      --font-ui-num: 'Plus Jakarta Sans', 'Space Grotesk', sans-serif;
+      --font-cn: 'HarmonyOS Sans SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Typography Scale Tokens */
+      --type-hollow-watermark-size: 120px;
+      --type-display-hero-size: 72px;
+      --type-display-cn-size: 48px;
+      --type-section-en-size: 36px;
+      --type-rail-vertical-size: 28px;
+      --type-heading-lg-size: 28px;
+      --type-counter-num-size: 24px;
+      --type-heading-md-size: 20px;
+      --type-heading-en-size: 18px;
+      --type-body-strong-size: 16px;
+      --type-body-md-size: 15px;
+      --type-button-lg-size: 15px;
+      --type-body-sm-size: 14px;
+      --type-button-sm-size: 13px;
+      --type-meta-code-size: 13px;
+      --type-caption-sm-size: 12px;
+      --type-micro-tag-size: 11px;
+
+      /* Border Radius Scale */
+      --rounded-none: 0px;
+      --rounded-xs: 2px;
+      --rounded-sm: 4px;
+      --rounded-md: 8px;
+      --rounded-lg: 12px;
+      --rounded-full: 9999px;
+
+      /* Spacing System (8px base, 4px fine) */
+      --space-xxs: 4px;
+      --space-xs: 8px;
+      --space-sm: 12px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-xxl: 48px;
+      --space-rail: 52px;
+      --space-section: 96px;
+
+      /* Elevation & Layout Constants */
+      --shadow-dialog: 0 10px 24px rgba(0, 0, 0, 0.25);
+      --shadow-deep: 0 0 24px rgba(0, 0, 0, 0.5);
+      --header-height: 54px;
+      --container-max: 1320px;
+      --ease-mechanical: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE INDUSTRIAL HYGIENE
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--canvas-white);
+      color: var(--ink-primary);
+      font-family: var(--font-cn);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--canvas-white);
+      color: var(--ink-primary);
+      font-size: var(--type-body-md-size);
+      line-height: 1.65;
+      overflow-x: hidden;
+      padding-left: var(--space-rail);
+      padding-top: var(--header-height);
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    button,
+    input,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--ink-primary);
+      outline-offset: 2px;
+    }
+
+    .dark-surface button:focus-visible,
+    .dark-surface a:focus-visible,
+    .dark-surface input:focus-visible {
+      outline-color: var(--brand-yellow);
+    }
+
+    code,
+    .mono-code {
+      font-family: var(--font-tech);
+      font-size: var(--type-meta-code-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Decorative Industrial Surface Patterns */
+    .pattern-hatch-dark {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.07) 0px,
+        rgba(255, 255, 255, 0.07) 2px,
+        transparent 2px,
+        transparent 10px
+      );
+    }
+
+    .pattern-hatch-light {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(38, 38, 38, 0.08) 0px,
+        rgba(38, 38, 38, 0.08) 2px,
+        transparent 2px,
+        transparent 10px
+      );
+    }
+
+    .pattern-hatch-yellow {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(0, 0, 0, 0.1) 0px,
+        rgba(0, 0, 0, 0.1) 2px,
+        transparent 2px,
+        transparent 10px
+      );
+    }
+
+    .pattern-crosshair {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 28v8M28 32h8' stroke='%23d2d2d2' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+      background-size: 64px 64px;
+    }
+
+    .pattern-crosshair-dark {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 28v8M28 32h8' stroke='rgba(255,255,255,0.12)' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+      background-size: 64px 64px;
+    }
+
+    /* CMY 3-Color Print Calibration Bar */
+    .cmy-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 3px;
+      flex-shrink: 0;
+    }
+
+    .cmy-strip span {
+      display: block;
+      width: 14px;
+      height: 3px;
+    }
+
+    .cmy-strip .cmy-c { background-color: var(--cmy-cyan); }
+    .cmy-strip .cmy-m { background-color: var(--cmy-magenta); }
+    .cmy-strip .cmy-y { background-color: var(--brand-yellow); }
+
+    /* 6x2 Micro-Dot Matrix */
+    .dot-matrix-6x2 {
+      display: grid;
+      grid-template-columns: repeat(6, 3px);
+      grid-template-rows: repeat(2, 3px);
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .dot-matrix-6x2 span {
+      display: block;
+      width: 3px;
+      height: 3px;
+      border-radius: var(--rounded-full);
+      background-color: var(--border-mid);
+    }
+
+    /* L-Shaped Corner Brackets */
+    .l-bracket-box {
+      position: relative;
+    }
+
+    .l-bracket-box::before,
+    .l-bracket-box::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+    }
+
+    .l-bracket-box::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid var(--ink-primary);
+      border-left: 2px solid var(--ink-primary);
+    }
+
+    .l-bracket-box::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid var(--ink-primary);
+      border-right: 2px solid var(--ink-primary);
+    }
+
+    .dark-surface .l-bracket-box::before {
+      border-top-color: var(--brand-yellow);
+      border-left-color: var(--brand-yellow);
+    }
+
+    .dark-surface .l-bracket-box::after {
+      border-bottom-color: var(--brand-yellow);
+      border-right-color: var(--brand-yellow);
+    }
+
+    /* ==========================================================================
+       3. DESKTOP SIDE NAVIGATION RAIL (side-nav-rail) & PROGRESS BAR
+       ========================================================================== */
+    .side-nav-rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--space-rail);
+      background-color: var(--canvas-white);
+      border-right: 1px solid var(--border-light);
+      z-index: 110;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: var(--rounded-none);
+    }
+
+    /* progress-bar-yellow: vertical along desktop left rail, horizontal bottom on mobile */
+    .progress-bar-yellow {
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      width: 4px;
+      height: calc(100vh - var(--header-height));
+      background-color: transparent;
+      z-index: 125;
+      pointer-events: none;
+    }
+
+    .progress-bar-yellow-fill {
+      width: 100%;
+      height: 0%;
+      background-color: var(--brand-yellow);
+      border-radius: var(--rounded-none);
+      transition: height 80ms linear, width 80ms linear;
+    }
+
+    .rail-brand-block {
+      width: var(--space-rail);
+      height: var(--header-height);
+      background-color: var(--surface-carbon);
+      color: var(--on-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      border-radius: var(--rounded-none);
+      position: relative;
+    }
+
+    .rail-brand-block::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background-color: var(--brand-yellow);
+    }
+
+    .rail-anchors {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      padding: var(--space-sm) 0;
+    }
+
+    .rail-anchor-link {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--ink-muted);
+      border-radius: var(--rounded-none);
+      transition: color 150ms var(--ease-mechanical), background-color 150ms var(--ease-mechanical);
+    }
+
+    .rail-anchor-link.is-active {
+      color: var(--ink-primary);
+      background-color: var(--surface-offwhite);
+    }
+
+    .rail-anchor-link.is-active::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 6px;
+      bottom: 6px;
+      width: 3px;
+      background-color: var(--ink-primary);
+    }
+
+    .rail-tooltip {
+      position: absolute;
+      left: calc(100% + 10px);
+      top: 50%;
+      transform: translateY(-50%) translateX(-4px);
+      background-color: var(--canvas-dark);
+      color: var(--on-dark);
+      font-family: var(--font-ui-num);
+      font-size: var(--type-micro-tag-size);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      border-left: 3px solid var(--brand-yellow);
+      transition: opacity 150ms var(--ease-mechanical), transform 150ms var(--ease-mechanical);
+    }
+
+    .rail-bottom-tools {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      width: 100%;
+    }
+
+    .rail-icon-btn {
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--ink-secondary);
+      background-color: var(--surface-offwhite);
+      border: 1px solid var(--border-light);
+      border-radius: var(--rounded-none);
+      transition: background-color 150ms var(--ease-mechanical), color 150ms var(--ease-mechanical);
+    }
+
+    .rail-vertical-cta {
+      width: 32px;
+      padding: 14px 0;
+      background-color: var(--surface-carbon);
+      color: var(--on-dark);
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      writing-mode: vertical-rl;
+      font-family: var(--font-ui-num);
+      font-size: var(--type-micro-tag-size);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: background-color 150ms var(--ease-mechanical), color 150ms var(--ease-mechanical);
+    }
+
+    /* ==========================================================================
+       4. PRIMARY NAVBAR (primary-nav-* / mobile-top-header) & MOBILE DRAWER
+       ========================================================================== */
+    .primary-nav {
+      position: fixed;
+      top: 0;
+      left: var(--space-rail);
+      right: 0;
+      height: var(--header-height);
+      background-color: var(--canvas-white);
+      border-bottom: 1px solid var(--border-light);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--space-xl);
+      gap: var(--space-md);
+    }
+
+    .primary-nav-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-width: 0;
+    }
+
+    .primary-nav-mobile-mark {
+      display: none;
+      width: 34px;
+      height: 34px;
+      background-color: var(--surface-carbon);
+      color: var(--on-dark);
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .primary-nav-mobile-mark::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background-color: var(--brand-yellow);
+    }
+
+    .primary-nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--ink-primary);
+    }
+
+    .primary-nav-title {
+      font-family: var(--font-display-wide);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .primary-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+
+    .primary-nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: var(--header-height);
+      padding: 0 14px;
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-family: var(--font-ui-num);
+      font-size: var(--type-button-sm-size);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 150ms var(--ease-mechanical);
+    }
+
+    .primary-nav-link .nav-index {
+      font-family: var(--font-tech);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .primary-nav-link::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 0;
+      height: 3px;
+      background-color: var(--brand-yellow);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms var(--ease-mechanical);
+    }
+
+    .primary-nav-link.is-active {
+      color: var(--ink-primary);
+    }
+
+    .primary-nav-link.is-active .nav-index {
+      color: var(--ink-primary);
+    }
+
+    .primary-nav-link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .primary-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    .primary-nav-icon-btn {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background-color: var(--surface-concrete);
+      color: var(--ink-primary);
+      border-radius: var(--rounded-none);
+      transition: background-color 150ms var(--ease-mechanical);
+    }
+
+    .primary-nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 16px;
+      background-color: var(--surface-carbon);
+      color: var(--on-dark);
+      font-family: var(--font-ui-num);
+      font-size: var(--type-button-sm-size);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: var(--rounded-sm);
+      text-decoration: none;
+      transition: background-color 150ms var(--ease-mechanical);
+    }
+
+    .primary-nav-hamburger {
+      display: none;
+      width: 38px;
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background-color: var(--surface-offwhite);
+      border: 1px solid var(--border-concrete);
+      color: var(--ink-primary);
+      border-radius: var(--rounded-none);
+    }
+
+    /* Mobile Drawer */
+    .drawer-scrim {
+      position: fixed;
+      inset: 0;
+      background-color: var(--surface-scrim);
+      z-index: 190;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-mechanical);
+    }
+
+    .drawer-scrim.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(340px, 88vw);
+      background-color: var(--canvas-white);
+      z-index: 200;
+      transform: translateX(100%);
+      transition: transform 220ms var(--ease-mechanical);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border-concrete);
+      box-shadow: var(--shadow-dialog);
+    }
+
+    .mobile-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .mobile-drawer-head {
+      height: 54px;
+      padding: 0 var(--space-md);
+      background-color: var(--canvas-dark);
+      color: var(--on-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--brand-yellow);
+    }
+
+    .mobile-drawer-close {
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--on-dark);
+      background-color: rgba(255, 255, 255, 0.08);
+      border-radius: var(--rounded-none);
+    }
+
+    .mobile-drawer-nav {
+      padding: var(--space-lg) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .mobile-drawer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 8px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      border-bottom: 1px solid var(--border-concrete);
+      font-family: var(--font-cn);
+      font-size: var(--type-body-strong-size);
+      font-weight: 700;
+    }
+
+    .mobile-drawer-link.is-active {
+      background-color: var(--surface-warm-grey);
+      border-left: 4px solid var(--brand-yellow);
+      padding-left: 12px;
+    }
+
+    .mobile-drawer-foot {
+      padding: var(--space-md);
+      border-top: 1px solid var(--border-light);
+      background-color: var(--surface-offwhite);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* ==========================================================================
+       5. SHARED LAYOUT CONTAINERS, RIBBONS & SECTION HEADERS
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--space-xl);
+    }
+
+    .section-band {
+      position: relative;
+      padding: var(--space-section) 0;
+    }
+
+    .section-band.is-white {
+      background-color: var(--canvas-white);
+      color: var(--ink-primary);
+    }
+
+    .section-band.is-offwhite {
+      background-color: var(--surface-offwhite);
+      color: var(--ink-primary);
+    }
+
+    .section-band.is-dark {
+      background-color: var(--canvas-dark);
+      color: var(--on-dark);
+    }
+
+    /* Asymmetric Vertical Ribbon Frame */
+    .ribbon-shell {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      width: 100%;
+    }
+
+    .vertical-ribbon {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-lg) var(--space-sm);
+      border-radius: var(--rounded-none);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .vertical-ribbon-yellow {
+      background-color: var(--brand-yellow);
+      color: var(--on-yellow);
+    }
+
+    .vertical-ribbon-concrete {
+      background-color: var(--surface-concrete);
+      color: var(--ink-primary);
+    }
+
+    .vertical-ribbon-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: var(--font-display-wide);
+      font-size: var(--type-rail-vertical-size);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 2;
+      white-space: nowrap;
+    }
+
+    .vertical-ribbon-code {
+      font-family: var(--font-ui-num);
+      font-size: var(--type-micro-tag-size);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      position: relative;
+      z-index: 2;
+    }
+
+    .ribbon-contour-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.18;
+      z-index: 1;
+    }
+
+    /* Section Title Lockup (section-title-bar) */
+    .section-title-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-xxl);
+    }
+
+    .title-arrow-block {
+      width: 36px;
+      height: 36px;
+      background-color: var(--surface-carbon);
+      color: var(--brand-yellow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-radius: var(--rounded-none);
+    }
+
+    .dark-surface .title-arrow-block {
+      background-color: var(--brand-yellow);
+      color: var(--on-yellow);
+    }
+
+    .title-text-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .title-en {
+      font-family: var(--font-display-wide);
+      font-size: var(--type-section-en-size);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .title-cn {
+      font-family: var(--font-cn);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      letter-spacing: 0.04em;
+    }
+
+    .dark-surface .title-cn {
+      color: var(--muted-dark);
+    }
+
+    .title-rule-line {
+      flex: 1;
+      height: 1px;
+      background-color: var(--border-concrete);
+      min-width: 24px;
+    }
+
+    .dark-surface .title-rule-line {
+      background-color: var(--border-dark);
+    }
+
+    .title-meta-end {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       6. COMPONENT PRIMITIVES (EXACT YAML SPEC TOKENS)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-family: var(--font-cn);
+      font-size: var(--type-button-lg-size);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease-mechanical),
+                  color 150ms var(--ease-mechanical),
+                  border-color 150ms var(--ease-mechanical),
+                  transform 150ms var(--ease-mechanical);
+    }
+
+    .button-carbon-primary {
+      background-color: var(--surface-carbon);
+      color: var(--on-dark);
+      border-radius: var(--rounded-sm);
+      padding: 12px 24px;
+      height: 44px;
+    }
+
+    .button-yellow-primary {
+      background-color: var(--brand-yellow);
+      color: var(--on-yellow);
+      border-radius: var(--rounded-none);
+      padding: 12px 24px;
+      height: 46px;
+    }
+
+    .button-yellow-pill {
+      background-color: var(--brand-yellow);
+      color: var(--on-yellow);
+      border-radius: var(--rounded-full);
+      padding: 10px 26px;
+      height: 42px;
+    }
+
+    .button-volt-dark {
+      background-color: var(--accent-volt);
+      color: var(--on-yellow);
+      border-radius: var(--rounded-sm);
+      padding: 12px 24px;
+      height: 44px;
+    }
+
+    .button-secondary-light {
+      background-color: var(--surface-warm-grey);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-concrete);
+      border-radius: var(--rounded-sm);
+      padding: 12px 24px;
+      height: 44px;
+    }
+
+    .button-striped-cta {
+      position: relative;
+      background-color: var(--canvas-dark);
+      color: var(--on-dark);
+      border-radius: var(--rounded-none);
+      padding: 12px 28px 12px 32px;
+      height: 48px;
+      border-left: 5px solid var(--brand-yellow);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.07) 0px,
+        rgba(255, 255, 255, 0.07) 2px,
+        transparent 2px,
+        transparent 10px
+      );
+    }
+
+    .button-outline-dark {
+      background-color: transparent;
+      color: var(--on-dark);
+      border: 1px solid var(--border-dark-strong);
+      font-family: var(--font-ui-num);
+      font-size: var(--type-button-sm-size);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: var(--rounded-sm);
+      padding: 10px 20px;
+      height: 40px;
+    }
+
+    .button-disabled-light {
+      background-color: var(--disabled-bg-light);
+      color: var(--canvas-white);
+      border-radius: var(--rounded-sm);
+      padding: 12px 24px;
+      height: 44px;
+      cursor: not-allowed;
+    }
+
+    .circle-arrow-control {
+      width: 40px;
+      height: 40px;
+      background-color: var(--canvas-white);
+      color: var(--ink-primary);
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      border: 1px solid var(--border-concrete);
+      transition: background-color 150ms var(--ease-mechanical),
+                  color 150ms var(--ease-mechanical),
+                  transform 150ms var(--ease-mechanical);
+    }
+
+    .dark-surface .circle-arrow-control {
+      border-color: transparent;
+    }
+
+    /* Pill Switchers */
+    .pill-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .pill-switcher {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 8px 18px;
+      background-color: var(--surface-concrete);
+      color: var(--ink-primary);
+      font-family: var(--font-ui-num);
+      font-size: var(--type-button-sm-size);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: var(--rounded-full);
+      text-decoration: none;
+      transition: background-color 150ms var(--ease-mechanical), color 150ms var(--ease-mechanical);
+    }
+
+    .pill-switcher.is-active {
+      background-color: var(--surface-carbon);
+      color: var(--on-dark);
+    }
+
+    .pill-switcher.is-active-yellow {
+      background-color: var(--brand-yellow);
+      color: var(--on-yellow);
+    }
+
+    .dark-surface .pill-switcher {
+      background-color: var(--surface-dark-item);
+      color: var(--body-dark);
+    }
+
+    .dark-surface .pill-switcher.is-active {
+      background-color: var(--brand-yellow);
+      color: var(--on-yellow);
+    }
+
+    /* Badges */
+    .badge-yellow-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--brand-yellow);
+      color: var(--on-yellow);
+      font-family: var(--font-ui-num);
+      font-size: var(--type-micro-tag-size);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: var(--rounded-none);
+      padding: 3px 8px;
+    }
+
+    .badge-status-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background-color: var(--canvas-dark);
+      color: var(--brand-yellow);
+      font-family: var(--font-ui-num);
+      font-size: var(--type-micro-tag-size);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: var(--rounded-none);
+      padding: 3px 8px;
+    }
+
+    .badge-semantic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-ui-num);
+      font-size: var(--type-micro-tag-size);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: var(--rounded-none);
+      color: var(--on-yellow);
+    }
+
+    /* Precision Text Inputs */
+    .text-input-light {
+      width: 100%;
+      height: 44px;
+      padding: 10px 14px;
+      background-color: var(--canvas-white);
+      color: var(--ink-primary);
+      font-family: var(--font-cn);
+      font-size: var(--type-body-md-size);
+      line-height: 1.4;
+      border: none;
+      border-radius: var(--rounded-sm);
+      box-shadow: inset 0 0 0 1px var(--border-mid);
+      transition: box-shadow 150ms var(--ease-mechanical);
+    }
+
+    .text-input-light::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .text-input-light:focus {
+      outline: none;
+      box-shadow: inset 0 0 0 1.5px var(--ink-primary);
+    }
+
+    .text-input-light:disabled {
+      background-color: var(--surface-soft-grey);
+      color: var(--ink-muted);
+      box-shadow: inset 0 0 0 1px var(--border-concrete);
+      cursor: not-allowed;
+    }
+
+    .text-input-dark {
+      width: 100%;
+      height: 44px;
+      padding: 10px 14px;
+      background-color: var(--surface-dark-card);
+      color: var(--on-dark);
+      font-family: var(--font-cn);
+      font-size: var(--type-body-md-size);
+      line-height: 1.4;
+      border: none;
+      border-radius: var(--rounded-sm);
+      box-shadow: inset 0 0 0 1px var(--border-dark);
+      transition: box-shadow 150ms var(--ease-mechanical);
+    }
+
+    .text-input-dark::placeholder {
+      color: var(--muted-dark);
+    }
+
+    .text-input-dark:focus {
+      outline: none;
+      box-shadow: inset 0 0 0 1.5px var(--brand-yellow);
+    }
+
+    /* Cards & List Rows */
+    .card-lab-light {
+      background-color: var(--surface-offwhite);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--rounded-none);
+      padding: var(--space-lg);
+      position: relative;
+    }
+
+    .card-carbon-dark {
+      background-color: var(--surface-dark-card);
+      color: var(--on-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--rounded-none);
+      padding: var(--space-lg);
+      position: relative;
+    }
+
+    .list-row-light {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      width: 100%;
+      padding: 16px 12px;
+      background-color: transparent;
+      color: var(--ink-primary);
+      border-bottom: 1px solid var(--border-concrete);
+      border-left: 3px solid transparent;
+      border-radius: var(--rounded-none);
+      text-align: left;
+      white-space: normal;
+      transition: background-color 150ms var(--ease-mechanical), border-left-color 150ms var(--ease-mechanical);
+    }
+
+    .list-row-light.is-selected {
+      background-color: var(--surface-warm-grey);
+      border-left-color: var(--brand-yellow);
+    }
+
+    /* ==========================================================================
+       7. SECTION 01: HERO — HIGH-KEY ARCHITECTURAL STAGE + LIVE SPECIMEN
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      background-color: var(--canvas-white);
+      border-bottom: 1px solid var(--border-light);
+      overflow: hidden;
+    }
+
+    .hero-main {
+      position: relative;
+      padding: 64px 0 72px;
+      overflow: hidden;
+    }
+
+    .hero-watermark {
+      position: absolute;
+      top: 14px;
+      left: 24px;
+      font-family: var(--font-display-wide);
+      font-size: var(--type-hollow-watermark-size);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--border-concrete);
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+      z-index: 1;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xxl);
+      align-items: center;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .hero-display-en {
+      font-family: var(--font-display-wide);
+      font-size: var(--type-display-hero-size);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-display-en .accent-stroke {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--ink-primary);
+    }
+
+    .hero-display-cn {
+      font-family: var(--font-cn);
+      font-size: var(--type-display-cn-size);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      color: var(--ink-primary);
+      margin-bottom: var(--space-lg);
+    }
+
+    .hero-lead {
+      font-size: var(--type-body-md-size);
+      color: var(--ink-secondary);
+      max-width: 540px;
+      margin-bottom: var(--space-xl);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+
+    .hero-metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--border-concrete);
+      border-bottom: 1px solid var(--border-concrete);
+    }
+
+    .hero-metric-cell {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-right: 1px solid var(--border-light);
+    }
+
+    .hero-metric-cell:not(:first-child) {
+      padding-left: var(--space-md);
+    }
+
+    .hero-metric-cell:last-child {
+      border-right: none;
+    }
+
+    .hero-metric-val {
+      font-family: var(--font-ui-num);
+      font-size: var(--type-counter-num-size);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.04em;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+
+    .hero-metric-label {
+      font-family: var(--font-ui-num);
+      font-size: var(--type-micro-tag-size);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* Interactive Hero Specimen Instrument */
+    .hero-specimen {
+      background-color: var(--surface-offwhite);
+      border: 1px solid var(--border-concrete);
+      padding: var(--space-lg);
+      position: relative;
+      transition: background-color 220ms var(--ease-mechanical), color 220ms var(--ease-mechanical), border-color 220ms var(--ease-mechanical);
+    }
+
+    .hero-specimen.is-dark-preview {
+      background-color: var(--canvas-dark);
+      color: var(--on-dark);
+      border-color: var(--border-dark-strong);
+    }
+
+    .specimen-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+      border-bottom: 1px solid var(--border-concrete);
+    }
+
+    .hero-specimen.is-dark-preview .specimen-topbar {
+      border-bottom-color: var(--border-dark);
+    }
+
+    .specimen-svg-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background-color: var(--canvas-white);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-specimen.is-dark-preview .specimen-svg-stage {
+      background-color: var(--canvas-obsidian);
+      border-color: var(--border-dark);
+    }
+
+    .specimen-fade-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 44px;
+      background: linear-gradient(180deg, transparent, var(--canvas-white));
+      pointer-events: none;
+    }
+
+    .hero-specimen.is-dark-preview .specimen-fade-bottom {
+      background: linear-gradient(180deg, transparent, var(--canvas-obsidian));
+    }
+
+    .specimen-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .specimen-readout {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--border-concrete);
+    }
+
+    .hero-specimen.is-dark-preview .specimen-readout {
+      border-top-color: var(--border-dark);
+    }
+
+    .readout-chip {
+      padding: 8px 10px;
+      background-color: var(--canvas-white);
+      border: 1px solid var(--border-light);
+    }
+
+    .hero-specimen.is-dark-preview .readout-chip {
+      background-color: var(--surface-dark-card);
+      border-color: var(--border-dark);
+    }
+
+    .readout-chip-k {
+      font-family: var(--font-ui-num);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .hero-specimen.is-dark-preview .readout-chip-k {
+      color: var(--muted-dark);
+    }
+
+    .readout-chip-v {
+      font-family: var(--font-tech);
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       8. SECTION 02: SIGNATURE LAYOUT PARADIGM & CARD MECHANICS
+       ========================================================================== */
+    .layout-workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: stretch;
+      margin-bottom: var(--space-xxl);
+    }
+
+    .layout-blueprint-box {
+      background-color: var(--canvas-white);
+      border: 1px solid var(--border-concrete);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .viewport-sim-frame {
+      background-color: var(--surface-offwhite);
+      border: 1px solid var(--border-concrete);
+      padding: var(--space-md);
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .sim-device {
+      width: 100%;
+      background-color: var(--canvas-white);
+      border: 1px solid var(--ink-primary);
+      transition: max-width 220ms var(--ease-mechanical);
+      overflow: hidden;
+    }
+
+    .sim-device.mode-desktop { max-width: 100%; }
+    .sim-device.mode-tablet { max-width: 390px; }
+    .sim-device.mode-mobile { max-width: 240px; }
+
+    .sim-topbar {
+      height: 22px;
+      background-color: var(--canvas-white);
+      border-bottom: 1px solid var(--border-concrete);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      font-family: var(--font-ui-num);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .sim-body {
+      display: grid;
+      grid-template-columns: 22px 24px minmax(0, 1fr);
+      min-height: 180px;
+    }
+
+    .sim-device.mode-tablet .sim-body,
+    .sim-device.mode-mobile .sim-body {
+      grid-template-columns: 1fr;
+    }
+
+    .sim-rail {
+      background-color: var(--canvas-white);
+      border-right: 1px solid var(--border-concrete);
+      border-left: 3px solid var(--brand-yellow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+    }
+
+    .sim-device.mode-tablet .sim-rail,
+    .sim-device.mode-mobile .sim-rail {
+      display: none;
+    }
+
+    .sim-ribbon {
+      background-color: var(--brand-yellow);
+      color: var(--on-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display-wide);
+      font-size: 8px;
+      font-weight: 800;
+      writing-mode: vertical-rl;
+      letter-spacing: 0.12em;
+    }
+
+    .sim-device.mode-tablet .sim-ribbon,
+    .sim-device.mode-mobile .sim-ribbon {
+      writing-mode: horizontal-tb;
+      height: 20px;
+      justify-content: flex-start;
+      padding: 0 8px;
+    }
+
+    .sim-content {
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      background-color: var(--canvas-white);
+    }
+
+    .sim-device.mode-tablet .sim-content {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sim-device.mode-mobile .sim-content {
+      grid-template-columns: 1fr;
+    }
+
+    .sim-card-stub {
+      background-color: var(--surface-offwhite);
+      border: 1px solid var(--border-concrete);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .sim-card-stub.is-dark-stub {
+      background-color: var(--canvas-dark);
+      border-color: var(--surface-carbon);
+    }
+
+    .sim-bar {
+      height: 6px;
+      background-color: var(--surface-carbon);
+      width: 68%;
+    }
+
+    .sim-card-stub.is-dark-stub .sim-bar {
+      background-color: var(--brand-yellow);
+    }
+
+    .sim-bar-sm {
+      height: 4px;
+      background-color: var(--border-concrete);
+      width: 90%;
+    }
+
+    .sim-card-stub.is-dark-stub .sim-bar-sm {
+      background-color: var(--muted-dark);
+    }
+
+    .sim-mobile-progress {
+      display: none;
+      height: 4px;
+      background-color: var(--brand-yellow);
+      width: 65%;
+    }
+
+    .sim-device.mode-mobile .sim-mobile-progress {
+      display: block;
+    }
+
+    /* Card Mechanics Interactive Grid */
+    .mechanics-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .cards-3col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .specimen-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      background-color: var(--canvas-white);
+      border: 1px solid var(--border-concrete);
+      border-radius: var(--rounded-none);
+      padding: var(--space-lg);
+      position: relative;
+      transition: border-color 150ms var(--ease-mechanical), background-color 150ms var(--ease-mechanical);
+    }
+
+    .specimen-card.is-lab {
+      background-color: var(--surface-offwhite);
+      border-color: var(--border-light);
+    }
+
+    .specimen-card.is-dark-card {
+      background-color: var(--surface-dark-card);
+      color: var(--on-dark);
+      border-color: var(--border-dark);
+    }
+
+    .specimen-card-media {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: var(--canvas-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--rounded-none);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .specimen-card.is-dark-card .specimen-card-media {
+      background-color: var(--canvas-obsidian);
+      border-color: var(--border-dark);
+    }
+
+    .specimen-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .specimen-card-title {
+      font-family: var(--font-cn);
+      font-size: var(--type-heading-md-size);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .specimen-card-desc {
+      font-size: var(--type-body-sm-size);
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .specimen-card.is-dark-card .specimen-card-desc {
+      color: var(--body-dark);
+    }
+
+    .specimen-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--border-concrete);
+      font-family: var(--font-tech);
+      font-size: var(--type-meta-code-size);
+      color: var(--ink-muted);
+    }
+
+    .specimen-card.is-dark-card .specimen-card-foot {
+      border-top-color: var(--border-dark);
+      color: var(--muted-dark);
+    }
+
+    .list-mechanics-panel {
+      margin-top: var(--space-xl);
+      background-color: var(--canvas-white);
+      border: 1px solid var(--border-concrete);
+      padding: var(--space-lg);
+    }
+
+    .list-row-btn {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      white-space: normal;
+      width: 100%;
+      gap: var(--space-md);
+      padding: 16px 12px;
+      border-bottom: 1px solid var(--border-concrete);
+      border-left: 3px solid transparent;
+      text-align: left;
+      transition: background-color 150ms var(--ease-mechanical), border-left-color 150ms var(--ease-mechanical);
+    }
+
+    .list-row-btn:last-child {
+      border-bottom: none;
+    }
+
+    .list-row-btn.is-selected {
+      background-color: var(--surface-warm-grey);
+      border-left-color: var(--brand-yellow);
+    }
+
+    .list-row-main {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-width: 0;
+    }
+
+    .list-row-title {
+      font-family: var(--font-cn);
+      font-size: var(--type-body-strong-size);
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    /* Part B: Carbon Dark Contrast Chapter */
+    .dark-chapter-band {
+      position: relative;
+      background-color: var(--canvas-dark);
+      color: var(--on-dark);
+      overflow: hidden;
+    }
+
+    .dark-chapter-inner {
+      position: relative;
+      padding: 72px 0;
+    }
+
+    .dial-bg-svg {
+      position: absolute;
+      right: -120px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 520px;
+      height: 520px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .carousel-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .carousel-media-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: var(--canvas-obsidian);
+      border: 1px solid var(--border-dark-strong);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .carousel-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .carousel-counter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .counter-num {
+      font-family: var(--font-ui-num);
+      font-size: var(--type-counter-num-size);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .counter-num .counter-active {
+      color: var(--brand-yellow);
+      font-weight: 800;
+    }
+
+    .carousel-arrows {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .carousel-progress-track {
+      width: 100%;
+      height: 4px;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .carousel-progress-fill {
+      height: 100%;
+      background-color: var(--brand-yellow);
+      width: 25%;
+      transition: width 220ms var(--ease-mechanical);
+    }
+
+    /* ==========================================================================
+       9. SECTION 03: COLOR SYSTEM & ELEVATION LADDER
+       ========================================================================== */
+    .palette-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xxl);
+    }
+
+    /* Explicit card-button CSS hygiene per spec */
+    .swatch-card {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      white-space: normal;
+      width: 100%;
+      background-color: var(--surface-offwhite);
+      border: 1px solid var(--border-concrete);
+      border-radius: var(--rounded-none);
+      overflow: hidden;
+      text-align: left;
+      transition: border-color 150ms var(--ease-mechanical), transform 150ms var(--ease-mechanical);
+    }
+
+    .swatch-card.is-hidden {
+      display: none;
+    }
+
+    .swatch-chip {
+      height: 84px;
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .swatch-chip.is-alpha-bg {
+      background-image:
+        linear-gradient(45deg, #e6e8ed 25%, transparent 25%),
+        linear-gradient(-45deg, #e6e8ed 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e6e8ed 75%),
+        linear-gradient(-45deg, transparent 75%, #e6e8ed 75%);
+      background-size: 12px 12px;
+      background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+    }
+
+    .swatch-alpha-layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    .swatch-copy-pill {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-ui-num);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      background-color: rgba(16, 16, 16, 0.78);
+      color: var(--on-dark);
+    }
+
+    .swatch-contrast-pill {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-tech);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      background-color: rgba(255, 255, 255, 0.9);
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .swatch-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .swatch-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-token {
+      font-family: var(--font-tech);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      word-break: break-word;
+    }
+
+    .swatch-hex {
+      font-family: var(--font-tech);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .swatch-role {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    /* Complete Secondary Token Matrix (Inks, Borders, Semantic) */
+    .aux-tokens-box {
+      border: 1px solid var(--border-concrete);
+      background-color: var(--canvas-white);
+      margin-bottom: var(--space-xxl);
+    }
+
+    .aux-tokens-header {
+      padding: 14px 18px;
+      background-color: var(--surface-offwhite);
+      border-bottom: 1px solid var(--border-concrete);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .aux-tokens-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .aux-token-btn {
+      display: flex;
+      align-items: stretch;
+      justify-content: flex-start;
+      white-space: normal;
+      width: 100%;
+      gap: 10px;
+      padding: 12px 14px;
+      border-right: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      text-align: left;
+      transition: background-color 140ms var(--ease-mechanical);
+    }
+
+    .aux-token-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .aux-token-copy {
+      display: inline-flex;
+      align-items: center;
+      color: var(--ink-muted);
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .aux-token-cta {
+      grid-column: span 2;
+      background-color: var(--surface-carbon);
+      color: var(--on-dark);
+      border-bottom: 1px solid var(--surface-carbon);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .aux-dot {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      border: 1px solid var(--border-concrete);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .aux-token-name {
+      font-family: var(--font-tech);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      display: block;
+    }
+
+    .aux-token-val {
+      font-family: var(--font-tech);
+      font-size: 11px;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    /* Physical Elevation Ladder (Level 0 - 3) */
+    .elevation-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .elevation-card {
+      background-color: var(--surface-offwhite);
+      border: 1px solid var(--border-concrete);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .elevation-stage {
+      height: 124px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--canvas-white);
+      border: 1px solid var(--border-light);
+    }
+
+    .elev-demo-0 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 22px;
+      width: 100%;
+      height: 100%;
+    }
+
+    .elev-demo-1 {
+      width: 78%;
+      height: 68px;
+      background-color: var(--canvas-white);
+      border: 1px solid var(--border-concrete);
+      box-shadow: inset 0 0 0 1px var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-tech);
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .elev-demo-2 {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .elev-demo-2-stroke {
+      font-family: var(--font-display-wide);
+      font-size: 38px;
+      font-weight: 800;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--border-mid);
+      letter-spacing: 0.06em;
+    }
+
+    .elev-demo-3-scrim {
+      width: 100%;
+      height: 100%;
+      background-color: var(--surface-scrim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .elev-demo-3-modal {
+      width: 84%;
+      height: 76px;
+      background-color: var(--canvas-white);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-dialog);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .elev-demo-3-head {
+      height: 18px;
+      background-color: var(--canvas-dark);
+      border-bottom: 2px solid var(--brand-yellow);
+    }
+
+    .elev-demo-3-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-tech);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    /* ==========================================================================
+       10. SECTION 04: TYPOGRAPHY SCALE & GEOMETRIC MICRO-MOTIFS
+       ========================================================================== */
+    .font-stack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .font-stack-card {
+      background-color: var(--canvas-white);
+      border: 1px solid var(--border-concrete);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .font-specimen-big {
+      font-size: 34px;
+      line-height: 1.05;
+      color: var(--ink-primary);
+      margin: 4px 0;
+    }
+
+    .type-scale-table {
+      background-color: var(--canvas-white);
+      border: 1px solid var(--border-concrete);
+      margin-bottom: var(--space-xxl);
+      overflow: hidden;
+    }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: 200px 180px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      padding: 18px var(--space-lg);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .type-row:last-child {
+      border-bottom: none;
+    }
+
+    .type-token-col {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .type-spec-col {
+      font-family: var(--font-tech);
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.5;
+    }
+
+    .type-sample-col {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .type-hollow-sample {
+      font-family: var(--font-display-wide);
+      font-size: clamp(44px, 6vw, 88px);
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: transparent;
+      -webkit-text-stroke: 1.25px var(--border-mid);
+      position: relative;
+      display: inline-block;
+    }
+
+    .type-hollow-overlay {
+      position: relative;
+      margin-top: -26px;
+      font-family: var(--font-cn);
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--ink-primary);
+    }
+
+    /* Micro-Motifs 6-Card Grid (3x2 desktop, 2x3 tablet, 1x6 mobile) */
+    .motifs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .motif-card {
+      background-color: var(--canvas-white);
+      border: 1px solid var(--border-concrete);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .motif-canvas {
+      height: 132px;
+      border: 1px solid var(--border-light);
+      background-color: var(--surface-offwhite);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .radius-ladder-viz {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      width: 100%;
+      padding: 0 12px;
+      align-items: center;
+    }
+
+    .radius-chip-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .radius-shape {
+      width: 34px;
+      height: 34px;
+      background-color: var(--surface-carbon);
+      border: 2px solid var(--brand-yellow);
+    }
+
+    .radius-lbl {
+      font-family: var(--font-tech);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .difference-demo-bar {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--canvas-white) 50%, var(--canvas-obsidian) 50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .difference-demo-text {
+      font-family: var(--font-display-wide);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #ffffff;
+      mix-blend-mode: difference;
+    }
+
+    /* ==========================================================================
+       11. SECTION 05: INTERACTIVE COMPONENT MATRIX
+       ========================================================================== */
+    .matrix-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .matrix-panel {
+      padding: var(--space-xl);
+      border: 1px solid var(--border-concrete);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .matrix-panel.is-light {
+      background-color: var(--canvas-white);
+      color: var(--ink-primary);
+    }
+
+    .matrix-panel.is-dark {
+      background-color: var(--canvas-dark);
+      color: var(--on-dark);
+      border-color: var(--surface-carbon);
+    }
+
+    .matrix-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--border-concrete);
+    }
+
+    .matrix-panel.is-dark .matrix-panel-head {
+      border-bottom-color: var(--border-dark);
+    }
+
+    .matrix-group-label {
+      font-family: var(--font-ui-num);
+      font-size: var(--type-micro-tag-size);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: var(--space-xs);
+    }
+
+    .matrix-panel.is-dark .matrix-group-label {
+      color: var(--muted-dark);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .input-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-ui-num);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .progress-demo-bar {
+      width: 100%;
+      height: 4px;
+      background-color: var(--surface-concrete);
+      margin: 10px 0;
+      overflow: hidden;
+    }
+
+    .matrix-panel.is-dark .progress-demo-bar {
+      background-color: var(--border-dark);
+    }
+
+    .progress-demo-fill {
+      height: 100%;
+      background-color: var(--brand-yellow);
+      width: 64%;
+      transition: width 220ms var(--ease-mechanical);
+    }
+
+    /* Do's & Don'ts Grid */
+    .dos-donts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .rule-panel {
+      background-color: var(--surface-offwhite);
+      border: 1px solid var(--border-concrete);
+      padding: var(--space-lg);
+    }
+
+    .rule-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: 2px solid var(--surface-carbon);
+    }
+
+    .rule-panel.is-dont .rule-panel-head {
+      border-bottom-color: var(--error);
+    }
+
+    .rule-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rule-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: var(--type-body-sm-size);
+      color: var(--ink-secondary);
+    }
+
+    .rule-marker {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-ui-num);
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .rule-marker.is-do {
+      background-color: var(--success);
+      color: var(--on-yellow);
+    }
+
+    .rule-marker.is-dont {
+      background-color: var(--error);
+      color: var(--on-dark);
+    }
+
+    /* ==========================================================================
+       12. SIGNATURE FOOTER (footer-section)
+       ========================================================================== */
+    .footer-section {
+      background-color: var(--canvas-obsidian);
+      color: var(--muted-dark);
+      font-size: var(--type-caption-sm-size);
+      padding: var(--space-xxl) 0 0;
+      border-top: 4px solid var(--brand-yellow);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: var(--space-xl);
+      padding-bottom: var(--space-xxl);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .footer-brand-title {
+      font-family: var(--font-display-wide);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-dark);
+      margin-bottom: var(--space-sm);
+    }
+
+    .footer-col-title {
+      font-family: var(--font-ui-num);
+      font-size: var(--type-micro-tag-size);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--on-dark);
+      margin-bottom: var(--space-sm);
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      color: var(--muted-dark);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 140ms var(--ease-mechanical);
+      text-align: left;
+    }
+
+    .footer-bottom-strip {
+      padding: var(--space-lg) 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--disabled-text-dark);
+    }
+
+    .footer-hatch-bar {
+      height: 10px;
+      width: 100%;
+      background-color: var(--canvas-dark);
+    }
+
+    /* ==========================================================================
+       13. DIALOG MODAL (dialog-card-light) & STYLE-MATCHED TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: var(--surface-scrim);
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-mechanical);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .dialog-card-light {
+      width: min(760px, 100%);
+      max-height: 86vh;
+      background-color: var(--canvas-white);
+      color: var(--ink-primary);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-dialog);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(12px);
+      transition: transform 200ms var(--ease-mechanical);
+    }
+
+    .modal-backdrop.is-open .dialog-card-light {
+      transform: translateY(0);
+    }
+
+    .dialog-header {
+      padding: 18px 28px;
+      background-color: var(--canvas-dark);
+      color: var(--on-dark);
+      border-bottom: 3px solid var(--brand-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .dialog-close-btn {
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--on-dark);
+      border-radius: var(--rounded-sm);
+      transition: background-color 140ms var(--ease-mechanical);
+    }
+
+    .dialog-body {
+      padding: 24px 28px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .code-export-box {
+      background-color: var(--canvas-obsidian);
+      color: var(--body-dark);
+      border: 1px solid var(--surface-carbon);
+      padding: var(--space-md);
+      font-family: var(--font-tech);
+      font-size: 12px;
+      line-height: 1.6;
+      max-height: 360px;
+      overflow: auto;
+      white-space: pre;
+      scrollbar-width: thin;
+      scrollbar-color: var(--brand-yellow) var(--canvas-dark);
+    }
+
+    .code-export-box::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    .code-export-box::-webkit-scrollbar-track {
+      background: var(--canvas-dark);
+    }
+
+    .code-export-box::-webkit-scrollbar-thumb {
+      background: var(--brand-yellow);
+    }
+
+    .dialog-footer {
+      padding: 16px 28px;
+      background-color: var(--surface-offwhite);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Toast Notification (rounded.md = 8px per spec) */
+    .toast-banner {
+      position: fixed;
+      right: var(--space-lg);
+      bottom: var(--space-lg);
+      z-index: 400;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--canvas-dark);
+      color: var(--on-dark);
+      border-left: 4px solid var(--brand-yellow);
+      border-radius: var(--rounded-md);
+      box-shadow: var(--shadow-dialog);
+      padding: 12px 18px;
+      font-family: var(--font-tech);
+      font-size: 13px;
+      font-weight: 500;
+      transform: translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-mechanical), transform 180ms var(--ease-mechanical);
+    }
+
+    .toast-banner.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       14. HOVER STATES — STRICTLY WRAPPED IN @media (any-hover: hover)
+       ========================================================================== */
+    @media (any-hover: hover) {
+      .rail-anchor-link:hover {
+        color: var(--ink-primary);
+        background-color: var(--surface-offwhite);
+      }
+
+      .rail-anchor-link:hover .rail-tooltip {
+        opacity: 1;
+        transform: translateY(-50%) translateX(0);
+      }
+
+      .rail-icon-btn:hover {
+        background-color: var(--brand-yellow);
+        color: var(--on-yellow);
+        border-color: var(--brand-yellow);
+      }
+
+      .rail-vertical-cta:hover {
+        background-color: var(--brand-yellow);
+        color: var(--on-yellow);
+      }
+
+      .primary-nav-link:hover {
+        color: var(--ink-primary);
+      }
+
+      .primary-nav-icon-btn:hover {
+        background-color: var(--brand-yellow);
+        color: var(--on-yellow);
+      }
+
+      .primary-nav-cta:hover,
+      .button-carbon-primary:hover {
+        background-color: var(--surface-carbon-hover);
+      }
+
+      .button-yellow-primary:hover,
+      .button-yellow-pill:hover {
+        background-color: var(--brand-yellow-deep);
+      }
+
+      .button-volt-dark:hover {
+        filter: brightness(0.92);
+      }
+
+      .button-secondary-light:hover {
+        background-color: var(--surface-concrete);
+        color: var(--ink-primary);
+      }
+
+      .button-striped-cta:hover {
+        background-color: var(--surface-carbon);
+        padding-left: 36px;
+      }
+
+      .button-outline-dark:hover {
+        border-color: var(--brand-yellow);
+        color: var(--brand-yellow);
+      }
+
+      .circle-arrow-control:hover {
+        background-color: var(--brand-yellow);
+        color: var(--on-yellow);
+        transform: scale(1.05);
+      }
+
+      .pill-switcher:hover:not(.is-active):not(.is-active-yellow) {
+        background-color: var(--border-concrete);
+      }
+
+      .dark-surface .pill-switcher:hover:not(.is-active) {
+        background-color: rgba(255, 255, 255, 0.14);
+        color: var(--on-dark);
+      }
+
+      .swatch-card:hover {
+        border-color: var(--ink-primary);
+        transform: translateY(-2px);
+      }
+
+      .aux-token-btn:hover {
+        background-color: var(--surface-warm-grey);
+      }
+
+      .aux-token-cta:hover {
+        background-color: var(--surface-carbon-hover);
+      }
+
+      .list-row-btn:hover {
+        background-color: var(--surface-warm-grey);
+        border-left-color: var(--brand-yellow);
+      }
+
+      .specimen-card:hover {
+        border-color: var(--ink-primary);
+      }
+
+      .specimen-card.is-dark-card:hover {
+        border-color: var(--brand-yellow);
+      }
+
+      .footer-links a:hover,
+      .footer-links button:hover {
+        color: var(--brand-yellow);
+      }
+
+      .dialog-close-btn:hover {
+        background-color: var(--brand-yellow);
+        color: var(--on-yellow);
+      }
+    }
+
+    /* ==========================================================================
+       15. RESPONSIVE BREAKPOINTS (LAPTOP / TABLET / MOBILE <= 767px)
+       ========================================================================== */
+    @media (max-width: 1279px) {
+      .hero-display-en {
+        font-size: 56px;
+      }
+
+      .hero-display-cn {
+        font-size: 40px;
+      }
+
+      .hero-watermark {
+        font-size: 92px;
+      }
+
+      .elevation-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Tablet (<= 1023px): Hide left rail -> mobile-top-header; vertical ribbon -> horizontal top bar */
+    @media (max-width: 1023px) {
+      body {
+        padding-left: 0;
+      }
+
+      .side-nav-rail {
+        display: none;
+      }
+
+      .primary-nav {
+        left: 0;
+        padding: 0 var(--space-md);
+      }
+
+      .primary-nav-mobile-mark {
+        display: inline-flex;
+      }
+
+      .primary-nav-links {
+        display: none;
+      }
+
+      .primary-nav-hamburger {
+        display: inline-flex;
+      }
+
+      /* progress-bar-yellow shifts to bottom horizontal bar on narrow viewports */
+      .progress-bar-yellow {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 4px;
+      }
+
+      .progress-bar-yellow-fill {
+        height: 100%;
+        width: 0%;
+      }
+
+      .ribbon-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .vertical-ribbon {
+        flex-direction: row;
+        padding: 12px var(--space-md);
+        width: 100%;
+      }
+
+      .vertical-ribbon-text {
+        writing-mode: horizontal-tb;
+        transform: none;
+        font-size: 16px;
+        letter-spacing: 0.1em;
+      }
+
+      .hero-grid,
+      .layout-workbench,
+      .carousel-grid,
+      .matrix-split,
+      .dos-donts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards-3col,
+      .swatch-grid,
+      .aux-tokens-grid,
+      .font-stack-grid,
+      .motifs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .aux-token-cta {
+        grid-column: span 1;
+      }
+
+      .type-row {
+        grid-template-columns: 160px minmax(0, 1fr);
+      }
+
+      .type-spec-col {
+        grid-column: 1 / -1;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Mobile (<= 767px) */
+    @media (max-width: 767px) {
+      .container {
+        padding: 0 var(--space-md);
+      }
+
+      .section-band {
+        padding: var(--space-xxl) 0;
+      }
+
+      .hero-main {
+        padding: 36px 0 44px;
+      }
+
+      .hero-display-en {
+        font-size: 40px;
+      }
+
+      .hero-display-cn {
+        font-size: 30px;
+      }
+
+      .hero-watermark {
+        font-size: 56px;
+        top: 6px;
+        left: 12px;
+      }
+
+      .title-en {
+        font-size: 24px;
+      }
+
+      .title-meta-end {
+        display: none;
+      }
+
+      .primary-nav-title {
+        font-size: 11px;
+      }
+
+      .primary-nav-cta span {
+        display: none;
+      }
+
+      .hero-metrics-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-metric-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border-light);
+        padding: 12px 0;
+      }
+
+      .hero-metric-cell:not(:first-child) {
+        padding-left: 0;
+      }
+
+      .hero-metric-cell:last-child {
+        border-bottom: none;
+      }
+
+      .cards-3col,
+      .swatch-grid,
+      .aux-tokens-grid,
+      .elevation-grid,
+      .font-stack-grid,
+      .motifs-grid,
+      .footer-grid,
+      .specimen-readout {
+        grid-template-columns: 1fr;
+      }
+
+      .type-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 16px;
+      }
+
+      .list-row-btn {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .list-row-main {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .matrix-panel {
+        padding: var(--space-md);
+      }
+
+      .dialog-header,
+      .dialog-body,
+      .dialog-footer {
+        padding-left: var(--space-md);
+        padding-right: var(--space-md);
+      }
+
+      .dialog-footer .btn {
+        border-radius: var(--rounded-xs);
+        width: 100%;
+      }
+
+      .toast-banner {
+        left: var(--space-md);
+        right: var(--space-md);
+        bottom: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Progress Bar (Desktop: Left Vertical 4px / Mobile: Bottom Horizontal 4px) -->
+  <div class="progress-bar-yellow" aria-hidden="true">
+    <div class="progress-bar-yellow-fill" id="scrollProgressFill"></div>
+  </div>
+
+  <!-- Desktop Left Permanent Navigation Rail (side-nav-rail) -->
+  <aside class="side-nav-rail" aria-label="Section rail navigation">
+    <a href="#overview" class="rail-brand-block" title="Return to top">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 4H20V8H8V11H17V15H8V20H4V4Z" fill="#ffffff"/>
+        <rect x="16" y="16" width="4" height="4" fill="#ffd800"/>
+      </svg>
+    </a>
+
+    <nav class="rail-anchors">
+      <a href="#overview" class="rail-anchor-link is-active" data-spy="overview" aria-label="Overview">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="5" height="5" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="9" y="2" width="5" height="5" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="2" y="9" width="5" height="5" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="9" y="9" width="5" height="5" fill="currentColor"/>
+        </svg>
+        <span class="rail-tooltip">01 Overview</span>
+      </a>
+      <a href="#layout" class="rail-anchor-link" data-spy="layout" aria-label="Layout Paradigm">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="3" height="12" fill="currentColor"/>
+          <rect x="7" y="2" width="7" height="5" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="7" y="9" width="7" height="5" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="rail-tooltip">02 Layout</span>
+      </a>
+      <a href="#palette" class="rail-anchor-link" data-spy="palette" aria-label="Color and Elevation">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="12" height="4" fill="currentColor"/>
+          <rect x="2" y="8" width="5" height="6" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="9" y="8" width="5" height="6" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="rail-tooltip">03 Palette</span>
+      </a>
+      <a href="#typography" class="rail-anchor-link" data-spy="typography" aria-label="Typography and Motifs">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 3H13V5H9V13H7V5H3V3Z" fill="currentColor"/>
+        </svg>
+        <span class="rail-tooltip">04 Type &amp; Motifs</span>
+      </a>
+      <a href="#components" class="rail-anchor-link" data-spy="components" aria-label="Component Matrix">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="2" y="3" width="12" height="4" rx="2" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="2" y="9" width="12" height="4" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="rail-tooltip">05 Components</span>
+      </a>
+    </nav>
+
+    <div class="rail-bottom-tools">
+      <button type="button" class="rail-icon-btn" id="railOpenDialogBtn" aria-label="Open modal specimen" title="Preview Modal Specimen">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M2 6H14" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </button>
+      <button type="button" class="rail-vertical-cta" data-open-tokens>TOKENS</button>
+    </div>
+  </aside>
+
+  <!-- Primary Top Navigation Bar (primary-nav-* / mobile-top-header) -->
+  <header class="primary-nav" role="banner">
+    <div class="primary-nav-left">
+      <a href="#overview" class="primary-nav-mobile-mark" aria-label="Brand home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 4H20V8H8V11H17V15H8V20H4V4Z" fill="#ffffff"/>
+          <rect x="16" y="16" width="4" height="4" fill="#ffd800"/>
+        </svg>
+      </a>
+      <a href="#overview" class="primary-nav-brand">
+        <span class="primary-nav-title">ENDFIELD // 终末地风格主题</span>
+        <span class="badge-yellow-tag">ALPHA</span>
+      </a>
+    </div>
+
+    <nav aria-label="Primary sections">
+      <ul class="primary-nav-links">
+        <li><a href="#overview" class="primary-nav-link is-active" data-spy="overview"><span class="nav-index">01</span>Overview</a></li>
+        <li><a href="#layout" class="primary-nav-link" data-spy="layout"><span class="nav-index">02</span>Layout</a></li>
+        <li><a href="#palette" class="primary-nav-link" data-spy="palette"><span class="nav-index">03</span>Palette</a></li>
+        <li><a href="#typography" class="primary-nav-link" data-spy="typography"><span class="nav-index">04</span>Type &amp; Motifs</a></li>
+        <li><a href="#components" class="primary-nav-link" data-spy="components"><span class="nav-index">05</span>Components</a></li>
+      </ul>
+    </nav>
+
+    <div class="primary-nav-actions">
+      <button type="button" class="primary-nav-icon-btn" id="headerCopyYellowBtn" title="Copy Safety Yellow #ffd800" aria-label="Copy Safety Yellow token">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="12" height="12" fill="#ffd800" stroke="#262626" stroke-width="1.5"/>
+        </svg>
+      </button>
+      <button type="button" class="primary-nav-cta" data-open-tokens>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M5 4L1 8L5 12M11 4L15 8L11 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+        </svg>
+        <span>Export CSS</span>
+      </button>
+      <button type="button" class="primary-nav-hamburger" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M2 4H16M2 9H16M2 14H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Out Drawer -->
+  <div class="drawer-scrim" id="drawerScrim"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation drawer" aria-hidden="true">
+    <div class="mobile-drawer-head pattern-hatch-dark">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="badge-yellow-tag">INDEX</span>
+        <span class="mono-code" style="color:#ffffff;">SYSTEM NAVIGATION</span>
+      </div>
+      <button type="button" class="mobile-drawer-close" id="drawerCloseBtn" aria-label="Close navigation menu">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 3L13 13M13 3L3 13" stroke="currentColor" stroke-width="1.8"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-drawer-nav">
+      <a href="#overview" class="mobile-drawer-link is-active" data-spy="overview">
+        <span>01 — 风格概览与实时样本</span>
+        <span class="mono-code">OVERVIEW</span>
+      </a>
+      <a href="#layout" class="mobile-drawer-link" data-spy="layout">
+        <span>02 — 空间范式与卡片机制</span>
+        <span class="mono-code">LAYOUT</span>
+      </a>
+      <a href="#palette" class="mobile-drawer-link" data-spy="palette">
+        <span>03 — 色彩体系与平面层级</span>
+        <span class="mono-code">PALETTE</span>
+      </a>
+      <a href="#typography" class="mobile-drawer-link" data-spy="typography">
+        <span>04 — 字排层级与硬件母题</span>
+        <span class="mono-code">TYPE</span>
+      </a>
+      <a href="#components" class="mobile-drawer-link" data-spy="components">
+        <span>05 — 通用组件交互矩阵</span>
+        <span class="mono-code">UI LAB</span>
+      </a>
+    </nav>
+    <div class="mobile-drawer-foot">
+      <div class="cmy-strip" aria-hidden="true">
+        <span class="cmy-c"></span>
+        <span class="cmy-m"></span>
+        <span class="cmy-y"></span>
+      </div>
+      <button type="button" class="btn button-yellow-primary" style="width:100%;" data-open-tokens>
+        导出 :root CSS 变量
+      </button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ========================================================================
+         SECTION 01: HERO — HIGH-KEY ARCHITECTURAL STAGE + INTERACTIVE SPECIMEN
+         ======================================================================== -->
+    <section id="overview" class="hero-section">
+      <div class="ribbon-shell">
+        <div class="vertical-ribbon vertical-ribbon-yellow">
+          <svg class="ribbon-contour-bg" viewBox="0 0 80 600" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M-10 40 C 30 70, 50 110, 90 130 M-10 110 C 45 140, 20 200, 90 230 M-10 220 C 50 250, 30 320, 90 360 M-10 350 C 40 380, 60 440, 90 470 M-10 460 C 35 490, 25 550, 90 580" stroke="#000000" stroke-width="1.2" fill="none"/>
+            <path d="M12 0 C 38 80, 6 160, 48 240 C 75 295, 18 390, 56 480 C 72 520, 30 570, 42 600" stroke="#000000" stroke-width="1" fill="none"/>
+          </svg>
+          <span class="vertical-ribbon-code">01</span>
+          <span class="vertical-ribbon-text">ENDFIELD STYLE THEME</span>
+          <span class="vertical-ribbon-code">SYS</span>
+        </div>
+
+        <div class="hero-main pattern-crosshair">
+          <div class="hero-watermark" aria-hidden="true">ARCHITECTURAL</div>
+
+          <div class="container">
+            <div class="hero-grid">
+              <!-- Hero Editorial Column -->
+              <div>
+                <div class="hero-meta-row">
+                  <span class="badge-yellow-tag">DESIGN SYSTEM</span>
+                  <span class="badge-status-dark">CONTENT-AGNOSTIC</span>
+                  <div class="cmy-strip" title="CMY Print Calibration Accent">
+                    <span class="cmy-c"></span>
+                    <span class="cmy-m"></span>
+                    <span class="cmy-y"></span>
+                  </div>
+                  <div class="dot-matrix-6x2" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+
+                <h1 class="hero-display-en">
+                  ENDFIELD<br />
+                  <span class="accent-stroke">STYLE</span><br />
+                  THEME
+                </h1>
+
+                <p class="hero-display-cn">明日方舟：终末地风格主题</p>
+
+                <p class="hero-lead">
+                  以建筑纯白、冷静混凝土灰为主舞台，穿插高反差碳黑结构章节与工程警示黄空间锚点。融合瑞士平面网格、精密硬件说明书制图母题，以及“0px 锐角结构主体 × 9999px 灵动交互胶囊”的双重几何秩序。
+                </p>
+
+                <div class="hero-cta-row">
+                  <a href="#layout" class="btn button-carbon-primary">探索布局与组件</a>
+                  <button type="button" class="btn button-yellow-pill" data-open-tokens>
+                    <span>导出 Token 规范</span>
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                      <path d="M2 7H12M8 3L12 7L8 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+                    </svg>
+                  </button>
+                  <a href="#palette" class="btn button-secondary-light">色板与层级</a>
+                </div>
+
+                <div class="hero-metrics-strip">
+                  <div class="hero-metric-cell">
+                    <div class="hero-metric-val">37 / 17</div>
+                    <div class="hero-metric-label">COLOR &amp; TYPE TOKENS</div>
+                  </div>
+                  <div class="hero-metric-cell">
+                    <div class="hero-metric-val">0px + 9999px</div>
+                    <div class="hero-metric-label">DUAL GEOMETRY RATIO</div>
+                  </div>
+                  <div class="hero-metric-cell">
+                    <div class="hero-metric-val">15.1 : 1</div>
+                    <div class="hero-metric-label">PRIMARY INK CONTRAST</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hero Interactive Live Specimen -->
+              <div class="hero-specimen l-bracket-box" id="heroSpecimen">
+                <div class="specimen-topbar">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="badge-yellow-tag" id="specimenModeBadge">LIGHT CANVAS</span>
+                    <span class="mono-code" id="specimenCoord">GRID // 8PX BASE</span>
+                  </div>
+                  <div class="pill-group" role="group" aria-label="Specimen theme mode">
+                    <button type="button" class="pill-switcher is-active" data-specimen-theme="light">Light</button>
+                    <button type="button" class="pill-switcher" data-specimen-theme="dark">Dark</button>
+                    <button type="button" class="pill-switcher" data-specimen-theme="volt">Volt</button>
+                  </div>
+                </div>
+
+                <div class="specimen-svg-stage">
+                  <svg id="heroSchematicSvg" viewBox="0 0 560 350" width="100%" height="100%" aria-label="Interactive architectural UI proportion schematic">
+                    <defs>
+                      <pattern id="specCross" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M20 17V23M17 20H23" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+                      </pattern>
+                      <pattern id="specHatch" width="8" height="8" patternTransform="rotate(-45)" patternUnits="userSpaceOnUse">
+                        <line x1="0" y1="0" x2="0" y2="8" stroke="currentColor" stroke-opacity="0.2" stroke-width="2"/>
+                      </pattern>
+                    </defs>
+
+                    <rect width="560" height="350" fill="url(#specCross)" />
+
+                    <!-- Hollow Stroke Background Typography -->
+                    <text x="26" y="102" font-family="Montserrat, sans-serif" font-size="62" font-weight="800" fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.2" letter-spacing="4">SPECIMEN</text>
+
+                    <!-- Left 52px Structural Rail -->
+                    <rect id="svgRailBlock" x="24" y="24" width="28" height="270" fill="#ffffff" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+                    <rect id="svgRailBrand" x="24" y="24" width="28" height="28" fill="#262626"/>
+                    <rect id="svgRailProg" x="24" y="52" width="3" height="146" fill="#ffd800"/>
+
+                    <!-- Vertical Safety Yellow Ribbon -->
+                    <rect id="svgRibbon" x="62" y="24" width="32" height="270" fill="#ffd800"/>
+                    <path d="M62 80 C 78 100, 70 150, 94 175 M62 180 C 82 200, 70 240, 94 265" stroke="#000000" stroke-opacity="0.25" stroke-width="1" fill="none"/>
+                    <text x="78" y="195" font-family="Montserrat, sans-serif" font-size="11" font-weight="800" fill="#000000" letter-spacing="2" transform="rotate(-90 78 195)">0PX RIBBON</text>
+
+                    <!-- Structural 0px Cards -->
+                    <g id="svgStructureGroup">
+                      <rect id="svgCard1" x="110" y="62" width="206" height="122" fill="#f5f6fa" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+                      <rect x="110" y="62" width="206" height="18" fill="url(#specHatch)"/>
+                      <rect x="124" y="96" width="110" height="10" fill="currentColor" fill-opacity="0.82"/>
+                      <rect x="124" y="114" width="166" height="6" fill="currentColor" fill-opacity="0.28"/>
+                      <rect x="124" y="126" width="138" height="6" fill="currentColor" fill-opacity="0.28"/>
+                      <!-- CMY Micro Mark -->
+                      <rect x="274" y="166" width="10" height="3" fill="#0098dc"/>
+                      <rect x="286" y="166" width="10" height="3" fill="#e6007a"/>
+                      <rect x="298" y="166" width="10" height="3" fill="#ffd800"/>
+
+                      <!-- Carbon Contrast Block -->
+                      <rect id="svgCard2" x="330" y="62" width="204" height="122" fill="#191919" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+                      <circle cx="484" cy="122" r="44" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="3 5"/>
+                      <circle cx="484" cy="122" r="24" fill="none" stroke="#ffd800" stroke-opacity="0.55" stroke-width="1"/>
+                      <rect x="346" y="80" width="54" height="16" fill="#ffd800" id="svgAccentBadge"/>
+                      <rect x="346" y="108" width="94" height="8" fill="#ffffff"/>
+                      <rect x="346" y="124" width="76" height="5" fill="#9b9b9b"/>
+                    </g>
+
+                    <!-- 4px Precision Form Controls -->
+                    <g id="svgControlsGroup">
+                      <rect id="svgInput" x="110" y="200" width="206" height="34" rx="4" fill="#ffffff" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"/>
+                      <rect x="122" y="214" width="82" height="6" fill="currentColor" fill-opacity="0.3"/>
+                      <rect id="svgBtnCarbon" x="330" y="200" width="112" height="34" rx="4" fill="#262626"/>
+                      <text x="386" y="221" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800" fill="#ffffff" letter-spacing="1">4PX CONTROL</text>
+                    </g>
+
+                    <!-- 9999px Capsules & Circular Controls -->
+                    <g id="svgCapsulesGroup">
+                      <rect id="svgPill1" x="110" y="250" width="96" height="30" rx="15" fill="#262626"/>
+                      <text x="158" y="269" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800" fill="#ffffff" letter-spacing="1">CAPSULE</text>
+                      <rect id="svgPill2" x="216" y="250" width="100" height="30" rx="15" fill="#ffd800"/>
+                      <text x="266" y="269" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800" fill="#000000" letter-spacing="1">9999PX CTA</text>
+                      <circle id="svgCircle1" cx="474" cy="265" r="16" fill="#ffffff" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"/>
+                      <path d="M477 260L471 265L477 270" stroke="#262626" stroke-width="1.6" fill="none"/>
+                      <circle id="svgCircle2" cx="514" cy="265" r="16" fill="#ffffff" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"/>
+                      <path d="M511 260L517 265L511 270" stroke="#262626" stroke-width="1.6" fill="none"/>
+                    </g>
+
+                    <!-- Dynamic Geometry Highlight Ring -->
+                    <rect id="svgHighlightBox" x="105" y="57" width="434" height="132" fill="none" stroke="#e6007a" stroke-width="1.5" stroke-dasharray="5 4" opacity="0"/>
+                  </svg>
+                  <div class="specimen-fade-bottom"></div>
+                </div>
+
+                <div class="specimen-controls">
+                  <span class="mono-code" style="font-size:11px;opacity:0.78;">HIGHLIGHT GEOMETRY LAYER:</span>
+                  <div class="pill-group" role="group" aria-label="Highlight geometry layer">
+                    <button type="button" class="pill-switcher is-active-yellow" data-geo-focus="all">All</button>
+                    <button type="button" class="pill-switcher" data-geo-focus="structure">0px Blocks</button>
+                    <button type="button" class="pill-switcher" data-geo-focus="controls">4px Inputs</button>
+                    <button type="button" class="pill-switcher" data-geo-focus="capsules">9999px Pills</button>
+                  </div>
+                </div>
+
+                <div class="specimen-readout">
+                  <div class="readout-chip">
+                    <div class="readout-chip-k">ACTIVE CANVAS</div>
+                    <div class="readout-chip-v" id="readoutCanvas">#FFFFFF</div>
+                  </div>
+                  <div class="readout-chip">
+                    <div class="readout-chip-k">PRIMARY ACCENT</div>
+                    <div class="readout-chip-v" id="readoutAccent">#FFD800</div>
+                  </div>
+                  <div class="readout-chip">
+                    <div class="readout-chip-k">CONTRAST RATIO</div>
+                    <div class="readout-chip-v" id="readoutContrast">15.1 : 1 AAA</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 02: SIGNATURE LAYOUT PARADIGM & CARD MECHANICS
+         ======================================================================== -->
+    <section id="layout" class="section-band is-offwhite">
+      <div class="container">
+        <div class="section-title-bar">
+          <div class="title-arrow-block" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+            </svg>
+          </div>
+          <div class="title-text-stack">
+            <h2 class="title-en">LAYOUT PARADIGM</h2>
+            <span class="title-cn">空间范式、响应式折叠与卡片机制</span>
+          </div>
+          <div class="title-rule-line"></div>
+          <div class="title-meta-end">
+            <span class="badge-status-dark">SEC // 02</span>
+            <div class="cmy-strip" aria-hidden="true">
+              <span class="cmy-c"></span><span class="cmy-m"></span><span class="cmy-y"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part A: Interactive Responsive Architecture Simulator -->
+        <div class="layout-workbench">
+          <div class="card-lab-light" style="background-color:#ffffff;border-color:#d2d2d2;display:flex;flex-direction:column;justify-content:space-between;gap:20px;">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+                <span class="badge-yellow-tag">COLLAPSING STRATEGY</span>
+                <span class="mono-code" style="color:var(--ink-muted);">52PX RAIL → 54PX HEADER</span>
+              </div>
+              <h3 style="font-size:var(--type-heading-lg-size);line-height:1.3;margin-bottom:12px;">
+                左轨常驻与竖向色带的正交切换
+              </h3>
+              <p style="color:var(--ink-secondary);font-size:var(--type-body-sm-size);margin-bottom:18px;">
+                桌面端保留 52px 极窄纯白左侧导航轨与 56px 通高旋转亮黄结构带，配合 12 列主网格营造产品画册级比例。视口低于 1024px 时自动折叠为 54px 纯白顶栏，竖向色带回正为水平标题条，左侧垂直进度条平滑转为底部横向 4px 工程黄进条。
+              </p>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="mono-code" style="color:var(--ink-muted);">SIMULATE BREAKPOINT:</div>
+              <div class="pill-group" role="group" aria-label="Viewport breakpoint simulator">
+                <button type="button" class="pill-switcher is-active" data-sim-mode="desktop">Desktop &ge;1280px</button>
+                <button type="button" class="pill-switcher" data-sim-mode="tablet">Tablet 768px</button>
+                <button type="button" class="pill-switcher" data-sim-mode="mobile">Mobile &le;767px</button>
+              </div>
+              <div id="simCaption" style="padding:12px;background-color:var(--surface-offwhite);border-left:3px solid var(--brand-yellow);font-size:13px;color:var(--ink-secondary);">
+                当前模式：Desktop — 52px 左侧常驻纯白轨 + 垂直 4px 工程黄进度条 + 90° 旋转竖向色带 + 3 列锐角卡片网格。
+              </div>
+            </div>
+          </div>
+
+          <div class="layout-blueprint-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="mono-code" style="color:var(--ink-primary);font-weight:700;">LIVE STRUCTURAL WIREFRAME</span>
+              <span class="badge-status-dark" id="simWidthBadge">1440PX // 3-COL</span>
+            </div>
+
+            <div class="viewport-sim-frame pattern-crosshair">
+              <div class="sim-device mode-desktop" id="simDevice">
+                <div class="sim-topbar">
+                  <span>SPEC // HEADER 54PX</span>
+                  <span>[MENU]</span>
+                </div>
+                <div class="sim-body">
+                  <div class="sim-rail" aria-hidden="true">
+                    <span style="width:10px;height:10px;background:#262626;display:block;"></span>
+                    <span style="width:6px;height:28px;background:#eeeeee;display:block;"></span>
+                    <span style="width:10px;height:24px;border-radius:9999px;background:#262626;display:block;"></span>
+                  </div>
+                  <div class="sim-ribbon">RIBBON</div>
+                  <div class="sim-content">
+                    <div class="sim-card-stub">
+                      <div class="sim-bar"></div>
+                      <div class="sim-bar-sm"></div>
+                      <div class="sim-bar-sm" style="width:55%;"></div>
+                    </div>
+                    <div class="sim-card-stub">
+                      <div class="sim-bar"></div>
+                      <div class="sim-bar-sm"></div>
+                      <div class="sim-bar-sm" style="width:72%;"></div>
+                    </div>
+                    <div class="sim-card-stub is-dark-stub">
+                      <div class="sim-bar"></div>
+                      <div class="sim-bar-sm"></div>
+                      <div class="sim-bar-sm" style="width:62%;"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="sim-mobile-progress"></div>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-muted);" class="mono-code">
+              <span>CONTAINER MAX: 1360PX</span>
+              <span>BASE GRID: 8PX / 4PX</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Mechanics Filterable Showcase -->
+        <div class="mechanics-bar">
+          <div>
+            <h3 style="font-size:var(--type-heading-md-size);font-weight:700;margin-bottom:4px;">卡片与细线列表原语</h3>
+            <p style="font-size:13px;color:var(--ink-muted);">零外部阴影依赖，通过 0px 锐角切面、1px 细线框与明度翻转构建清晰信息层级</p>
+          </div>
+          <div class="pill-group" role="group" aria-label="Filter card specimens">
+            <button type="button" class="pill-switcher is-active" data-card-filter="all">All (3)</button>
+            <button type="button" class="pill-switcher" data-card-filter="lab">Lab Light</button>
+            <button type="button" class="pill-switcher" data-card-filter="dark">Carbon Dark</button>
+          </div>
+        </div>
+
+        <div class="cards-3col" id="cardMechanicsGrid">
+          <!-- Card 1: Lab Light -->
+          <article class="specimen-card is-lab" data-card-type="lab">
+            <div class="specimen-card-head">
+              <span class="badge-yellow-tag">CARD-LAB-LIGHT</span>
+              <div class="cmy-strip" aria-hidden="true">
+                <span class="cmy-c"></span><span class="cmy-m"></span><span class="cmy-y"></span>
+              </div>
+            </div>
+            <div class="specimen-card-media">
+              <svg viewBox="0 0 320 180" width="100%" height="100%" aria-hidden="true">
+                <rect width="320" height="180" fill="#ffffff"/>
+                <path d="M0 45H320M0 90H320M0 135H320M80 0V180M160 0V180M240 0V180" stroke="#eeeeee" stroke-width="1"/>
+                <rect x="40" y="34" width="110" height="112" fill="#f5f6fa" stroke="#262626" stroke-width="1.5"/>
+                <rect x="40" y="34" width="16" height="112" fill="#ffd800"/>
+                <rect x="172" y="34" width="108" height="48" fill="#eeeeee"/>
+                <rect x="172" y="98" width="108" height="48" fill="#262626"/>
+                <circle cx="226" cy="122" r="12" fill="#ffd800"/>
+              </svg>
+            </div>
+            <h4 class="specimen-card-title">浅灰实验室平面卡</h4>
+            <p class="specimen-card-desc">
+              以冷调微灰白 #f5f6fa 铺底，外围 1px #eeeeee 精密细线，严格保持 0px 锐角并在右上角点缀 3px CMY 印刷校准微色标。
+            </p>
+            <div class="specimen-card-foot">
+              <span>RADIUS: 0PX</span>
+              <span>PAD: 24PX</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Architectural White + L-Bracket -->
+          <article class="specimen-card l-bracket-box" data-card-type="lab">
+            <div class="specimen-card-head">
+              <span class="badge-status-dark">L-BRACKET FRAME</span>
+              <span class="mono-code" style="color:var(--ink-muted);">16 : 9</span>
+            </div>
+            <div class="specimen-card-media">
+              <svg viewBox="0 0 320 180" width="100%" height="100%" aria-hidden="true">
+                <rect width="320" height="180" fill="#f8f8f8"/>
+                <path d="M24 140 C 72 95, 118 115, 162 72 C 206 28, 252 60, 296 36" fill="none" stroke="#262626" stroke-width="2"/>
+                <path d="M24 152 C 80 112, 130 130, 175 94 C 218 58, 255 82, 296 64" fill="none" stroke="#d2d2d2" stroke-width="1.2"/>
+                <circle cx="162" cy="72" r="5" fill="#ffd800" stroke="#262626" stroke-width="1.5"/>
+                <line x1="162" y1="20" x2="162" y2="160" stroke="#d2d2d2" stroke-dasharray="4 4"/>
+                <rect x="174" y="54" width="66" height="18" fill="#262626"/>
+                <text x="207" y="66" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9" fill="#ffd800">DELTA 0.84</text>
+              </svg>
+            </div>
+            <h4 class="specimen-card-title">L 形转角硬件封装卡</h4>
+            <p class="specimen-card-desc">
+              纯白基底配对角 L 形 2px 直角定位框，模拟精密测试仪器与工程图册装帧感，适用于核心数据指标或规格摘要展示。
+            </p>
+            <div class="specimen-card-foot">
+              <span>BORDER: #D2D2D2</span>
+              <span>SHADOW: NONE</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Carbon Dark Card -->
+          <article class="specimen-card is-dark-card dark-surface" data-card-type="dark">
+            <div class="specimen-card-head">
+              <span class="badge-yellow-tag">CARD-CARBON-DARK</span>
+              <span class="mono-code" style="color:var(--accent-volt);">#282828</span>
+            </div>
+            <div class="specimen-card-media">
+              <svg viewBox="0 0 320 180" width="100%" height="100%" aria-hidden="true">
+                <rect width="320" height="180" fill="#101010"/>
+                <circle cx="160" cy="90" r="62" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="2 6"/>
+                <circle cx="160" cy="90" r="42" fill="none" stroke="#ffd800" stroke-width="1.2"/>
+                <circle cx="160" cy="90" r="18" fill="none" stroke="#cbff40" stroke-width="1"/>
+                <path d="M160 16V36M160 144V164M86 90H106M214 90H234" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/>
+                <rect x="20" y="18" width="44" height="14" fill="#cbff40"/>
+                <text x="42" y="28" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="800" fill="#000000">VOLT</text>
+              </svg>
+            </div>
+            <h4 class="specimen-card-title">碳黑沉浸信息卡</h4>
+            <p class="specimen-card-desc">
+              用于暗色对比章节的 #282828 锐角容器，搭配 12% 透明白细线描边与 #d4d8dd 高可读冷浅灰正文，支持亮黄或电光绿高亮。
+            </p>
+            <div class="specimen-card-foot">
+              <span>INK: #FFFFFF</span>
+              <span>BODY: 12.3:1</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive List Row Mechanics -->
+        <div class="list-mechanics-panel">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="badge-status-dark">LIST-ROW-LIGHT</span>
+              <span class="mono-code" style="color:var(--ink-muted);">CLICK ROW TO INSPECT SELECTION STATE</span>
+            </div>
+            <span class="mono-code" id="selectedListReadout" style="color:var(--ink-primary);font-weight:700;">ACTIVE ROW: 01</span>
+          </div>
+
+          <div role="list">
+            <button type="button" class="list-row-btn is-selected" data-list-row="01">
+              <div class="list-row-main">
+                <span class="mono-code" style="color:var(--ink-muted);">2026.12.01</span>
+                <span class="badge-yellow-tag">SPEC</span>
+                <span class="list-row-title">高明度画廊留白准则：主展示区保持 70% 以上纯白与冷灰呼吸感</span>
+              </div>
+              <span class="mono-code" style="color:var(--ink-secondary);flex-shrink:0;">01 &rarr;</span>
+            </button>
+            <button type="button" class="list-row-btn" data-list-row="02">
+              <div class="list-row-main">
+                <span class="mono-code" style="color:var(--ink-muted);">2026.11.24</span>
+                <span class="badge-status-dark">GRID</span>
+                <span class="list-row-title">非对称通高竖带：48px–72px 工程黄结构带锚定 12 列内容区</span>
+              </div>
+              <span class="mono-code" style="color:var(--ink-secondary);flex-shrink:0;">02 &rarr;</span>
+            </button>
+            <button type="button" class="list-row-btn" data-list-row="03">
+              <div class="list-row-main">
+                <span class="mono-code" style="color:var(--ink-muted);">2026.11.18</span>
+                <span class="badge-status-dark">TYPE</span>
+                <span class="list-row-title">正交排印与等宽数字：所有分式计数器启用 tabular-nums 消除抖动</span>
+              </div>
+              <span class="mono-code" style="color:var(--ink-secondary);flex-shrink:0;">03 &rarr;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Part B: Immersive Carbon Black Contrast Chapter (Demonstrating Bright <-> Dark Rhythm) -->
+    <div class="dark-chapter-band dark-surface">
+      <div class="ribbon-shell">
+        <div class="vertical-ribbon vertical-ribbon-concrete">
+          <span class="vertical-ribbon-code">02B</span>
+          <span class="vertical-ribbon-text">CARBON CHAPTER</span>
+          <span class="vertical-ribbon-code">DARK</span>
+        </div>
+
+        <div class="dark-chapter-inner pattern-crosshair-dark">
+          <!-- Tick-Mark Dial Reticle Background Motif -->
+          <svg class="dial-bg-svg" viewBox="0 0 400 400" aria-hidden="true">
+            <circle cx="200" cy="200" r="180" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="2 10"/>
+            <circle cx="200" cy="200" r="146" fill="none" stroke="#ffd800" stroke-width="1.2" stroke-dasharray="16 8"/>
+            <circle cx="200" cy="200" r="98" fill="none" stroke="#ffffff" stroke-width="1"/>
+            <path d="M200 10V45M200 355V390M10 200H45M355 200H390" stroke="#ffd800" stroke-width="1.5"/>
+          </svg>
+
+          <div class="container">
+            <div class="section-title-bar" style="margin-bottom:36px;">
+              <div class="title-arrow-block" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+                </svg>
+              </div>
+              <div class="title-text-stack">
+                <h3 class="title-en" style="font-size:28px;">CONTRAST CHAPTER VIEWER</h3>
+                <span class="title-cn">亮暗交替节律 · 碳黑沉浸展示区与正圆翻页箭钮</span>
+              </div>
+              <div class="title-rule-line"></div>
+              <span class="badge-yellow-tag">#191919</span>
+            </div>
+
+            <div class="carousel-grid">
+              <!-- Live Inline SVG Technical Plate Viewer -->
+              <div class="carousel-media-frame l-bracket-box" id="carouselStage"></div>
+
+              <!-- Controls & Description -->
+              <div class="carousel-panel">
+                <div class="carousel-counter-row">
+                  <div class="counter-num">
+                    <span class="counter-active" id="carouselCurrentNum">01</span>
+                    <span style="color:var(--muted-dark);"> / 04</span>
+                  </div>
+                  <div class="carousel-arrows">
+                    <button type="button" class="circle-arrow-control" id="carouselPrevBtn" aria-label="Previous plate">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+                      </svg>
+                    </button>
+                    <button type="button" class="circle-arrow-control" id="carouselNextBtn" aria-label="Next plate">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="carousel-progress-track">
+                  <div class="carousel-progress-fill" id="carouselProgressFill"></div>
+                </div>
+
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+                    <span class="badge-yellow-tag" id="carouselTag">PLATE 01</span>
+                    <span class="mono-code" id="carouselCode" style="color:var(--muted-dark);">GRID // ORTHOGONAL</span>
+                  </div>
+                  <h4 id="carouselTitle" style="font-size:var(--type-heading-lg-size);font-weight:700;margin-bottom:10px;">
+                    正交排版与 52px 极窄侧轨
+                  </h4>
+                  <p id="carouselDesc" style="color:var(--body-dark);font-size:var(--type-body-sm-size);line-height:1.65;">
+                    利用竖向旋转英文色带与横向中文标题构建瑞士网格正交张力，在纯平零投影界面上精准划分空间层次。
+                  </p>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:8px;">
+                  <button type="button" class="btn button-striped-cta" id="carouselJumpNext">
+                    切换下一张制图样本
+                  </button>
+                  <button type="button" class="btn button-outline-dark" data-open-tokens>
+                    VIEW CSS TOKENS
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         SECTION 03: COLOR SYSTEM & ELEVATION LADDER
+         ======================================================================== -->
+    <section id="palette" class="section-band is-white">
+      <div class="container">
+        <div class="section-title-bar">
+          <div class="title-arrow-block" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+            </svg>
+          </div>
+          <div class="title-text-stack">
+            <h2 class="title-en">COLOR &amp; ELEVATION</h2>
+            <span class="title-cn">建筑亮白、碳黑与工程警示黄色板 · 0–3 级平面层级</span>
+          </div>
+          <div class="title-rule-line"></div>
+          <div class="title-meta-end">
+            <span class="badge-status-dark">37 TOKENS</span>
+          </div>
+        </div>
+
+        <!-- Category Filter Toolbar (Balanced 6 swatches per category / 18 total) -->
+        <div class="palette-toolbar">
+          <div class="pill-group" role="group" aria-label="Filter color swatches">
+            <button type="button" class="pill-switcher is-active" data-swatch-filter="all">All Core (18)</button>
+            <button type="button" class="pill-switcher" data-swatch-filter="accent">Accents &amp; CMY (6)</button>
+            <button type="button" class="pill-switcher" data-swatch-filter="light">Light Surfaces (6)</button>
+            <button type="button" class="pill-switcher" data-swatch-filter="dark">Carbon Dark (6)</button>
+          </div>
+          <span class="mono-code" style="color:var(--ink-muted);">CLICK ANY SWATCH TO COPY VALUE</span>
+        </div>
+
+        <!-- Balanced 3-Column Swatch Grid (18 Core Swatches, 6 per category -> ZERO orphan rows) -->
+        <div class="swatch-grid" id="coreSwatchGrid"></div>
+
+        <!-- Complete Ink, Hairline Border & Semantic Token Matrix (All remaining 19 tokens) -->
+        <div class="aux-tokens-box">
+          <div class="aux-tokens-header">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="badge-yellow-tag">COMPLETE COVERAGE</span>
+              <strong style="font-size:15px;">文本墨色、1px 细线边框与语义状态 Token（19 项，点击即复制）</strong>
+            </div>
+            <span class="mono-code" style="color:var(--ink-muted);">TOTAL: 18 CORE + 19 UTILITY = 37 COLOR TOKENS</span>
+          </div>
+          <div class="aux-tokens-grid" id="auxTokenGrid"></div>
+        </div>
+
+        <!-- Physical Elevation Ladder (Level 0 - 3) -->
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+          <div>
+            <h3 style="font-size:var(--type-heading-lg-size);font-weight:700;">物理层级阶梯（Elevation Level 0 – 3）</h3>
+            <p style="font-size:14px;color:var(--ink-secondary);">常规区块坚持零投影；仅 Level 3 独立弹窗与抽屉启用明确暗影与 40% 底层压暗。</p>
+          </div>
+          <span class="badge-status-dark">ZERO-SHADOW DEFAULT</span>
+        </div>
+
+        <div class="elevation-grid">
+          <!-- Level 0 -->
+          <div class="elevation-card">
+            <div class="elevation-stage">
+              <div class="elev-demo-0">
+                <div style="background:#ffffff;"></div>
+                <div style="background:#262626;"></div>
+                <div style="background:#ffd800;"></div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="badge-status-dark">LEVEL 0</span>
+              <span class="mono-code" style="color:var(--ink-muted);">FLAT BLOCK</span>
+            </div>
+            <h4 style="font-size:16px;font-weight:700;">纯净平涂色块</h4>
+            <p style="font-size:13px;color:var(--ink-secondary);">无投影、无多余渐变，完全依靠纯白、水泥灰、碳黑与亮黄的明度切块建立主次边界。</p>
+          </div>
+
+          <!-- Level 1 -->
+          <div class="elevation-card">
+            <div class="elevation-stage">
+              <div class="elev-demo-1">1px solid #d2d2d2</div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="badge-status-dark">LEVEL 1</span>
+              <span class="mono-code" style="color:var(--ink-muted);">HAIRLINE</span>
+            </div>
+            <h4 style="font-size:16px;font-weight:700;">1px 精密制图细线</h4>
+            <p style="font-size:13px;color:var(--ink-secondary);">采用 1px 浅灰/暗白外框、列表底线与输入框内描边（inset 0 0 0 1px）切分模块。</p>
+          </div>
+
+          <!-- Level 2 -->
+          <div class="elevation-card">
+            <div class="elevation-stage pattern-crosshair">
+              <div class="elev-demo-2">
+                <span class="elev-demo-2-stroke">DEPTH</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="badge-status-dark">LEVEL 2</span>
+              <span class="mono-code" style="color:var(--ink-muted);">PATTERN</span>
+            </div>
+            <h4 style="font-size:16px;font-weight:700;">纹理与空心字景深</h4>
+            <p style="font-size:13px;color:var(--ink-secondary);">叠加低透明度 + 十字定位点阵、等高线、45° 警戒斜纹与空心描边水印字制造纵深。</p>
+          </div>
+
+          <!-- Level 3 -->
+          <div class="elevation-card">
+            <div class="elevation-stage" style="padding:0;border:none;">
+              <div class="elev-demo-3-scrim">
+                <div class="elev-demo-3-modal">
+                  <div class="elev-demo-3-head pattern-hatch-dark"></div>
+                  <div class="elev-demo-3-body">0 10px 24px rgba(0,0,0,0.25)</div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="badge-yellow-tag">LEVEL 3</span>
+              <span class="mono-code" style="color:var(--ink-muted);">FLOATING</span>
+            </div>
+            <h4 style="font-size:16px;font-weight:700;">浮层弹窗与遮罩压暗</h4>
+            <p style="font-size:13px;color:var(--ink-secondary);">居中 12px 圆角模态窗搭配 rgba(0,0,0,0.4) 暗幕与深投影，与锐角主页面明确分离。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 04: TYPOGRAPHY SCALE & GEOMETRIC MICRO-MOTIFS
+         ======================================================================== -->
+    <section id="typography" class="section-band is-offwhite">
+      <div class="container">
+        <div class="section-title-bar">
+          <div class="title-arrow-block" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+            </svg>
+          </div>
+          <div class="title-text-stack">
+            <h2 class="title-en">TYPOGRAPHY &amp; MOTIFS</h2>
+            <span class="title-cn">多轨工业字排体系、等宽数字与硬件制图母题</span>
+          </div>
+          <div class="title-rule-line"></div>
+          <div class="title-meta-end">
+            <span class="badge-status-dark">17 TYPE TOKENS</span>
+          </div>
+        </div>
+
+        <!-- Font Stack Cards -->
+        <div class="font-stack-grid">
+          <div class="font-stack-card">
+            <span class="badge-yellow-tag" style="align-self:flex-start;">DISPLAY WIDE</span>
+            <div class="font-specimen-big" style="font-family:var(--font-display-wide);font-weight:800;letter-spacing:0.04em;">AA BB 01</div>
+            <strong style="font-size:14px;">Montserrat (600 / 700 / 800)</strong>
+            <p style="font-size:13px;color:var(--ink-secondary);">全大写宽字距展示体，替代 Novecento Sans Wide 承担巨型空心描边水印、章节大标与 90° 竖排侧带标语。</p>
+          </div>
+          <div class="font-stack-card">
+            <span class="badge-status-dark" style="align-self:flex-start;">TECH &amp; COUNTERS</span>
+            <div class="font-specimen-big tabular" style="font-family:var(--font-tech);font-weight:700;">2026.12.01</div>
+            <strong style="font-size:14px;">Space Grotesk + Plus Jakarta Sans</strong>
+            <p style="font-size:13px;color:var(--ink-secondary);">精密工业数据体与几何无衬线组合（替代 Gilroy），用于分式序号、胶囊按钮与微型状态标签。</p>
+          </div>
+          <div class="font-stack-card">
+            <span class="badge-status-dark" style="align-self:flex-start;">CJK BASE</span>
+            <div class="font-specimen-big" style="font-family:var(--font-cn);font-weight:900;">精密秩序</div>
+            <strong style="font-size:14px;">HarmonyOS Sans SC / Noto Sans SC</strong>
+            <p style="font-size:13px;color:var(--ink-secondary);">重心现代、字怀通透的无衬线中文黑体（400 / 700 / 900），适配高明度画布长文与超粗大标题。</p>
+          </div>
+        </div>
+
+        <!-- Complete Typography Hierarchy Scale -->
+        <div class="type-scale-table">
+          <div class="type-row">
+            <div class="type-token-col">
+              <span class="badge-yellow-tag" style="align-self:flex-start;">hollow-watermark</span>
+              <span class="mono-code" style="color:var(--ink-muted);">1px stroke only</span>
+            </div>
+            <div class="type-spec-col">120px / 700<br />LH 0.9 · LS 0.04em</div>
+            <div class="type-sample-col">
+              <div class="type-hollow-sample">INDUSTRIAL</div>
+              <div class="type-hollow-overlay">空心线框水印字 × 实心粗体前景压字</div>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-token-col"><span class="mono-code" style="font-weight:700;">display-hero</span></div>
+            <div class="type-spec-col">72px / 700<br />LH 0.95 · LS 0.03em</div>
+            <div class="type-sample-col" style="font-family:var(--font-display-wide);font-size:clamp(32px,4.5vw,56px);font-weight:700;line-height:0.95;letter-spacing:0.03em;">SYSTEM CORE</div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-token-col"><span class="mono-code" style="font-weight:700;">display-cn</span></div>
+            <div class="type-spec-col">48px / 900<br />LH 1.15 · LS 0.02em</div>
+            <div class="type-sample-col" style="font-family:var(--font-cn);font-size:clamp(28px,3.6vw,44px);font-weight:900;line-height:1.15;letter-spacing:0.02em;">建筑白与工程黄视觉规范</div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-token-col"><span class="mono-code" style="font-weight:700;">section-en / rail-vertical</span></div>
+            <div class="type-spec-col">36px (600) · 28px (700)<br />LS 0.05em / 0.12em</div>
+            <div class="type-sample-col" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+              <span style="font-family:var(--font-display-wide);font-size:32px;font-weight:600;letter-spacing:0.05em;">SPECIFICATION</span>
+              <span style="display:inline-flex;align-items:center;padding:4px 12px;background:var(--brand-yellow);color:#000000;font-family:var(--font-display-wide);font-size:18px;font-weight:700;letter-spacing:0.12em;">VERTICAL RAIL</span>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-token-col"><span class="mono-code" style="font-weight:700;">heading-lg / heading-md</span></div>
+            <div class="type-spec-col">28px (700) · 20px (700)<br />LH 1.3 / 1.35</div>
+            <div class="type-sample-col">
+              <div style="font-size:26px;font-weight:700;line-height:1.3;">区块中文主标题与独立弹窗抬头</div>
+              <div style="font-size:20px;font-weight:700;color:var(--ink-secondary);margin-top:4px;">二级卡片标题与数据模块名称</div>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-token-col">
+              <span class="mono-code" style="font-weight:700;">counter-num / heading-en</span>
+              <button type="button" class="pill-switcher" id="stepCounterBtn" style="height:28px;padding:0 12px;font-size:11px;margin-top:4px;align-self:flex-start;">Step +1</button>
+            </div>
+            <div class="type-spec-col">24px (500) · 18px (700)<br />tabular-nums ON</div>
+            <div class="type-sample-col" style="display:flex;align-items:baseline;gap:24px;flex-wrap:wrap;">
+              <span class="tabular" id="liveTabularCounter" style="font-family:var(--font-ui-num);font-size:28px;font-weight:700;letter-spacing:0.04em;">04 / 12</span>
+              <span style="font-family:var(--font-tech);font-size:18px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;">MODULE SPECIFICATION</span>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-token-col"><span class="mono-code" style="font-weight:700;">body-strong / body-md / body-sm</span></div>
+            <div class="type-spec-col">16px (700) · 15px (400) · 14px (400)<br />LH 1.5 / 1.65 / 1.55</div>
+            <div class="type-sample-col">
+              <div style="font-size:16px;font-weight:700;margin-bottom:4px;">列表行加粗导语：以高对比平面印刷秩序替代柔和渐变阴影。</div>
+              <div style="font-size:15px;color:var(--ink-secondary);margin-bottom:4px;">标准阅读正文（15px / 1.65）：适用于产品说明、规范章节正文与输入框内容，保持充裕行距与高清晰度。</div>
+              <div style="font-size:14px;color:var(--ink-muted);">卡片摘要与次要说明文字（14px / 1.55），用于辅助描述组件参数与响应式行为。</div>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-token-col"><span class="mono-code" style="font-weight:700;">button / meta-code / micro-tag / caption</span></div>
+            <div class="type-spec-col">15px · 13px · 12px · 11px<br />LS up to 0.1em</div>
+            <div class="type-sample-col" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
+              <span style="font-size:15px;font-weight:700;letter-spacing:0.04em;">主行动按钮 15px</span>
+              <span style="font-family:var(--font-ui-num);font-size:13px;font-weight:800;letter-spacing:0.06em;">BUTTON-SM 13PX</span>
+              <span class="mono-code">2026.12.01 // META-CODE</span>
+              <span class="badge-yellow-tag">MICRO-TAG 11PX</span>
+              <span style="font-size:12px;color:var(--ink-muted);">页脚与图注细则 caption-sm 12px</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hardware-Manual Micro-Motifs & Shape Discipline (6 Balanced Cards: 3x2) -->
+        <div style="margin-bottom:20px;">
+          <h3 style="font-size:var(--type-heading-lg-size);font-weight:700;">硬件说明书制图母题与圆角阶梯</h3>
+          <p style="font-size:14px;color:var(--ink-secondary);">单屏克制选用 1–2 种微纹样点缀，保留无尘实验室般的秩序感。</p>
+        </div>
+
+        <div class="motifs-grid">
+          <!-- Motif 1: Border Radius Scale -->
+          <div class="motif-card">
+            <div class="motif-canvas">
+              <div class="radius-ladder-viz">
+                <div class="radius-chip-box"><div class="radius-shape" style="border-radius:0px;"></div><span class="radius-lbl">0px</span></div>
+                <div class="radius-chip-box"><div class="radius-shape" style="border-radius:2px;"></div><span class="radius-lbl">2px</span></div>
+                <div class="radius-chip-box"><div class="radius-shape" style="border-radius:4px;"></div><span class="radius-lbl">4px</span></div>
+                <div class="radius-chip-box"><div class="radius-shape" style="border-radius:8px;"></div><span class="radius-lbl">8px</span></div>
+                <div class="radius-chip-box"><div class="radius-shape" style="border-radius:12px;"></div><span class="radius-lbl">12px</span></div>
+                <div class="radius-chip-box"><div class="radius-shape" style="border-radius:9999px;"></div><span class="radius-lbl">Full</span></div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <strong>圆角形态阶梯</strong>
+              <span class="mono-code" style="color:var(--ink-muted);">6 TOKENS</span>
+            </div>
+            <p style="font-size:13px;color:var(--ink-secondary);">0px 绝对主力容器 + 4px 表单控件 + 8px Toast + 12px 弹窗 + 9999px 高频筛选胶囊。</p>
+          </div>
+
+          <!-- Motif 2: Diagonal Caution Hatch -->
+          <div class="motif-card">
+            <div class="motif-canvas" style="display:grid;grid-template-rows:1fr 1fr;padding:0;">
+              <div class="pattern-hatch-dark" style="background-color:#191919;display:flex;align-items:center;padding:0 16px;border-left:5px solid #ffd800;color:#ffffff;font-family:var(--font-tech);font-size:12px;">45&deg; DARK CAUTION HATCH</div>
+              <div class="pattern-hatch-yellow" style="background-color:#ffd800;display:flex;align-items:center;padding:0 16px;color:#000000;font-family:var(--font-tech);font-size:12px;font-weight:700;">SAFETY STRIPE BAND</div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <strong>斜向警戒细纹</strong>
+              <span class="mono-code" style="color:var(--ink-muted);">45 DEG</span>
+            </div>
+            <p style="font-size:13px;color:var(--ink-secondary);">用于抽屉顶栏、条纹 CTA 按钮底纹与暗色装饰带，传达利落的工程机械辨识度。</p>
+          </div>
+
+          <!-- Motif 3: Topographic Contours & + Crosshair -->
+          <div class="motif-card">
+            <div class="motif-canvas pattern-crosshair">
+              <svg viewBox="0 0 280 130" width="100%" height="100%" aria-hidden="true">
+                <path d="M-10 34 C 55 12, 110 64, 175 42 C 225 26, 255 54, 290 38" fill="none" stroke="#9b9b9b" stroke-width="1"/>
+                <path d="M-10 68 C 65 44, 120 98, 185 74 C 235 58, 260 88, 290 70" fill="none" stroke="#9b9b9b" stroke-width="1"/>
+                <path d="M-10 102 C 60 80, 128 122, 195 104 C 242 90, 262 114, 290 98" fill="none" stroke="#d2d2d2" stroke-width="1"/>
+              </svg>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <strong>等高线与 + 十字网格</strong>
+              <span class="mono-code" style="color:var(--ink-muted);">CAD LAYER</span>
+            </div>
+            <p style="font-size:13px;color:var(--ink-secondary);">低透明度铺设于亮白画布或亮黄竖带，强化测绘蓝图感且完全不干扰正文阅读。</p>
+          </div>
+
+          <!-- Motif 4: Tick-Mark Dial Reticle -->
+          <div class="motif-card">
+            <div class="motif-canvas" style="background-color:#191919;">
+              <svg viewBox="0 0 240 120" width="100%" height="100%" aria-hidden="true">
+                <circle cx="120" cy="60" r="46" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1" stroke-dasharray="2 6"/>
+                <circle cx="120" cy="60" r="32" fill="none" stroke="#ffd800" stroke-width="1.2" stroke-dasharray="14 6"/>
+                <path d="M120 8V22M120 98V112M68 60H82M158 60H172" stroke="#ffffff" stroke-width="1.2"/>
+                <circle cx="120" cy="60" r="3" fill="#ffd800"/>
+              </svg>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <strong>刻度圆盘准星</strong>
+              <span class="mono-code" style="color:var(--ink-muted);">RETICLE</span>
+            </div>
+            <p style="font-size:13px;color:var(--ink-secondary);">置入暗色章节背景角落的细线刻度圆环，建立精密光学仪器与校准观测氛围。</p>
+          </div>
+
+          <!-- Motif 5: CMY Calibration & 6x2 Dot Matrix -->
+          <div class="motif-card">
+            <div class="motif-canvas" style="flex-direction:column;gap:16px;background-color:#ffffff;">
+              <div class="cmy-strip" style="transform:scale(2.2);">
+                <span class="cmy-c"></span>
+                <span class="cmy-m"></span>
+                <span class="cmy-y"></span>
+              </div>
+              <div class="dot-matrix-6x2" style="transform:scale(1.6);">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <strong>CMY 校准条与 6×2 微点阵</strong>
+              <span class="mono-code" style="color:var(--ink-muted);">PRINT DETAIL</span>
+            </div>
+            <p style="font-size:13px;color:var(--ink-secondary);">仅以 2px–3px 极细三色色标点缀于标题栏与卡片边角，致敬工业包装与印刷校色。</p>
+          </div>
+
+          <!-- Motif 6: L-Brackets & Difference Header -->
+          <div class="motif-card">
+            <div class="motif-canvas" style="padding:14px;background-color:#ffffff;">
+              <div class="l-bracket-box" style="width:100%;height:100%;border:1px solid var(--border-light);">
+                <div class="difference-demo-bar">
+                  <span class="difference-demo-text">DIFF // MODE</span>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <strong>L 形角标与反色抬头</strong>
+              <span class="mono-code" style="color:var(--ink-muted);">BLEND</span>
+            </div>
+            <p style="font-size:13px;color:var(--ink-secondary);">直角 L 括号强化模块封装感，配合 mix-blend-mode: difference 反色文字呈现极简高冷质感。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 05: INTERACTIVE COMPONENT MATRIX
+         ======================================================================== -->
+    <section id="components" class="section-band is-white">
+      <div class="container">
+        <div class="section-title-bar">
+          <div class="title-arrow-block" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+            </svg>
+          </div>
+          <div class="title-text-stack">
+            <h2 class="title-en">COMPONENT MATRIX</h2>
+            <span class="title-cn">亮白与暗炭双基底全量交互组件原语</span>
+          </div>
+          <div class="title-rule-line"></div>
+          <div class="title-meta-end">
+            <span class="badge-yellow-tag">INTERACTIVE LAB</span>
+          </div>
+        </div>
+
+        <div class="matrix-split">
+          <!-- Light Architectural Canvas Components -->
+          <div class="matrix-panel is-light">
+            <div class="matrix-panel-head">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="badge-yellow-tag">LIGHT CANVAS</span>
+                <strong style="font-size:16px;">建筑亮白画布组件</strong>
+              </div>
+              <span class="mono-code" style="color:var(--ink-muted);">#FFFFFF</span>
+            </div>
+
+            <div>
+              <div class="matrix-group-label">BUTTON VARIANTS (42PX–46PX)</div>
+              <div class="btn-row">
+                <button type="button" class="btn button-carbon-primary" data-toast-msg="Triggered button-carbon-primary (#262626)">炭黑主力按钮</button>
+                <button type="button" class="btn button-yellow-primary" data-toast-msg="Triggered button-yellow-primary (0px #ffd800)">工程黄锐角</button>
+                <button type="button" class="btn button-yellow-pill" data-toast-msg="Triggered button-yellow-pill (9999px #ffd800)">高亮胶囊按钮</button>
+                <button type="button" class="btn button-secondary-light" data-toast-msg="Triggered button-secondary-light (#f2f1ef)">浅暖灰次级</button>
+                <button type="button" class="btn button-disabled-light" disabled>禁用态</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="matrix-group-label">PILL SWITCHERS (CARBON &amp; YELLOW ACTIVE)</div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div class="pill-group" data-radio-group="light-carbon">
+                  <button type="button" class="pill-switcher is-active">Overview</button>
+                  <button type="button" class="pill-switcher">Specs</button>
+                  <button type="button" class="pill-switcher">Changelog</button>
+                </div>
+                <div class="pill-group" data-radio-group="light-yellow">
+                  <button type="button" class="pill-switcher is-active-yellow">Featured</button>
+                  <button type="button" class="pill-switcher">All Guides</button>
+                  <button type="button" class="pill-switcher">Archive</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="input-stack">
+              <div class="matrix-group-label">TEXT-INPUT-LIGHT (INSET 1PX → FOCUS 1.5PX #262626)</div>
+              <div>
+                <div class="field-label">
+                  <label for="lightDemoInput">项目检索 / 标识符输入</label>
+                  <span class="mono-code" id="lightInputCount" style="color:var(--ink-muted);">0 CHARS</span>
+                </div>
+                <input id="lightDemoInput" type="text" class="text-input-light" placeholder="输入关键词测试 1.5px 聚焦态..." />
+              </div>
+              <div>
+                <div class="field-label">
+                  <label for="lightDisabledInput" style="color:var(--ink-muted);">只读 / 禁用输入态（#f8f8f8）</label>
+                  <span class="mono-code" style="color:var(--ink-muted);">DISABLED</span>
+                </div>
+                <input id="lightDisabledInput" type="text" class="text-input-light" value="LOCKED // SPEC-2026" disabled />
+              </div>
+            </div>
+
+            <div>
+              <div class="matrix-group-label">PROGRESS-BAR-YELLOW (4PX / 0PX RADIUS) &amp; BADGES</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span class="mono-code" id="progressPctLabel">PROGRESS: 64%</span>
+                <div class="pill-group">
+                  <button type="button" class="pill-switcher" style="height:28px;padding:0 12px;font-size:11px;" data-progress-val="25">25%</button>
+                  <button type="button" class="pill-switcher is-active" style="height:28px;padding:0 12px;font-size:11px;" data-progress-val="64">64%</button>
+                  <button type="button" class="pill-switcher" style="height:28px;padding:0 12px;font-size:11px;" data-progress-val="100">100%</button>
+                </div>
+              </div>
+              <div class="progress-demo-bar">
+                <div class="progress-demo-fill" id="demoProgressFill"></div>
+              </div>
+              <div class="btn-row" style="margin-top:12px;">
+                <span class="badge-yellow-tag">NEW</span>
+                <span class="badge-status-dark">[LIVE]</span>
+                <span class="badge-semantic" style="background-color:var(--success);">SUCCESS</span>
+                <span class="badge-semantic" style="background-color:var(--warning);">WARNING</span>
+                <span class="badge-semantic" style="background-color:var(--error);color:#ffffff;">ERROR</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carbon Dark Contrast Components -->
+          <div class="matrix-panel is-dark dark-surface">
+            <div class="matrix-panel-head">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="badge-yellow-tag">DARK CHAPTER</span>
+                <strong style="font-size:16px;">碳黑对比画布组件</strong>
+              </div>
+              <span class="mono-code" style="color:var(--muted-dark);">#191919</span>
+            </div>
+
+            <div>
+              <div class="matrix-group-label">DARK CTA &amp; VOLT-LIME VARIANTS</div>
+              <div class="btn-row">
+                <button type="button" class="btn button-yellow-primary" data-toast-msg="Triggered dark-surface button-yellow-primary">工程黄主按钮</button>
+                <button type="button" class="btn button-volt-dark" data-toast-msg="Triggered button-volt-dark (#cbff40)">电光黄绿主钮</button>
+                <button type="button" class="btn button-outline-dark" data-toast-msg="Triggered button-outline-dark">OUTLINE DARK</button>
+              </div>
+              <div class="btn-row" style="margin-top:12px;">
+                <button type="button" class="btn button-striped-cta" data-toast-msg="Triggered button-striped-cta (48px diagonal hatch)">斜纹暗色工业大按钮 &rarr;</button>
+                <button type="button" class="circle-arrow-control" aria-label="Previous specimen" data-toast-msg="circle-arrow-control (40x40px Prev)">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+                  </svg>
+                </button>
+                <button type="button" class="circle-arrow-control" aria-label="Next specimen" data-toast-msg="circle-arrow-control (40x40px Next)">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="matrix-group-label">DARK SUBSTRATE SWITCHER</div>
+              <div class="pill-group" data-radio-group="dark-pill">
+                <button type="button" class="pill-switcher is-active">Channel A</button>
+                <button type="button" class="pill-switcher">Channel B</button>
+                <button type="button" class="pill-switcher">Telemetry</button>
+              </div>
+            </div>
+
+            <div class="input-stack">
+              <div class="matrix-group-label">TEXT-INPUT-DARK (FOCUS 1.5PX #FFD800)</div>
+              <div>
+                <div class="field-label">
+                  <label for="darkDemoInput" style="color:var(--body-dark);">暗色精密输入框（#282828）</label>
+                  <span class="mono-code" id="darkInputStatus" style="color:var(--accent-volt);">READY</span>
+                </div>
+                <input id="darkDemoInput" type="text" class="text-input-dark" placeholder="聚焦查看 1.5px #ffd800 描边高亮..." />
+              </div>
+            </div>
+
+            <!-- Interactive Dialog Card Trigger Panel -->
+            <div class="card-carbon-dark" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span class="badge-status-dark" style="border:1px solid var(--border-dark);">DIALOG-CARD-LIGHT</span>
+                <span class="mono-code" style="color:var(--muted-dark);">RADIUS: 12PX</span>
+              </div>
+              <p style="font-size:13px;color:var(--body-dark);line-height:1.55;">
+                点击下方按钮打开独立亮白模态窗（Level 3 浮层投影 + 40% 底层压暗 + 斜纹抬头条），实时查看并一键复制完整 :root CSS 自定义属性。
+              </p>
+              <div class="btn-row">
+                <button type="button" class="btn button-yellow-pill" data-open-tokens>打开 Token 导出模态窗</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Do's & Don'ts Compliance Matrix -->
+        <div class="dos-donts-grid">
+          <div class="rule-panel">
+            <div class="rule-panel-head">
+              <strong style="font-size:16px;">DO — 严格遵循的设计准则</strong>
+              <span class="badge-semantic" style="background-color:var(--success);">COMPLIANT</span>
+            </div>
+            <ul class="rule-list">
+              <li><span class="rule-marker is-do">&#10003;</span><span>保持 70% 以上区域为亮白与冷浅灰画布，在关键对比区切入碳黑，让工程黄面积克制在 5%–15%。</span></li>
+              <li><span class="rule-marker is-do">&#10003;</span><span>坚守 0px 锐角主体、4px 表单件与 9999px 高频筛选胶囊/正圆箭头的双重几何纪律。</span></li>
+              <li><span class="rule-marker is-do">&#10003;</span><span>所有亮黄（#ffd800）与电光黄绿（#cbff40）底色一律强制纯黑文字（#000000），对比度 14.9:1 起。</span></li>
+              <li><span class="rule-marker is-do">&#10003;</span><span>内容完全解耦：只复用视觉语法、网格与组件原语，内容结构 100% 服务于目标产品本身。</span></li>
+            </ul>
+          </div>
+
+          <div class="rule-panel is-dont">
+            <div class="rule-panel-head">
+              <strong style="font-size:16px;">DON'T — 必须规避的反模式</strong>
+              <span class="badge-semantic" style="background-color:var(--error);color:#ffffff;">AVOID</span>
+            </div>
+            <ul class="rule-list">
+              <li><span class="rule-marker is-dont">&times;</span><span>不要在纯白背景上直接使用 #ffd800 书写小号正文（亮黄白底对比度极低，应改用黑底黄字角标）。</span></li>
+              <li><span class="rule-marker is-dont">&times;</span><span>不要给常规卡片添加彩色霓虹外发光、柔和弥散大投影或毛玻璃大圆角，破坏平面印刷锐利度。</span></li>
+              <li><span class="rule-marker is-dont">&times;</span><span>不要在单屏内堆砌过多斜纹、等高线与点阵，保持单屏 1–2 项低透明度克制点缀。</span></li>
+              <li><span class="rule-marker is-dont">&times;</span><span>不要将全屏涂成刺眼大面积纯黄，或为了追求特定风格而强行虚构无关的科幻剧情文案。</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       SIGNATURE FOOTER (footer-section — Obsidian #101010)
+       ========================================================================== -->
+  <footer class="footer-section dark-surface" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <span class="badge-yellow-tag">ENDFIELD-STYLE</span>
+            <div class="cmy-strip" aria-hidden="true">
+              <span class="cmy-c"></span><span class="cmy-m"></span><span class="cmy-y"></span>
+            </div>
+          </div>
+          <div class="footer-brand-title">High-Key Neo-Industrial Design System</div>
+          <p style="color:var(--muted-dark);line-height:1.65;max-width:340px;">
+            通用高明度新工业极简视觉与组件规范展示页。严格遵循内容解耦原则，适用于技术产品官网、设计系统文档、精密工具与现代作品集。
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">SECTIONS</div>
+          <ul class="footer-links">
+            <li><a href="#overview">01 // Style Overview</a></li>
+            <li><a href="#layout">02 // Layout Paradigm</a></li>
+            <li><a href="#palette">03 // Color &amp; Elevation</a></li>
+            <li><a href="#typography">04 // Typography &amp; Motifs</a></li>
+            <li><a href="#components">05 // Component Matrix</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">FOUNDATIONS</div>
+          <ul class="footer-links">
+            <li><button type="button" data-copy-val="#ffd800">Safety Yellow — #ffd800</button></li>
+            <li><button type="button" data-copy-val="#ffffff">Lab White — #ffffff</button></li>
+            <li><button type="button" data-copy-val="#262626">Carbon Surface — #262626</button></li>
+            <li><button type="button" data-copy-val="#cbff40">Volt Lime — #cbff40</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">EXPORT &amp; TOOLS</div>
+          <ul class="footer-links">
+            <li><button type="button" data-open-tokens>Open CSS Token Modal</button></li>
+            <li><button type="button" id="footerQuickCopyCss">Copy Full :root Block</button></li>
+            <li><a href="#overview">Back to Top &uarr;</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-strip">
+        <span class="mono-code">VERSION: ALPHA // BASE GRID: 8PX // ZERO-SHADOW ARCHITECTURE</span>
+        <span class="mono-code">PURE DESIGN SYSTEM SHOWCASE — CONTENT-AGNOSTIC EDITION</span>
+      </div>
+    </div>
+    <div class="footer-hatch-bar pattern-hatch-dark" aria-hidden="true"></div>
+  </footer>
+
+  <!-- ==========================================================================
+       INTERACTIVE TOKEN EXPORT MODAL (dialog-card-light)
+       ========================================================================== -->
+  <div class="modal-backdrop" id="tokenModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="tokenModalTitle" aria-hidden="true">
+    <div class="dialog-card-light">
+      <div class="dialog-header pattern-hatch-dark">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <span class="badge-yellow-tag">EXPORT</span>
+          <h3 id="tokenModalTitle" style="font-size:18px;font-weight:700;letter-spacing:0.02em;">Design System Tokens</h3>
+        </div>
+        <button type="button" class="dialog-close-btn" id="closeTokenModalBtn" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 3L13 13M13 3L3 13" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-body">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div class="pill-group" role="tablist" aria-label="Export format">
+            <button type="button" class="pill-switcher is-active" data-export-tab="css">:root CSS Variables</button>
+            <button type="button" class="pill-switcher" data-export-tab="json">JSON Tokens</button>
+          </div>
+          <span class="mono-code" style="color:var(--ink-muted);">37 COLORS · 6 RADII · 9 SPACING · 17 TYPE</span>
+        </div>
+
+        <pre class="code-export-box" id="tokenExportCode" tabindex="0"></pre>
+      </div>
+
+      <div class="dialog-footer">
+        <span class="mono-code" style="color:var(--ink-muted);">DIALOG-CARD-LIGHT // RADIUS 12PX // LEVEL 3</span>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button type="button" class="btn button-secondary-light" id="dismissTokenModalBtn">关闭</button>
+          <button type="button" class="btn button-yellow-primary" id="copyAllTokensBtn">一键复制全部变量</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Style-Matched Industrial Toast Notification -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite">
+    <span class="badge-yellow-tag">COPIED</span>
+    <span id="toastText">#ffd800 copied to clipboard</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         1. COMPLETE COLOR TOKEN DATA (ALL 37 TOKENS FROM YAML FRONTMATTER)
+         ======================================================================== */
+      const CORE_SWATCHES = [
+        // Category: accent (6 swatches)
+        { cat: 'accent', name: '--brand-yellow', val: '#ffd800', contrast: '14.9:1 on #000', role: '工程警示黄：竖向色带、高亮锚点、角标与进度条主角' },
+        { cat: 'accent', name: '--brand-yellow-deep', val: '#e9ba15', contrast: '10.6:1 on #000', role: '沉稳强调黄：浅底粗饰与亮黄按钮悬停加深态' },
+        { cat: 'accent', name: '--brand-yellow-wash', val: 'rgba(255,216,0,0.16)', contrast: 'Tint Layer', role: '浅黄底透晕：选中区域或展示网格极淡铺底', alpha: true },
+        { cat: 'accent', name: '--accent-volt', val: '#cbff40', contrast: '18.6:1 on #000', role: '暗色电光黄绿：纯暗黑界面与工具浮层替代高亮色' },
+        { cat: 'accent', name: '--cmy-cyan', val: '#0098dc', contrast: 'CMY 3px Mark', role: '印刷校准青：与品红、工程黄组成 2px–3px 微色标' },
+        { cat: 'accent', name: '--cmy-magenta', val: '#e6007a', contrast: 'CMY 3px Mark', role: '印刷校准品红：卡片与标题栏边角硬件细节色标' },
+
+        // Category: light (6 swatches)
+        { cat: 'light', name: '--canvas-white', val: '#ffffff', contrast: '15.1:1 w/ Ink', role: '建筑纯白主画布：主背景、左侧轨、顶栏与弹窗底' },
+        { cat: 'light', name: '--surface-offwhite', val: '#f5f6fa', contrast: '14.0:1 w/ Ink', role: '冷调微灰白：浅色实验室卡片与区块交替浅基底' },
+        { cat: 'light', name: '--surface-warm-grey', val: '#f2f1ef', contrast: '13.5:1 w/ Ink', role: '暖灰白次面：次级按钮底色与列表行悬停高亮' },
+        { cat: 'light', name: '--surface-soft-grey', val: '#f8f8f8', contrast: '14.3:1 w/ Ink', role: '极浅雾灰：禁用输入态与极低权重说明块基底' },
+        { cat: 'light', name: '--surface-concrete', val: '#eeeeee', contrast: '13.0:1 w/ Ink', role: '清水混凝土浅灰：中性竖带、默认筛选胶囊与分割面' },
+        { cat: 'light', name: '--surface-cool-grey', val: '#e6e8ed', contrast: '12.4:1 w/ Ink', role: '冷水泥面板：高密度图注与工程参数模块结构面' },
+
+        // Category: dark (6 swatches)
+        { cat: 'dark', name: '--canvas-obsidian', val: '#101010', contrast: '19.1:1 w/ #FFF', role: '深碳黑底：全站收尾页脚与极深媒体帧底色' },
+        { cat: 'dark', name: '--canvas-dark', val: '#191919', contrast: '17.7:1 w/ #FFF', role: '暗灰主画布：与亮白交替的沉浸对比章节与状态微标' },
+        { cat: 'dark', name: '--surface-carbon', val: '#262626', contrast: '15.1:1 w/ #FFF', role: '炭黑核心面：主力按钮、激活胶囊与品牌方块底色' },
+        { cat: 'dark', name: '--surface-dark-card', val: '#282828', contrast: '14.7:1 w/ #FFF', role: '暗色卡片面：暗色章节卡片与暗色精密输入框基底' },
+        { cat: 'dark', name: '--surface-carbon-hover', val: '#484848', contrast: '9.1:1 w/ #FFF', role: '炭黑悬停态：主力炭黑按钮悬停提亮反馈色' },
+        { cat: 'dark', name: '--surface-dark-item', val: 'rgba(255,255,255,0.06)', contrast: 'Dark Tint', role: '暗底微亮行：暗色工具条与未激活暗色胶囊铺底', alpha: true }
+      ];
+
+      const AUX_TOKENS = [
+        { name: '--on-yellow', val: '#000000', note: '黄/电光绿底纯黑字' },
+        { name: '--accent-volt-tint', val: 'rgba(203,255,64,0.14)', note: '电光绿淡透底' },
+        { name: '--surface-scrim', val: 'rgba(0,0,0,0.4)', note: '弹窗与抽屉底层暗幕' },
+        { name: '--ink-primary', val: '#262626', note: '主炭黑墨字 15.1:1' },
+        { name: '--ink-secondary', val: '#4d4d4d', note: '次深灰正文 8.4:1' },
+        { name: '--ink-muted', val: '#787878', note: '浅底中性灰辅字 4.5:1' },
+        { name: '--on-dark', val: '#ffffff', note: '暗底纯白标题与图标' },
+        { name: '--body-dark', val: '#d4d8dd', note: '暗底冷浅灰正文 12.3:1' },
+        { name: '--muted-dark', val: '#9b9b9b', note: '深色页脚链接 6.8:1' },
+        { name: '--disabled-bg-light', val: '#b4b4b4', note: '浅色禁用按钮底' },
+        { name: '--disabled-text-dark', val: '#6e6e6e', note: '暗底版权细字/禁用文' },
+        { name: '--border-light', val: '#eeeeee', note: '浅底极细分割线' },
+        { name: '--border-concrete', val: '#d2d2d2', note: '清晰灰框与标题延伸线' },
+        { name: '--border-mid', val: '#9b9b9b', note: '浅色输入框默认内描边' },
+        { name: '--border-dark', val: 'rgba(255,255,255,0.12)', note: '暗底 1px 精密细线' },
+        { name: '--border-dark-strong', val: 'rgba(255,255,255,0.3)', note: '暗底线框按钮描边' },
+        { name: '--error', val: '#f96f68', note: '语义错误状态' },
+        { name: '--warning', val: '#f5a623', note: '语义警告状态' },
+        { name: '--success', val: '#48d2a0', note: '语义成功与正常状态' }
+      ];
+
+      /* ========================================================================
+         2. TOAST & CLIPBOARD UTILITY
+         ======================================================================== */
+      const toastBanner = document.getElementById('toastBanner');
+      const toastText = document.getElementById('toastText');
+      let toastTimer = null;
+
+      function showToast(msg, badgeLabel) {
+        const badgeEl = toastBanner.querySelector('.badge-yellow-tag');
+        badgeEl.textContent = badgeLabel || 'COPIED';
+        toastText.textContent = msg;
+        toastBanner.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.remove('is-visible');
+        }, 2300);
+      }
+
+      function copyToClipboard(text, customMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(customMsg || `${text} copied to clipboard`, 'COPIED');
+          }).catch(() => fallbackCopy(text, customMsg));
+        } else {
+          fallbackCopy(text, customMsg);
+        }
+      }
+
+      function fallbackCopy(text, customMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast(customMsg || `${text} copied to clipboard`, 'COPIED');
+      }
+
+      /* ========================================================================
+         3. RENDER SWATCH GRID (18 CORE) & AUXILIARY MATRIX (19 UTILITY)
+         ======================================================================== */
+      const coreSwatchGrid = document.getElementById('coreSwatchGrid');
+      const auxTokenGrid = document.getElementById('auxTokenGrid');
+
+      CORE_SWATCHES.forEach((sw) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'swatch-card';
+        btn.dataset.swatchCat = sw.cat;
+        btn.setAttribute('aria-label', `Copy ${sw.name} value ${sw.val}`);
+
+        const chipStyle = sw.alpha ? '' : `background-color:${sw.val};`;
+        const alphaLayer = sw.alpha
+          ? `<span class="swatch-alpha-layer" style="background-color:${sw.val};"></span>`
+          : '';
+
+        btn.innerHTML = `
+          <div class="swatch-chip ${sw.alpha ? 'is-alpha-bg' : ''}" style="${chipStyle}">
+            ${alphaLayer}
+            <span class="swatch-contrast-pill">${sw.contrast}</span>
+            <span class="swatch-copy-pill">COPY</span>
+          </div>
+          <div class="swatch-body">
+            <div class="swatch-head">
+              <span class="swatch-token">${sw.name}</span>
+              <span class="swatch-hex">${sw.val}</span>
+            </div>
+            <p class="swatch-role">${sw.role}</p>
+          </div>
+        `;
+
+        btn.addEventListener('click', () => {
+          copyToClipboard(sw.val, `${sw.name}: ${sw.val}`);
+        });
+
+        coreSwatchGrid.appendChild(btn);
+      });
+
+      AUX_TOKENS.forEach((tk) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'aux-token-btn';
+        btn.innerHTML = `
+          <div class="aux-token-left">
+            <span class="aux-dot" style="background-color:${tk.val};"></span>
+            <div>
+              <span class="aux-token-name">${tk.name}</span>
+              <span class="aux-token-val">${tk.val} · ${tk.note}</span>
+            </div>
+          </div>
+          <span class="mono-code aux-token-copy">COPY</span>
+        `;
+        btn.addEventListener('click', () => {
+          copyToClipboard(tk.val, `${tk.name}: ${tk.val}`);
+        });
+        auxTokenGrid.appendChild(btn);
+      });
+
+      const auxExportCell = document.createElement('button');
+      auxExportCell.type = 'button';
+      auxExportCell.className = 'aux-token-btn aux-token-cta';
+      auxExportCell.innerHTML = `
+        <div class="aux-token-left">
+          <span class="badge-yellow-tag">37 TOKENS</span>
+          <div>
+            <span class="aux-token-name" style="color:#ffffff;">导出全部 :root CSS 与 JSON 变量</span>
+            <span class="aux-token-val" style="color:var(--muted-dark);">包含全部 37 项色彩、6 级圆角、9 级间距与 17 项字排 Token</span>
+          </div>
+        </div>
+        <span class="mono-code" style="color:var(--brand-yellow);font-size:12px;flex-shrink:0;">OPEN MODAL &rarr;</span>
+      `;
+      auxExportCell.addEventListener('click', () => openTokenModal());
+      auxTokenGrid.appendChild(auxExportCell);
+
+      // Swatch category filter buttons
+      document.querySelectorAll('[data-swatch-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.swatchFilter;
+          document.querySelectorAll('[data-swatch-filter]').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          document.querySelectorAll('.swatch-card').forEach((card) => {
+            const match = filter === 'all' || card.dataset.swatchCat === filter;
+            card.classList.toggle('is-hidden', !match);
+          });
+        });
+      });
+
+      /* ========================================================================
+         4. HERO LIVE SPECIMEN INTERACTIVITY
+         ======================================================================== */
+      const heroSpecimen = document.getElementById('heroSpecimen');
+      const specimenModeBadge = document.getElementById('specimenModeBadge');
+      const readoutCanvas = document.getElementById('readoutCanvas');
+      const readoutAccent = document.getElementById('readoutAccent');
+      const readoutContrast = document.getElementById('readoutContrast');
+      const svgRibbon = document.getElementById('svgRibbon');
+      const svgRailProg = document.getElementById('svgRailProg');
+      const svgPill2 = document.getElementById('svgPill2');
+      const svgAccentBadge = document.getElementById('svgAccentBadge');
+      const svgCard1 = document.getElementById('svgCard1');
+      const svgInput = document.getElementById('svgInput');
+      const svgRailBlock = document.getElementById('svgRailBlock');
+      const svgHighlightBox = document.getElementById('svgHighlightBox');
+
+      document.querySelectorAll('[data-specimen-theme]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.specimenTheme;
+          document.querySelectorAll('[data-specimen-theme]').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+
+          if (mode === 'light') {
+            heroSpecimen.classList.remove('is-dark-preview', 'dark-surface');
+            specimenModeBadge.textContent = 'LIGHT CANVAS';
+            specimenModeBadge.style.backgroundColor = 'var(--brand-yellow)';
+            readoutCanvas.textContent = '#FFFFFF';
+            readoutAccent.textContent = '#FFD800';
+            readoutContrast.textContent = '15.1 : 1 AAA';
+            svgRibbon.setAttribute('fill', '#ffd800');
+            svgRailProg.setAttribute('fill', '#ffd800');
+            svgPill2.setAttribute('fill', '#ffd800');
+            svgAccentBadge.setAttribute('fill', '#ffd800');
+            svgCard1.setAttribute('fill', '#f5f6fa');
+            svgInput.setAttribute('fill', '#ffffff');
+            svgRailBlock.setAttribute('fill', '#ffffff');
+          } else if (mode === 'dark') {
+            heroSpecimen.classList.add('is-dark-preview', 'dark-surface');
+            specimenModeBadge.textContent = 'CARBON DARK';
+            specimenModeBadge.style.backgroundColor = 'var(--brand-yellow)';
+            readoutCanvas.textContent = '#191919';
+            readoutAccent.textContent = '#FFD800';
+            readoutContrast.textContent = '17.7 : 1 AAA';
+            svgRibbon.setAttribute('fill', '#ffd800');
+            svgRailProg.setAttribute('fill', '#ffd800');
+            svgPill2.setAttribute('fill', '#ffd800');
+            svgAccentBadge.setAttribute('fill', '#ffd800');
+            svgCard1.setAttribute('fill', '#282828');
+            svgInput.setAttribute('fill', '#282828');
+            svgRailBlock.setAttribute('fill', '#191919');
+          } else {
+            heroSpecimen.classList.add('is-dark-preview', 'dark-surface');
+            specimenModeBadge.textContent = 'VOLT LIME';
+            specimenModeBadge.style.backgroundColor = 'var(--accent-volt)';
+            readoutCanvas.textContent = '#101010';
+            readoutAccent.textContent = '#CBFF40';
+            readoutContrast.textContent = '18.6 : 1 AAA';
+            svgRibbon.setAttribute('fill', '#cbff40');
+            svgRailProg.setAttribute('fill', '#cbff40');
+            svgPill2.setAttribute('fill', '#cbff40');
+            svgAccentBadge.setAttribute('fill', '#cbff40');
+            svgCard1.setAttribute('fill', '#282828');
+            svgInput.setAttribute('fill', '#282828');
+            svgRailBlock.setAttribute('fill', '#101010');
+          }
+        });
+      });
+
+      const GEO_BOUNDS = {
+        all: { opacity: '0' },
+        structure: { x: '104', y: '56', width: '436', height: '134', opacity: '1' },
+        controls: { x: '104', y: '194', width: '344', height: '46', opacity: '1' },
+        capsules: { x: '104', y: '244', width: '432', height: '42', opacity: '1' }
+      };
+
+      document.querySelectorAll('[data-geo-focus]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const focus = btn.dataset.geoFocus;
+          document.querySelectorAll('[data-geo-focus]').forEach((b) => b.classList.remove('is-active-yellow'));
+          btn.classList.add('is-active-yellow');
+          const box = GEO_BOUNDS[focus];
+          if (box.opacity === '0') {
+            svgHighlightBox.setAttribute('opacity', '0');
+          } else {
+            svgHighlightBox.setAttribute('x', box.x);
+            svgHighlightBox.setAttribute('y', box.y);
+            svgHighlightBox.setAttribute('width', box.width);
+            svgHighlightBox.setAttribute('height', box.height);
+            svgHighlightBox.setAttribute('opacity', '1');
+          }
+        });
+      });
+
+      /* ========================================================================
+         5. SECTION 02: BREAKPOINT SIMULATOR, CARD FILTER, LIST ROWS & CAROUSEL
+         ======================================================================== */
+      const simDevice = document.getElementById('simDevice');
+      const simWidthBadge = document.getElementById('simWidthBadge');
+      const simCaption = document.getElementById('simCaption');
+      const SIM_META = {
+        desktop: {
+          badge: '1440PX // 3-COL',
+          caption: '当前模式：Desktop — 52px 左侧常驻纯白轨 + 垂直 4px 工程黄进度条 + 90° 旋转竖向色带 + 3 列锐角卡片网格。'
+        },
+        tablet: {
+          badge: '900PX // 2-COL',
+          caption: '当前模式：Tablet — 左侧导航轨收起为 54px 纯白顶栏，竖向色带转为顶部水平亮黄通栏，卡片收缩为 2 列。'
+        },
+        mobile: {
+          badge: '390PX // 1-COL',
+          caption: '当前模式：Mobile — 单列流式排布，4px 工程黄进度条切换至底部横向铺展，弹窗按钮全宽堆叠并收紧至 2px 倒角。'
+        }
+      };
+
+      document.querySelectorAll('[data-sim-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.simMode;
+          document.querySelectorAll('[data-sim-mode]').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          simDevice.className = `sim-device mode-${mode}`;
+          simWidthBadge.textContent = SIM_META[mode].badge;
+          simCaption.textContent = SIM_META[mode].caption;
+        });
+      });
+
+      document.querySelectorAll('[data-card-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.cardFilter;
+          document.querySelectorAll('[data-card-filter]').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          document.querySelectorAll('#cardMechanicsGrid [data-card-type]').forEach((card) => {
+            const visible = filter === 'all' || card.dataset.cardType === filter;
+            card.style.display = visible ? 'flex' : 'none';
+          });
+        });
+      });
+
+      const selectedListReadout = document.getElementById('selectedListReadout');
+      document.querySelectorAll('[data-list-row]').forEach((row) => {
+        row.addEventListener('click', () => {
+          document.querySelectorAll('[data-list-row]').forEach((r) => r.classList.remove('is-selected'));
+          row.classList.add('is-selected');
+          selectedListReadout.textContent = `ACTIVE ROW: ${row.dataset.listRow}`;
+        });
+      });
+
+      // Dark Chapter Interactive Technical Plate Carousel
+      const CAROUSEL_SLIDES = [
+        {
+          num: '01',
+          tag: 'PLATE 01',
+          code: 'GRID // ORTHOGONAL',
+          title: '正交排版与 52px 极窄侧轨',
+          desc: '利用竖向旋转英文色带与横向中文标题构建瑞士网格正交张力，在纯平零投影界面上精准划分空间层次。',
+          svg: `<svg viewBox="0 0 640 360" width="100%" height="100%" aria-hidden="true">
+            <rect width="640" height="360" fill="#101010"/>
+            <path d="M0 90H640M0 180H640M0 270H640M160 0V360M320 0V360M480 0V360" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <rect x="44" y="40" width="44" height="280" fill="#262626" stroke="rgba(255,255,255,0.2)"/>
+            <rect x="44" y="40" width="4" height="190" fill="#ffd800"/>
+            <rect x="108" y="40" width="48" height="280" fill="#ffd800"/>
+            <text x="132" y="238" font-family="Montserrat, sans-serif" font-size="16" font-weight="800" fill="#000000" letter-spacing="3" transform="rotate(-90 132 238)">VERTICAL RIBBON</text>
+            <rect x="184" y="40" width="412" height="126" fill="#282828" stroke="rgba(255,255,255,0.18)"/>
+            <text x="208" y="96" font-family="Montserrat, sans-serif" font-size="34" font-weight="800" fill="#ffffff" letter-spacing="2">12-COL SYSTEM</text>
+            <rect x="208" y="118" width="210" height="8" fill="#ffd800"/>
+            <rect x="184" y="186" width="196" height="134" fill="#191919" stroke="rgba(255,255,255,0.18)"/>
+            <rect x="400" y="186" width="196" height="134" fill="#191919" stroke="#ffd800"/>
+          </svg>`
+        },
+        {
+          num: '02',
+          tag: 'PLATE 02',
+          code: 'DEPTH // HOLLOW STROKE',
+          title: '空心描边水印字制造平面景深',
+          desc: '将超大号英文展示字设为透明填充与 1px 细描边置于底层，前景叠加实心高对比粗体，无需弥散阴影即可获得强烈空间立体感。',
+          svg: `<svg viewBox="0 0 640 360" width="100%" height="100%" aria-hidden="true">
+            <rect width="640" height="360" fill="#101010"/>
+            <text x="36" y="156" font-family="Montserrat, sans-serif" font-size="112" font-weight="800" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" letter-spacing="6">LAYER</text>
+            <text x="36" y="268" font-family="Montserrat, sans-serif" font-size="112" font-weight="800" fill="none" stroke="rgba(255,216,0,0.35)" stroke-width="1.2" letter-spacing="6">DEPTH</text>
+            <rect x="150" y="138" width="340" height="86" fill="#191919" stroke="#ffffff" stroke-width="1.5"/>
+            <rect x="150" y="138" width="8" height="86" fill="#ffd800"/>
+            <text x="182" y="190" font-family="Montserrat, sans-serif" font-size="28" font-weight="800" fill="#ffffff" letter-spacing="2">SOLID FOREGROUND</text>
+          </svg>`
+        },
+        {
+          num: '03',
+          tag: 'PLATE 03',
+          code: 'COLOR // 70-20-10 RATIO',
+          title: '高明度白、碳黑与 10% 工程黄配比',
+          desc: '严格控制亮白主画布占比在 70% 以上，碳黑承担高对比章节与收尾，工程黄仅作为 5%–15% 的视觉刀锋与空间锚点。',
+          svg: `<svg viewBox="0 0 640 360" width="100%" height="100%" aria-hidden="true">
+            <rect width="640" height="360" fill="#101010"/>
+            <rect x="48" y="72" width="364" height="216" fill="#ffffff"/>
+            <text x="72" y="128" font-family="Montserrat, sans-serif" font-size="26" font-weight="800" fill="#262626">70% LAB WHITE</text>
+            <rect x="72" y="154" width="220" height="10" fill="#eeeeee"/>
+            <rect x="72" y="176" width="160" height="10" fill="#d2d2d2"/>
+            <rect x="424" y="72" width="104" height="216" fill="#282828" stroke="rgba(255,255,255,0.2)"/>
+            <text x="476" y="196" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#ffffff">20% DARK</text>
+            <rect x="540" y="72" width="52" height="216" fill="#ffd800"/>
+            <text x="566" y="220" font-family="Montserrat, sans-serif" font-size="13" font-weight="800" fill="#000000" transform="rotate(-90 566 220)">10% YELLOW</text>
+          </svg>`
+        },
+        {
+          num: '04',
+          tag: 'PLATE 04',
+          code: 'SHAPE // 0PX VS 9999PX',
+          title: '硬朗锐角容器与灵动胶囊触点',
+          desc: '页面区块、卡片与数据框一律采用 0px 锐利直角建立工程秩序；而高频切换胶囊与翻页箭钮采用 9999px 正圆，让交互热区一目了然。',
+          svg: `<svg viewBox="0 0 640 360" width="100%" height="100%" aria-hidden="true">
+            <rect width="640" height="360" fill="#101010"/>
+            <rect x="56" y="64" width="248" height="232" fill="#282828" stroke="#ffffff" stroke-width="1.5"/>
+            <text x="80" y="112" font-family="Montserrat, sans-serif" font-size="22" font-weight="800" fill="#ffffff">0PX FRAME</text>
+            <rect x="80" y="138" width="196" height="44" fill="#191919" stroke="#ffd800" stroke-width="1.5"/>
+            <text x="178" y="165" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" fill="#ffd800">STRUCTURAL CONTAINER</text>
+            <rect x="348" y="88" width="230" height="54" rx="27" fill="#ffd800"/>
+            <text x="463" y="121" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800" fill="#000000">9999PX CAPSULE CTA</text>
+            <rect x="348" y="164" width="230" height="48" rx="4" fill="#cbff40"/>
+            <text x="463" y="193" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" fill="#000000">4PX VOLT ACTION</text>
+            <circle cx="380" cy="264" r="24" fill="#ffffff"/>
+            <path d="M384 256L375 264L384 272" stroke="#262626" stroke-width="2.2" fill="none"/>
+            <circle cx="444" cy="264" r="24" fill="#ffffff"/>
+            <path d="M440 256L449 264L440 272" stroke="#262626" stroke-width="2.2" fill="none"/>
+          </svg>`
+        }
+      ];
+
+      let carouselIdx = 0;
+      const carouselStage = document.getElementById('carouselStage');
+      const carouselCurrentNum = document.getElementById('carouselCurrentNum');
+      const carouselProgressFill = document.getElementById('carouselProgressFill');
+      const carouselTag = document.getElementById('carouselTag');
+      const carouselCode = document.getElementById('carouselCode');
+      const carouselTitle = document.getElementById('carouselTitle');
+      const carouselDesc = document.getElementById('carouselDesc');
+
+      function renderCarousel(idx) {
+        carouselIdx = (idx + CAROUSEL_SLIDES.length) % CAROUSEL_SLIDES.length;
+        const slide = CAROUSEL_SLIDES[carouselIdx];
+        carouselStage.innerHTML = slide.svg;
+        carouselCurrentNum.textContent = slide.num;
+        carouselTag.textContent = slide.tag;
+        carouselCode.textContent = slide.code;
+        carouselTitle.textContent = slide.title;
+        carouselDesc.textContent = slide.desc;
+        carouselProgressFill.style.width = `${((carouselIdx + 1) / CAROUSEL_SLIDES.length) * 100}%`;
+      }
+
+      renderCarousel(0);
+      document.getElementById('carouselPrevBtn').addEventListener('click', () => renderCarousel(carouselIdx - 1));
+      document.getElementById('carouselNextBtn').addEventListener('click', () => renderCarousel(carouselIdx + 1));
+      document.getElementById('carouselJumpNext').addEventListener('click', () => renderCarousel(carouselIdx + 1));
+
+      /* ========================================================================
+         6. SECTION 04 & 05: TABULAR COUNTER, MATRIX SWITCHERS, INPUTS & PROGRESS
+         ======================================================================== */
+      let counterVal = 4;
+      const liveTabularCounter = document.getElementById('liveTabularCounter');
+      document.getElementById('stepCounterBtn').addEventListener('click', () => {
+        counterVal = (counterVal % 12) + 1;
+        liveTabularCounter.textContent = `${String(counterVal).padStart(2, '0')} / 12`;
+      });
+
+      // Radio pill groups in Component Matrix
+      document.querySelectorAll('[data-radio-group]').forEach((group) => {
+        const isYellowGroup = group.dataset.radioGroup === 'light-yellow';
+        const activeCls = isYellowGroup ? 'is-active-yellow' : 'is-active';
+        group.querySelectorAll('.pill-switcher').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            group.querySelectorAll('.pill-switcher').forEach((p) => p.classList.remove('is-active', 'is-active-yellow'));
+            pill.classList.add(activeCls);
+          });
+        });
+      });
+
+      // Live Input Telemetry
+      const lightDemoInput = document.getElementById('lightDemoInput');
+      const lightInputCount = document.getElementById('lightInputCount');
+      lightDemoInput.addEventListener('input', () => {
+        lightInputCount.textContent = `${lightDemoInput.value.length} CHARS`;
+      });
+
+      const darkDemoInput = document.getElementById('darkDemoInput');
+      const darkInputStatus = document.getElementById('darkInputStatus');
+      darkDemoInput.addEventListener('focus', () => { darkInputStatus.textContent = 'FOCUSED // #FFD800'; });
+      darkDemoInput.addEventListener('blur', () => {
+        darkInputStatus.textContent = darkDemoInput.value ? `LEN ${darkDemoInput.value.length}` : 'READY';
+      });
+
+      // Progress Bar Demo
+      const demoProgressFill = document.getElementById('demoProgressFill');
+      const progressPctLabel = document.getElementById('progressPctLabel');
+      document.querySelectorAll('[data-progress-val]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.progressVal;
+          document.querySelectorAll('[data-progress-val]').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          demoProgressFill.style.width = `${val}%`;
+          progressPctLabel.textContent = `PROGRESS: ${val}%`;
+        });
+      });
+
+      // Button demo toasts & quick copy buttons
+      document.querySelectorAll('[data-toast-msg]').forEach((btn) => {
+        btn.addEventListener('click', () => showToast(btn.dataset.toastMsg, 'ACTION'));
+      });
+
+      document.querySelectorAll('[data-copy-val]').forEach((btn) => {
+        btn.addEventListener('click', () => copyToClipboard(btn.dataset.copyVal));
+      });
+
+      document.getElementById('headerCopyYellowBtn').addEventListener('click', () => {
+        copyToClipboard('#ffd800', '--brand-yellow: #ffd800');
+      });
+
+      /* ========================================================================
+         7. TOKEN EXPORT MODAL (CSS :root & JSON)
+         ======================================================================== */
+      const CSS_EXPORT_SNIPPET = `:root {
+  /* Brand Yellow & High-Key Accents */
+  --brand-yellow: #ffd800;
+  --brand-yellow-deep: #e9ba15;
+  --brand-yellow-wash: rgba(255, 216, 0, 0.16);
+  --accent-volt: #cbff40;
+  --accent-volt-tint: rgba(203, 255, 64, 0.14);
+  --on-yellow: #000000;
+
+  /* Architectural Light Surfaces */
+  --canvas-white: #ffffff;
+  --surface-offwhite: #f5f6fa;
+  --surface-warm-grey: #f2f1ef;
+  --surface-soft-grey: #f8f8f8;
+  --surface-concrete: #eeeeee;
+  --surface-cool-grey: #e6e8ed;
+
+  /* Carbon Dark Surfaces */
+  --canvas-obsidian: #101010;
+  --canvas-dark: #191919;
+  --surface-carbon: #262626;
+  --surface-dark-card: #282828;
+  --surface-carbon-hover: #484848;
+  --surface-dark-item: rgba(255, 255, 255, 0.06);
+  --surface-scrim: rgba(0, 0, 0, 0.4);
+
+  /* Text Inks & Hairline Borders */
+  --ink-primary: #262626;
+  --ink-secondary: #4d4d4d;
+  --ink-muted: #787878;
+  --on-dark: #ffffff;
+  --body-dark: #d4d8dd;
+  --muted-dark: #9b9b9b;
+  --disabled-bg-light: #b4b4b4;
+  --disabled-text-dark: #6e6e6e;
+  --border-light: #eeeeee;
+  --border-concrete: #d2d2d2;
+  --border-mid: #9b9b9b;
+  --border-dark: rgba(255, 255, 255, 0.12);
+  --border-dark-strong: rgba(255, 255, 255, 0.3);
+
+  /* CMY Calibration & Semantic */
+  --cmy-cyan: #0098dc;
+  --cmy-magenta: #e6007a;
+  --error: #f96f68;
+  --warning: #f5a623;
+  --success: #48d2a0;
+
+  /* Border Radius Scale */
+  --rounded-none: 0px;
+  --rounded-xs: 2px;
+  --rounded-sm: 4px;
+  --rounded-md: 8px;
+  --rounded-lg: 12px;
+  --rounded-full: 9999px;
+
+  /* Spacing System */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  --space-rail: 52px;
+  --space-section: 96px;
+}`;
+
+      const JSON_EXPORT_SNIPPET = JSON.stringify({
+        name: 'Endfield-style-design-system',
+        version: 'alpha',
+        colors: Object.fromEntries(
+          [...CORE_SWATCHES, ...AUX_TOKENS].map((t) => [t.name.replace(/^--/, ''), t.val])
+        ),
+        rounded: { none: '0px', xs: '2px', sm: '4px', md: '8px', lg: '12px', full: '9999px' },
+        spacing: { xxs: '4px', xs: '8px', sm: '12px', md: '16px', lg: '24px', xl: '32px', xxl: '48px', rail: '52px', section: '96px' }
+      }, null, 2);
+
+      const tokenModalBackdrop = document.getElementById('tokenModalBackdrop');
+      const tokenExportCode = document.getElementById('tokenExportCode');
+      let currentExportTab = 'css';
+
+      function setExportTab(tab) {
+        currentExportTab = tab;
+        tokenExportCode.textContent = tab === 'css' ? CSS_EXPORT_SNIPPET : JSON_EXPORT_SNIPPET;
+        document.querySelectorAll('[data-export-tab]').forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.exportTab === tab);
+        });
+      }
+
+      function openTokenModal() {
+        closeMobileDrawer();
+        setExportTab(currentExportTab);
+        tokenModalBackdrop.classList.add('is-open');
+        tokenModalBackdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeTokenModal() {
+        tokenModalBackdrop.classList.remove('is-open');
+        tokenModalBackdrop.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-open-tokens]').forEach((btn) => {
+        btn.addEventListener('click', openTokenModal);
+      });
+      document.getElementById('railOpenDialogBtn').addEventListener('click', openTokenModal);
+      document.getElementById('closeTokenModalBtn').addEventListener('click', closeTokenModal);
+      document.getElementById('dismissTokenModalBtn').addEventListener('click', closeTokenModal);
+      tokenModalBackdrop.addEventListener('click', (e) => {
+        if (e.target === tokenModalBackdrop) closeTokenModal();
+      });
+
+      document.querySelectorAll('[data-export-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => setExportTab(btn.dataset.exportTab));
+      });
+
+      document.getElementById('copyAllTokensBtn').addEventListener('click', () => {
+        const payload = currentExportTab === 'css' ? CSS_EXPORT_SNIPPET : JSON_EXPORT_SNIPPET;
+        copyToClipboard(payload, `Copied full ${currentExportTab.toUpperCase()} token block`);
+      });
+
+      document.getElementById('footerQuickCopyCss').addEventListener('click', () => {
+        copyToClipboard(CSS_EXPORT_SNIPPET, 'Copied full :root CSS variables');
+      });
+
+      /* ========================================================================
+         8. MOBILE DRAWER, SCROLL PROGRESS BAR & ACTIVE SCROLL SPY
+         ======================================================================== */
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const drawerScrim = document.getElementById('drawerScrim');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+
+      function openMobileDrawer() {
+        mobileDrawer.classList.add('is-open');
+        drawerScrim.classList.add('is-open');
+        mobileDrawer.setAttribute('aria-hidden', 'false');
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeMobileDrawer() {
+        mobileDrawer.classList.remove('is-open');
+        drawerScrim.classList.remove('is-open');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      mobileMenuBtn.addEventListener('click', openMobileDrawer);
+      document.getElementById('drawerCloseBtn').addEventListener('click', closeMobileDrawer);
+      drawerScrim.addEventListener('click', closeMobileDrawer);
+      document.querySelectorAll('.mobile-drawer-link').forEach((link) => {
+        link.addEventListener('click', closeMobileDrawer);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeTokenModal();
+          closeMobileDrawer();
+        }
+      });
+
+      // Scroll Progress Bar (Vertical on Desktop >=1024px, Horizontal on Tablet/Mobile <=1023px)
+      const scrollProgressFill = document.getElementById('scrollProgressFill');
+      function updateScrollProgress() {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+        if (window.innerWidth <= 1023) {
+          scrollProgressFill.style.width = `${pct}%`;
+          scrollProgressFill.style.height = '100%';
+        } else {
+          scrollProgressFill.style.height = `${pct}%`;
+          scrollProgressFill.style.width = '100%';
+        }
+      }
+
+      // Active Scroll Spy
+      const spySections = Array.from(document.querySelectorAll('section[id]'));
+      const spyLinks = Array.from(document.querySelectorAll('[data-spy]'));
+
+      function updateScrollSpy() {
+        const scrollPos = window.scrollY + 140;
+        let currentId = spySections[0].id;
+        for (const sec of spySections) {
+          if (sec.offsetTop <= scrollPos) {
+            currentId = sec.id;
+          }
+        }
+        spyLinks.forEach((link) => {
+          link.classList.toggle('is-active', link.dataset.spy === currentId);
+        });
+      }
+
+      window.addEventListener('scroll', () => {
+        updateScrollProgress();
+        updateScrollSpy();
+      }, { passive: true });
+      window.addEventListener('resize', updateScrollProgress);
+      updateScrollProgress();
+      updateScrollSpy();
+    })();
+  </script>
+</body>
+</html>

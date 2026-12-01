@@ -1,0 +1,3270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三角洲行动风格主题 — Delta Force Style Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* =========================================================================
+       DeltaForce-style-design-system — Official Token Mapping
+       Night-Vision Phosphor Emerald & Matte Gunmetal
+       ========================================================================= */
+    :root {
+      /* Phosphor Emerald & Tactical Signals */
+      --emerald-primary: #0ff796;
+      --emerald-bright: #11f89e;
+      --emerald-mid: #12e38d;
+      --emerald-deep: #10c47c;
+      --emerald-glow: rgba(10, 241, 170, 0.45);
+      --emerald-tint: rgba(15, 247, 150, 0.16);
+      --on-signal: #000000;
+      --accent-orange: #ff6c00;
+      --accent-orange-tint: rgba(255, 108, 0, 0.22);
+      --accent-gold: #f4cf67;
+
+      /* Matte Gunmetal & Obsidian Surfaces */
+      --canvas-black: #000000;
+      --canvas-phosphor-black: #020807;
+      --canvas-obsidian: #0b0f0f;
+      --surface-slate-dark: #111618;
+      --surface-gunmetal: #272e33;
+      --surface-gunmetal-hover: #464a4a;
+      --surface-panel-glass: rgba(33, 38, 39, 0.78);
+      --surface-card-charcoal: rgba(49, 49, 52, 0.74);
+      --surface-dropdown-dark: rgba(16, 20, 20, 0.88);
+      --surface-scrim: rgba(0, 0, 0, 0.75);
+
+      /* Text Inks, Borders & Semantic */
+      --on-dark: #ffffff;
+      --ink-offwhite: #e7e7e7;
+      --body-muted: #b8b8b8;
+      --nav-muted: #9d9e9e;
+      --caption-muted: #727476;
+      --border-dark: rgba(255, 255, 255, 0.14);
+      --border-gunmetal: #4b5055;
+      --border-hairline: rgba(138, 138, 138, 0.45);
+      --border-emerald: #11f8a0;
+      --error: #ff3b3b;
+      --warning: #ffb020;
+      --info: #00d4ff;
+
+      /* Typography Stacks (Open-source Web Substitutes per Spec) */
+      --font-display: 'Barlow Condensed', 'Impact', sans-serif;
+      --font-din: 'Barlow', 'DIN Alternate', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Radii */
+      --radius-none: 0px;
+      --radius-xs: 2px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-full: 9999px;
+
+      /* Spacing Scale */
+      --space-xxs: 4px;
+      --space-xs: 8px;
+      --space-sm: 12px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-xxl: 48px;
+      --space-section: 96px;
+
+      /* Mechanical Motion — Crisp, Zero-Bounce */
+      --ease-hud: cubic-bezier(0.2, 0, 0, 1);
+      --dur-fast: 140ms;
+      --dur-mid: 220ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--canvas-black);
+      color: var(--ink-offwhite);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--canvas-obsidian);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    ::selection {
+      background: var(--emerald-primary);
+      color: var(--on-signal);
+    }
+
+    /* Optional Toggleable Blueprint + Crosshair Overlay */
+    .hud-grid-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0;
+      transition: opacity var(--dur-mid) var(--ease-hud);
+      background-image:
+        linear-gradient(to right, rgba(15, 247, 150, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 247, 150, 0.05) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    body.show-grid .hud-grid-overlay {
+      opacity: 1;
+    }
+
+    /* Tabular Figures Discipline */
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* =========================================================================
+       Typography Utility Classes
+       ========================================================================= */
+    .t-display-hero {
+      font-family: var(--font-display);
+      font-size: 80px;
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--on-dark);
+    }
+
+    .t-display-section {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--on-dark);
+    }
+
+    .t-heading-xl {
+      font-family: var(--font-sans);
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+      color: var(--on-dark);
+    }
+
+    .t-heading-lg {
+      font-family: var(--font-sans);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      color: var(--on-dark);
+    }
+
+    .t-heading-md {
+      font-family: var(--font-din);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .t-eyebrow {
+      font-family: var(--font-din);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .t-telemetry-lg {
+      font-family: var(--font-din);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .t-telemetry-sm {
+      font-family: var(--font-din);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .t-body-strong {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .t-body-md {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--body-muted);
+    }
+
+    .t-body-sm {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--body-muted);
+    }
+
+    .t-caption-sm {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: 0.02em;
+      color: var(--nav-muted);
+    }
+
+    .t-nav-micro {
+      font-family: var(--font-din);
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================================
+       Micro-Motifs: L-Brackets, Date Pipes, Skew Pips, Crosshair Field
+       ========================================================================= */
+    .eyebrow-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--canvas-obsidian);
+      color: var(--emerald-primary);
+      padding: 6px 12px;
+      border-left: 2px solid var(--emerald-primary);
+      margin-bottom: 14px;
+    }
+
+    .date-pipe {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-din);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-offwhite);
+    }
+    .date-pipe::before {
+      content: "";
+      display: inline-block;
+      width: 2px;
+      height: 12px;
+      background: var(--emerald-bright);
+      flex-shrink: 0;
+    }
+
+    .l-bracket-box {
+      position: relative;
+    }
+    .l-bracket-box::before,
+    .l-bracket-box::after,
+    .l-bracket-inner::before,
+    .l-bracket-inner::after {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-color: var(--emerald-primary);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .l-bracket-box::before {
+      top: -1px; left: -1px;
+      border-width: 1.5px 0 0 1.5px;
+    }
+    .l-bracket-box::after {
+      top: -1px; right: -1px;
+      border-width: 1.5px 1.5px 0 0;
+    }
+    .l-bracket-inner::before {
+      bottom: -1px; left: -1px;
+      border-width: 0 0 1.5px 1.5px;
+    }
+    .l-bracket-inner::after {
+      bottom: -1px; right: -1px;
+      border-width: 0 1.5px 1.5px 0;
+    }
+
+    .skew-pip {
+      display: inline-block;
+      width: 10px;
+      height: 6px;
+      transform: skew(-45deg);
+      background: var(--surface-gunmetal-hover);
+      transition: background var(--dur-fast) var(--ease-hud);
+    }
+    .skew-pip.active {
+      background: var(--emerald-primary);
+      box-shadow: 0 0 8px var(--emerald-glow);
+    }
+    .skew-pip.orange {
+      background: var(--accent-orange);
+    }
+
+    .crosshair-bg {
+      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* =========================================================================
+       Badges
+       ========================================================================= */
+    .badge-emerald,
+    .badge-orange,
+    .badge-gold {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      font-family: var(--font-din);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-signal);
+      border-radius: var(--radius-none);
+    }
+    .badge-emerald { background: var(--emerald-primary); }
+    .badge-orange  { background: var(--accent-orange); }
+    .badge-gold    { background: var(--accent-gold); }
+
+    /* =========================================================================
+       Signature Buttons (All 6 Variants)
+       ========================================================================= */
+    button, .btn {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-none);
+      transition:
+        background-color var(--dur-fast) var(--ease-hud),
+        border-color var(--dur-fast) var(--ease-hud),
+        color var(--dur-fast) var(--ease-hud),
+        box-shadow var(--dur-fast) var(--ease-hud),
+        transform var(--dur-fast) var(--ease-hud);
+      white-space: nowrap;
+      user-select: none;
+    }
+    button:active, .btn:active {
+      transform: translateY(1px);
+    }
+
+    /* 1. button-emerald-primary */
+    .btn-emerald-primary {
+      background: var(--emerald-primary);
+      color: var(--on-signal);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0 28px;
+      height: 48px;
+    }
+    @media (any-hover: hover) {
+      .btn-emerald-primary:hover {
+        background: var(--emerald-bright);
+        box-shadow: 0 0 12px var(--emerald-glow);
+      }
+    }
+
+    /* 2. button-emerald-framed — Double Outer-Framed Tactical CTA */
+    .btn-emerald-framed {
+      position: relative;
+      background:
+        repeating-linear-gradient(
+          -35deg,
+          rgba(0, 0, 0, 0.06) 0px,
+          rgba(0, 0, 0, 0.06) 1px,
+          transparent 1px,
+          transparent 9px
+        ),
+        var(--emerald-deep);
+      color: var(--on-signal);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0 32px;
+      height: 48px;
+      margin: 4px;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55));
+    }
+    .btn-emerald-framed::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border: 1px solid var(--border-emerald);
+      pointer-events: none;
+      transition: inset var(--dur-fast) var(--ease-hud), box-shadow var(--dur-fast) var(--ease-hud);
+    }
+    @media (any-hover: hover) {
+      .btn-emerald-framed:hover {
+        background-color: var(--emerald-primary);
+      }
+      .btn-emerald-framed:hover::before {
+        box-shadow: 0 0 12px var(--emerald-glow);
+      }
+    }
+
+    /* 3. button-tactical-outline — With Centered Top-Edge Downward Triangle Notch */
+    .btn-tactical-outline {
+      position: relative;
+      background: var(--surface-panel-glass);
+      color: var(--ink-offwhite);
+      border: 1px solid var(--border-emerald);
+      font-family: var(--font-din);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0 24px;
+      height: 42px;
+    }
+    .btn-tactical-outline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 6px solid var(--emerald-primary);
+      pointer-events: none;
+    }
+    @media (any-hover: hover) {
+      .btn-tactical-outline:hover {
+        background: var(--emerald-tint);
+        color: var(--on-dark);
+        box-shadow: 0 0 12px var(--emerald-glow);
+      }
+    }
+
+    /* 4. button-orange-priority */
+    .btn-orange-priority {
+      background: var(--accent-orange);
+      color: var(--on-signal);
+      font-family: var(--font-din);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0 22px;
+      height: 42px;
+    }
+    @media (any-hover: hover) {
+      .btn-orange-priority:hover {
+        filter: brightness(1.08);
+        box-shadow: 0 0 12px var(--accent-orange-tint);
+      }
+    }
+
+    /* 5. button-gold-secondary */
+    .btn-gold-secondary {
+      background: var(--accent-gold);
+      color: var(--on-signal);
+      font-family: var(--font-din);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0 22px;
+      height: 42px;
+    }
+    @media (any-hover: hover) {
+      .btn-gold-secondary:hover {
+        filter: brightness(1.06);
+      }
+    }
+
+    /* 6. icon-circle-outline — The Sole 50% Circular Accent Control */
+    .icon-circle-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-dark);
+      background: rgba(11, 15, 15, 0.65);
+      color: var(--ink-offwhite);
+      padding: 0;
+      flex-shrink: 0;
+      transition:
+        border-color var(--dur-fast) var(--ease-hud),
+        color var(--dur-fast) var(--ease-hud),
+        box-shadow var(--dur-fast) var(--ease-hud);
+    }
+    .icon-circle-outline svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+    }
+    @media (any-hover: hover) {
+      .icon-circle-outline:hover,
+      .icon-circle-outline.is-active {
+        border-color: var(--emerald-primary);
+        color: var(--emerald-primary);
+        box-shadow: 0 0 10px var(--emerald-glow);
+      }
+    }
+
+    /* =========================================================================
+       Floating Framed Top Navbar (primary-nav-framed)
+       ========================================================================= */
+    .nav-shell {
+      position: fixed;
+      top: 14px;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 0 24px;
+      pointer-events: none;
+    }
+
+    .primary-nav-framed {
+      pointer-events: auto;
+      max-width: 1400px;
+      margin: 0 auto;
+      height: 60px;
+      background: var(--surface-dropdown-dark);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      padding: 0 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--on-dark);
+      padding-right: 20px;
+      border-right: 1px solid var(--border-hairline);
+      margin: 12px 0;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .brand-mark::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1.5px solid var(--emerald-primary);
+    }
+    .brand-mark::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: var(--emerald-primary);
+      transform: skew(-20deg);
+    }
+
+    .brand-text-main {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      color: var(--on-dark);
+    }
+    .brand-text-sub {
+      display: block;
+      font-family: var(--font-din);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: var(--emerald-primary);
+      line-height: 1;
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      list-style: none;
+      margin-left: 16px;
+    }
+
+    .nav-link {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 18px;
+      text-decoration: none;
+      color: var(--nav-muted);
+      transition: color var(--dur-fast) var(--ease-hud);
+    }
+    .nav-link .zh {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+    }
+    .nav-link .en {
+      font-family: var(--font-din);
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: 0.08em;
+      color: var(--caption-muted);
+      margin-top: 2px;
+      text-transform: uppercase;
+      transition: color var(--dur-fast) var(--ease-hud);
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 0;
+      height: 2px;
+      background: var(--emerald-primary);
+      transform: scaleX(0);
+      transition: transform var(--dur-fast) var(--ease-hud);
+    }
+    .nav-link.active,
+    .nav-link:hover {
+      color: var(--emerald-primary);
+    }
+    .nav-link.active .en,
+    .nav-link:hover .en {
+      color: rgba(15, 247, 150, 0.72);
+    }
+    .nav-link.active::after,
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: auto;
+    }
+
+    /* Dropdown inside Navbar */
+    .dropdown-wrap {
+      position: relative;
+    }
+    .dropdown-trigger {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--border-dark);
+      background: rgba(11, 15, 15, 0.6);
+      color: var(--ink-offwhite);
+      font-family: var(--font-din);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    @media (any-hover: hover) {
+      .dropdown-trigger:hover {
+        border-color: var(--emerald-primary);
+        color: var(--emerald-primary);
+      }
+    }
+    .panel-dropdown-dark {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 210px;
+      background: var(--surface-dropdown-dark);
+      border: 1px solid var(--border-hairline);
+      padding: 8px 0;
+      display: none;
+      z-index: 120;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65);
+    }
+    .panel-dropdown-dark.open {
+      display: block;
+    }
+    .dropdown-item {
+      width: 100%;
+      justify-content: space-between;
+      padding: 10px 16px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ink-offwhite);
+      text-align: left;
+    }
+    @media (any-hover: hover) {
+      .dropdown-item:hover {
+        background: var(--emerald-tint);
+        color: var(--emerald-primary);
+      }
+    }
+
+    .nav-cta-compact {
+      height: 36px;
+      padding: 0 16px;
+      background: var(--emerald-primary);
+      color: var(--on-signal);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    @media (any-hover: hover) {
+      .nav-cta-compact:hover {
+        background: var(--emerald-bright);
+        box-shadow: 0 0 12px var(--emerald-glow);
+      }
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border-dark);
+      color: var(--ink-offwhite);
+    }
+
+    /* Mobile Full-Screen Drawer (mobile-nav-drawer) */
+    .mobile-nav-drawer {
+      position: fixed;
+      inset: 0;
+      background: var(--canvas-phosphor-black);
+      z-index: 200;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform var(--dur-mid) var(--ease-hud);
+    }
+    .mobile-nav-drawer.open {
+      transform: translateX(0);
+    }
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .drawer-list {
+      list-style: none;
+      margin-top: 12px;
+      flex: 1;
+    }
+    .drawer-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 56px;
+      border-bottom: 1px solid var(--border-dark);
+      text-decoration: none;
+      color: var(--ink-offwhite);
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .drawer-list a.active {
+      color: var(--emerald-primary);
+    }
+
+    /* =========================================================================
+       Right-Edge Floating Circular Icon Rail
+       ========================================================================= */
+    .right-icon-rail {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+    .rail-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border-dark);
+    }
+    .rail-tooltip {
+      position: relative;
+    }
+    .rail-tooltip::after {
+      content: attr(data-tip);
+      position: absolute;
+      right: 46px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--surface-dropdown-dark);
+      border: 1px solid var(--border-gunmetal);
+      color: var(--ink-offwhite);
+      font-family: var(--font-din);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-fast) var(--ease-hud);
+    }
+    @media (any-hover: hover) {
+      .rail-tooltip:hover::after {
+        opacity: 1;
+      }
+    }
+
+    /* =========================================================================
+       Stepped Diagonal Section Seams (seam-divider-emerald)
+       ========================================================================= */
+    .stepped-seam {
+      position: relative;
+      width: 100%;
+      height: 44px;
+      overflow: hidden;
+      line-height: 0;
+      display: block;
+    }
+    .stepped-seam svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* =========================================================================
+       Section 1: Hero — Phosphor Green-Black (#020807)
+       ========================================================================= */
+    .section-hero {
+      position: relative;
+      background:
+        radial-gradient(ellipse 65% 55% at 78% 28%, rgba(15, 247, 150, 0.08), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 15% 82%, rgba(39, 46, 51, 0.35), transparent 70%),
+        var(--canvas-phosphor-black);
+      padding: 132px 0 88px;
+      overflow: hidden;
+    }
+
+    /* Subtle Sparse + Crosshairs in Hero Background */
+    .hero-crosshair-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.32;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 96px 96px;
+      mask-image: radial-gradient(circle at 60% 45%, #000 15%, transparent 78%);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-subtitle-zh {
+      margin-top: 18px;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-offwhite);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-lead {
+      margin-top: 14px;
+      max-width: 540px;
+    }
+
+    .hero-cta-row {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-meta-strip {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+    .hero-meta-item .label {
+      font-family: var(--font-din);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--caption-muted);
+      text-transform: uppercase;
+    }
+    .hero-meta-item .val {
+      margin-top: 4px;
+      font-family: var(--font-din);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--on-dark);
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-meta-item .val span {
+      color: var(--emerald-primary);
+    }
+
+    /* Hero Right Telemetry Panel (panel-telemetry) */
+    .panel-telemetry {
+      background: var(--surface-slate-dark);
+      border: 1px solid var(--border-gunmetal);
+      padding: 24px;
+      position: relative;
+    }
+
+    .telemetry-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-dark);
+      gap: 12px;
+    }
+
+    .telemetry-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .metric-cell {
+      background: var(--canvas-obsidian);
+      border: 1px solid var(--border-dark);
+      padding: 14px 12px;
+    }
+    .metric-cell .k {
+      font-family: var(--font-din);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--nav-muted);
+      text-transform: uppercase;
+    }
+    .metric-cell .v {
+      margin-top: 6px;
+      font-family: var(--font-din);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--on-dark);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .metric-cell .v.emerald { color: var(--emerald-primary); }
+    .metric-cell .v.orange { color: var(--accent-orange); }
+
+    .skew-bar-group {
+      display: flex;
+      gap: 4px;
+      margin-top: 10px;
+    }
+
+    .hud-canvas-preview {
+      margin-top: 18px;
+      background: var(--canvas-black);
+      border: 1px solid var(--border-dark);
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hud-wave-svg {
+      width: 100%;
+      height: 112px;
+      display: block;
+    }
+
+    .telemetry-footer {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--nav-muted);
+    }
+
+    /* =========================================================================
+       Section Common Header
+       ========================================================================= */
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+    .section-block {
+      padding: var(--space-section) 0;
+      position: relative;
+    }
+    .bg-obsidian { background: var(--canvas-obsidian); }
+    .bg-phosphor { background: var(--canvas-phosphor-black); }
+    .bg-slate { background: var(--surface-slate-dark); }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .section-head-sub {
+      margin-top: 8px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-offwhite);
+    }
+
+    /* =========================================================================
+       Flanking-Tick Tabs (tab-tick-default / tab-tick-active)
+       ========================================================================= */
+    .tab-tick-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-tick {
+      position: relative;
+      height: 42px;
+      padding: 0 18px;
+      background: transparent;
+      color: var(--nav-muted);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: var(--radius-none);
+    }
+    .tab-tick .tick-line {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 2px;
+      height: 1.5px;
+      background: var(--emerald-primary);
+      opacity: 0;
+      transition: opacity var(--dur-fast) var(--ease-hud);
+    }
+    /* Detached Flanking Ticks on Left and Right */
+    .tab-tick .tick-line::before,
+    .tab-tick .tick-line::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 4px;
+      height: 1.5px;
+      background: var(--emerald-primary);
+    }
+    .tab-tick .tick-line::before { left: -9px; }
+    .tab-tick .tick-line::after  { right: -9px; }
+
+    .tab-tick.active {
+      color: var(--emerald-primary);
+      text-shadow: 0 0 10px var(--emerald-glow);
+    }
+    .tab-tick.active .tick-line {
+      opacity: 1;
+      box-shadow: 0 0 8px var(--emerald-glow);
+    }
+    @media (any-hover: hover) {
+      .tab-tick:not(.active):hover {
+        color: var(--ink-offwhite);
+      }
+    }
+
+    /* =========================================================================
+       Section 2: 60/40 Split + Stacked Gunmetal Cards + Orange Scroll Track
+       ========================================================================= */
+    .split-60-40 {
+      display: grid;
+      grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    /* Left 16:9 Sharp Media / Architectural Preview */
+    .viewport-stage {
+      background: var(--canvas-phosphor-black);
+      border: 1px solid var(--border-gunmetal);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color var(--dur-fast) var(--ease-hud), box-shadow var(--dur-fast) var(--ease-hud);
+    }
+    .viewport-stage.is-locked {
+      border-color: var(--border-emerald);
+      box-shadow: 0 0 14px rgba(10, 241, 170, 0.16);
+    }
+
+    .viewport-16x9 {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(15, 247, 150, 0.08), transparent 65%),
+        var(--canvas-black);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    .viewport-corner-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 3;
+    }
+    .viewport-coord {
+      position: absolute;
+      bottom: 12px;
+      right: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--caption-muted);
+      letter-spacing: 0.08em;
+      z-index: 3;
+    }
+
+    .viewport-caption-bar {
+      padding: 20px 24px;
+      background: var(--surface-slate-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Right 40%: Stacked Gunmetal Cards + 4px Tactical Orange Scroll Indicator */
+    .feed-rail-wrap {
+      display: grid;
+      grid-template-columns: 1fr 12px;
+      gap: 12px;
+      max-height: 520px;
+    }
+
+    .feed-scroll-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 4px;
+      scrollbar-width: none;
+    }
+    .feed-scroll-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scroll-track-rail {
+      position: relative;
+      width: 4px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .scroll-track-orange {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 92px;
+      background: var(--accent-orange);
+      transition: top 160ms var(--ease-hud);
+      box-shadow: 0 0 8px var(--accent-orange-tint);
+    }
+
+    /* card-gunmetal & card-gunmetal-active */
+    .card-gunmetal {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 0;
+      width: 100%;
+      white-space: normal;
+      background: var(--surface-card-charcoal);
+      border: 1px solid var(--border-dark);
+      color: var(--ink-offwhite);
+      cursor: pointer;
+      transition:
+        background-color var(--dur-fast) var(--ease-hud),
+        border-color var(--dur-fast) var(--ease-hud),
+        box-shadow var(--dur-fast) var(--ease-hud);
+      text-align: left;
+    }
+    .card-gunmetal-body {
+      padding: 18px 20px;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .card-gunmetal-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .card-gunmetal-title {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink-offwhite);
+    }
+    .card-gunmetal-desc {
+      margin-top: 6px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--body-muted);
+    }
+
+    /* Vertical Right-Edge MORE Strip (26px) */
+    .card-more-strip {
+      width: 26px;
+      flex-shrink: 0;
+      border-left: 1px solid var(--border-dark);
+      background: rgba(11, 15, 15, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color var(--dur-fast) var(--ease-hud), border-color var(--dur-fast) var(--ease-hud);
+    }
+    .card-more-strip .more-text {
+      writing-mode: vertical-rl;
+      font-family: var(--font-din);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--nav-muted);
+      text-transform: uppercase;
+    }
+    .card-more-strip .more-tri {
+      width: 0;
+      height: 0;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-left: 5px solid var(--nav-muted);
+    }
+
+    @media (any-hover: hover) {
+      .card-gunmetal:hover {
+        background: var(--surface-panel-glass);
+        border-color: var(--border-gunmetal);
+      }
+    }
+
+    .card-gunmetal.active {
+      background: var(--surface-panel-glass);
+      border: 1.5px solid var(--emerald-bright);
+      box-shadow: 0 0 12px var(--emerald-glow);
+    }
+    .card-gunmetal.active .card-gunmetal-title {
+      color: var(--on-dark);
+    }
+    .card-gunmetal.active .card-more-strip {
+      border-left-color: rgba(17, 248, 158, 0.35);
+      background: rgba(15, 247, 150, 0.08);
+    }
+    .card-gunmetal.active .card-more-strip .more-text {
+      color: var(--emerald-primary);
+    }
+    .card-gunmetal.active .card-more-strip .more-tri {
+      border-left-color: var(--emerald-primary);
+    }
+
+    /* Sub-showcase: Rail Tabs + Scroll-Faded List Mask */
+    .rail-and-mask-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .rail-tab-list {
+      border: 1px solid var(--border-gunmetal);
+      background: var(--canvas-obsidian);
+      display: flex;
+      flex-direction: column;
+    }
+    .rail-tab {
+      width: 100%;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--canvas-obsidian);
+      color: var(--ink-offwhite);
+      border-bottom: 1px solid var(--border-dark);
+      font-family: var(--font-din);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .rail-tab:last-child { border-bottom: none; }
+    @media (any-hover: hover) {
+      .rail-tab:not(.active):hover {
+        background: var(--surface-slate-dark);
+        color: var(--emerald-primary);
+      }
+    }
+    .rail-tab.active {
+      background: linear-gradient(180deg, var(--emerald-primary) 0%, var(--emerald-mid) 100%);
+      color: var(--on-signal);
+      box-shadow: inset 0 0 0 1px var(--emerald-bright);
+    }
+
+    .fade-mask-panel {
+      background: var(--surface-slate-dark);
+      border: 1px solid var(--border-gunmetal);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    .fade-mask-scroll {
+      margin-top: 12px;
+      height: 196px;
+      overflow-y: auto;
+      padding: 22px 6px;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-orange) transparent;
+    }
+    .fade-log-row {
+      display: grid;
+      grid-template-columns: 96px 120px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-dark);
+      font-size: 13px;
+    }
+    .fade-log-row:hover {
+      background: var(--emerald-tint);
+    }
+
+    /* =========================================================================
+       Section 3: Color Palette & Elevation Ladder
+       ========================================================================= */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .swatch-card {
+      background: var(--surface-slate-dark);
+      border: 1px solid var(--border-dark);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 0;
+      width: 100%;
+      white-space: normal;
+      text-align: left;
+      transition: border-color var(--dur-fast) var(--ease-hud), box-shadow var(--dur-fast) var(--ease-hud);
+    }
+    @media (any-hover: hover) {
+      .swatch-card:hover {
+        border-color: var(--emerald-primary);
+        box-shadow: 0 0 12px rgba(10, 241, 170, 0.22);
+      }
+    }
+    .swatch-chip {
+      height: 76px;
+      width: 100%;
+      position: relative;
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 8px 10px;
+    }
+    .swatch-chip .copy-hint {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      background: rgba(0, 0, 0, 0.65);
+      color: var(--on-dark);
+      letter-spacing: 0.06em;
+    }
+    .swatch-info {
+      padding: 14px;
+    }
+    .swatch-token {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--on-dark);
+    }
+    .swatch-hex {
+      margin-top: 3px;
+      font-family: var(--font-din);
+      font-size: 13px;
+      color: var(--emerald-primary);
+      letter-spacing: 0.05em;
+    }
+    .swatch-role {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--nav-muted);
+      line-height: 1.45;
+    }
+
+    /* Elevation Ladder (Level 0 -> Level 3) */
+    .elevation-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .elev-card {
+      padding: 24px;
+      min-height: 196px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .elev-0 {
+      background: var(--canvas-black);
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+    }
+    .elev-1 {
+      background: var(--surface-card-charcoal);
+      border: 1px solid var(--border-gunmetal);
+    }
+    .elev-2 {
+      background: var(--surface-panel-glass);
+      border: 1.5px solid var(--border-emerald);
+      box-shadow: 0 0 12px var(--emerald-glow);
+    }
+    .elev-3 {
+      position: relative;
+      background: var(--surface-slate-dark);
+      border: 1px solid var(--border-emerald);
+      box-shadow: 0 14px 24px rgba(0, 0, 0, 0.65);
+    }
+    .elev-3::before {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border: 1px solid rgba(17, 248, 160, 0.55);
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       Section 4: Typography & Geometric Micro-Motifs
+       ========================================================================= */
+    .type-formula-box {
+      background: var(--canvas-phosphor-black);
+      border: 1px solid var(--border-gunmetal);
+      padding: 36px;
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .type-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border-dark);
+      background: var(--surface-slate-dark);
+    }
+    .type-table th,
+    .type-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-dark);
+      text-align: left;
+      vertical-align: middle;
+    }
+    .type-table th {
+      background: var(--canvas-obsidian);
+      font-family: var(--font-din);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--nav-muted);
+    }
+    .type-table tr:hover td {
+      background: rgba(15, 247, 150, 0.04);
+    }
+
+    .motif-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .motif-card {
+      background: var(--surface-slate-dark);
+      border: 1px solid var(--border-dark);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .motif-demo {
+      min-height: 74px;
+      background: var(--canvas-obsidian);
+      border: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    /* =========================================================================
+       Section 5: Interactive Component Matrix & Feature Columns
+       ========================================================================= */
+    .component-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    /* text-input-hud & text-input-hud-focused */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .field-label {
+      font-family: var(--font-din);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--nav-muted);
+    }
+    .text-input-hud {
+      width: 100%;
+      height: 44px;
+      padding: 10px 14px;
+      background: var(--surface-slate-dark);
+      border: 1px solid var(--border-gunmetal);
+      border-radius: var(--radius-xs);
+      color: var(--ink-offwhite);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      outline: none;
+      transition:
+        background-color var(--dur-fast) var(--ease-hud),
+        border-color var(--dur-fast) var(--ease-hud),
+        box-shadow var(--dur-fast) var(--ease-hud);
+    }
+    .text-input-hud::placeholder {
+      color: var(--caption-muted);
+    }
+    .text-input-hud:focus {
+      background: var(--canvas-obsidian);
+      border: 1.5px solid var(--emerald-primary);
+      color: var(--on-dark);
+      box-shadow: 0 0 10px rgba(10, 241, 170, 0.28);
+    }
+
+    /* Semantic Feedback Strips */
+    .semantic-stack {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .semantic-pill {
+      padding: 10px 12px;
+      background: var(--canvas-obsidian);
+      border-left: 2px solid;
+      font-family: var(--font-din);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+    }
+    .semantic-pill.err  { border-color: var(--error);   color: var(--error); }
+    .semantic-pill.warn { border-color: var(--warning); color: var(--warning); }
+    .semantic-pill.inf  { border-color: var(--info);    color: var(--info); }
+
+    /* feature-column-dark (Matte Gunmetal + 2px Tactical Orange Vertical Bar) */
+    .feature-columns-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .feature-column-dark {
+      background: var(--surface-gunmetal);
+      padding: 24px;
+      border: 1px solid var(--border-dark);
+      transition: background-color var(--dur-fast) var(--ease-hud);
+    }
+    @media (any-hover: hover) {
+      .feature-column-dark:hover {
+        background: var(--surface-gunmetal-hover);
+      }
+    }
+    .feature-orange-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-left: 12px;
+      border-left: 2px solid var(--accent-orange);
+      color: var(--accent-orange);
+      margin-bottom: 14px;
+    }
+
+    /* =========================================================================
+       Pure Black Minimal Footer (footer-section)
+       ========================================================================= */
+    .footer-section {
+      background: var(--canvas-black);
+      border-top: 1px solid var(--border-dark);
+      padding: 48px 32px;
+      text-align: center;
+      color: var(--nav-muted);
+    }
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-din);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .footer-links a {
+      color: var(--nav-muted);
+      text-decoration: none;
+      transition: color var(--dur-fast) var(--ease-hud);
+    }
+    @media (any-hover: hover) {
+      .footer-links a:hover {
+        color: var(--emerald-primary);
+      }
+    }
+    .footer-pipe {
+      color: var(--caption-muted);
+    }
+
+    /* =========================================================================
+       Modal Scrim & Token Export Dialog
+       ========================================================================= */
+    .modal-scrim {
+      position: fixed;
+      inset: 0;
+      background: var(--surface-scrim);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-scrim.open {
+      display: flex;
+    }
+    .modal-panel {
+      width: 100%;
+      max-width: 680px;
+      background: var(--surface-slate-dark);
+      border: 1px solid var(--border-emerald);
+      box-shadow: 0 0 24px rgba(10, 241, 170, 0.2), 0 24px 48px rgba(0, 0, 0, 0.8);
+      padding: 28px;
+      position: relative;
+    }
+    .code-block {
+      margin-top: 16px;
+      background: var(--canvas-black);
+      border: 1px solid var(--border-dark);
+      padding: 16px;
+      max-height: 300px;
+      overflow: auto;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-offwhite);
+    }
+
+    /* Sharp HUD Toast */
+    .hud-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--surface-dropdown-dark);
+      border: 1px solid var(--emerald-primary);
+      box-shadow: 0 0 12px var(--emerald-glow);
+      color: var(--on-dark);
+      padding: 10px 18px;
+      font-family: var(--font-din);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      z-index: 400;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-fast) var(--ease-hud), transform var(--dur-fast) var(--ease-hud);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hud-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       Responsive Breakpoints (Per Spec)
+       ========================================================================= */
+    @media (max-width: 1279px) {
+      .t-display-hero { font-size: 64px; }
+      .t-display-section { font-size: 46px; }
+      .nav-link { padding: 0 12px; }
+      .right-icon-rail { right: 10px; }
+    }
+
+    @media (max-width: 1023px) {
+      .right-icon-rail { display: none; }
+      .hero-grid,
+      .split-60-40,
+      .rail-and-mask-grid,
+      .type-formula-box,
+      .component-grid {
+        grid-template-columns: 1fr;
+      }
+      .elevation-grid,
+      .swatch-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .motif-grid,
+      .feature-columns-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links,
+      .dropdown-wrap {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .feed-rail-wrap {
+        max-height: none;
+        grid-template-columns: 1fr;
+      }
+      .scroll-track-rail {
+        display: none;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .nav-shell {
+        top: 0;
+        padding: 0;
+      }
+      .primary-nav-framed {
+        height: 56px;
+        border-left: none;
+        border-right: none;
+        border-top: none;
+        padding: 0 16px;
+      }
+      .nav-brand {
+        border-right: none;
+        padding-right: 0;
+      }
+      .container {
+        padding: 0 18px;
+      }
+      .section-hero {
+        padding: 96px 0 56px;
+      }
+      .section-block {
+        padding: 56px 0;
+      }
+      .t-display-hero {
+        font-size: 46px;
+      }
+      .t-display-section {
+        font-size: 34px;
+      }
+      .hero-cta-row .btn {
+        width: 100%;
+      }
+      .btn-emerald-framed {
+        width: calc(100% - 8px);
+      }
+      .telemetry-metrics,
+      .elevation-grid,
+      .swatch-grid,
+      .semantic-stack {
+        grid-template-columns: 1fr;
+      }
+      .card-more-strip {
+        display: none;
+      }
+      .card-gunmetal {
+        background: rgba(33, 38, 39, 0.9);
+      }
+      .icon-circle-outline {
+        width: 44px;
+        height: 44px;
+      }
+      .type-formula-box {
+        padding: 20px;
+      }
+      .type-table th:nth-child(2),
+      .type-table td:nth-child(2) {
+        display: none;
+      }
+      .fade-log-row {
+        grid-template-columns: 82px 1fr;
+      }
+      .fade-log-row .log-cat,
+      .fade-log-row .log-status {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hud-grid-overlay" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       Floating Framed Top Navigation (primary-nav-framed)
+       ========================================================================= -->
+  <header class="nav-shell">
+    <nav class="primary-nav-framed" aria-label="主导航">
+      <a href="#overview" class="nav-brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>
+          <span class="brand-text-main">DELTA FORCE</span>
+          <span class="brand-text-sub">三角洲行动风格主题</span>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li>
+          <a href="#overview" class="nav-link active" data-section="overview">
+            <span class="zh">视觉概览</span>
+            <span class="en">Overview</span>
+          </a>
+        </li>
+        <li>
+          <a href="#layout" class="nav-link" data-section="layout">
+            <span class="zh">版式范式</span>
+            <span class="en">Layout HUD</span>
+          </a>
+        </li>
+        <li>
+          <a href="#palette" class="nav-link" data-section="palette">
+            <span class="zh">色彩层级</span>
+            <span class="en">Palette</span>
+          </a>
+        </li>
+        <li>
+          <a href="#typography" class="nav-link" data-section="typography">
+            <span class="zh">字体几何</span>
+            <span class="en">Typography</span>
+          </a>
+        </li>
+        <li>
+          <a href="#components" class="nav-link" data-section="components">
+            <span class="zh">交互组件</span>
+            <span class="en">Components</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="dropdown-wrap">
+          <button type="button" class="dropdown-trigger" id="specDropdownBtn" aria-expanded="false">
+            SPEC ALPHA ▾
+          </button>
+          <div class="panel-dropdown-dark" id="specDropdownMenu" role="menu">
+            <button type="button" class="dropdown-item" data-action="copy-css">
+              <span>复制 CSS Variables</span>
+              <span class="t-nav-micro" style="color: var(--emerald-primary);">CSS</span>
+            </button>
+            <button type="button" class="dropdown-item" data-action="toggle-grid">
+              <span>切换 64px 参考网格</span>
+              <span class="t-nav-micro" style="color: var(--nav-muted);">GRID</span>
+            </button>
+            <button type="button" class="dropdown-item" data-action="open-modal">
+              <span>查看完整 Token 面板</span>
+              <span class="t-nav-micro" style="color: var(--accent-orange);">MODAL</span>
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="icon-circle-outline"
+          id="navGridToggle"
+          title="切换辅助网格"
+          aria-label="切换辅助网格"
+        >
+          <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 12h16M12 4v16"/></svg>
+        </button>
+
+        <button type="button" class="nav-cta-compact" id="openTokenModalNav">
+          导出 TOKEN
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="openMobileDrawer" aria-label="打开导航菜单">
+          <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Full-Screen Drawer (mobile-nav-drawer) -->
+  <div class="mobile-nav-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="t-eyebrow" style="color: var(--emerald-primary);">N A V I G A T I O N</span>
+      <button type="button" class="icon-circle-outline" id="closeMobileDrawer" aria-label="关闭菜单">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <ul class="drawer-list">
+      <li><a href="#overview" class="drawer-link active"><span>视觉概览</span><span class="t-nav-micro">OVERVIEW</span></a></li>
+      <li><a href="#layout" class="drawer-link"><span>版式范式</span><span class="t-nav-micro">LAYOUT HUD</span></a></li>
+      <li><a href="#palette" class="drawer-link"><span>色彩层级</span><span class="t-nav-micro">PALETTE</span></a></li>
+      <li><a href="#typography" class="drawer-link"><span>字体几何</span><span class="t-nav-micro">TYPOGRAPHY</span></a></li>
+      <li><a href="#components" class="drawer-link"><span>交互组件</span><span class="t-nav-micro">COMPONENTS</span></a></li>
+    </ul>
+    <button type="button" class="btn btn-emerald-primary" style="width: 100%;" id="openTokenModalDrawer">
+      导出 CSS 设计 TOKEN
+    </button>
+  </div>
+
+  <!-- Right-Edge Floating Circular Icon Rail (icon-circle-outline) -->
+  <aside class="right-icon-rail" aria-label="快捷工具栏">
+    <a href="#overview" class="icon-circle-outline rail-tooltip" data-tip="OVERVIEW" aria-label="回到顶部概览">
+      <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </a>
+    <span class="rail-divider" aria-hidden="true"></span>
+    <button type="button" class="icon-circle-outline rail-tooltip" id="railGridToggle" data-tip="GRID OVERLAY" aria-label="网格辅助线">
+      <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+    </button>
+    <button type="button" class="icon-circle-outline rail-tooltip" id="railCopyCss" data-tip="COPY TOKENS" aria-label="复制 CSS 变量">
+      <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11"/><path d="M5 15H4V4h11v1"/></svg>
+    </button>
+    <button type="button" class="icon-circle-outline rail-tooltip" id="railOpenModal" data-tip="INSPECT CSS" aria-label="查看 Token">
+      <svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg>
+    </button>
+  </aside>
+
+  <!-- =========================================================================
+       SECTION 1: HERO SHOWCASE (#020807 Phosphor Green-Black)
+       ========================================================================= -->
+  <main>
+    <section id="overview" class="section-hero">
+      <div class="hero-crosshair-layer" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow-bar t-eyebrow">
+              <span>D E S I G N &nbsp; S Y S T E M</span>
+              <span style="color: var(--caption-muted);">//</span>
+              <span style="color: var(--ink-offwhite);">V E R S I O N &nbsp; A L P H A</span>
+            </div>
+
+            <h1 class="t-display-hero">
+              DELTA FORCE<br />
+              STYLE <span style="color: var(--emerald-primary);">THEME</span>
+            </h1>
+
+            <p class="hero-subtitle-zh">
+              三角洲行动风格主题
+            </p>
+
+            <p class="t-body-md hero-lead">
+              以低眩光哑光枪灰与夜视墨黑沉淀 85% 以上视域，用具有穿透力的荧光翡翠绿
+              <code style="color: var(--emerald-primary); font-family: var(--font-mono);">#0ff796</code>
+              锚定交互焦点，辅以克制的战术橙标示高优层级。零圆角锐利轮廓、双层悬浮外框与高瘦压缩排印，适用于开发者控制台、遥测大屏与精密工具产品。
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#components" class="btn btn-emerald-framed">
+                <span>探索交互组件矩阵</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.4">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </a>
+
+              <button type="button" class="btn btn-tactical-outline" id="heroOpenTokens">
+                <span>INSPECT TOKENS</span>
+              </button>
+
+              <a href="#layout" class="btn btn-orange-priority">
+                <span>60/40 版式演示</span>
+              </a>
+            </div>
+
+            <div class="hero-meta-strip">
+              <div class="hero-meta-item">
+                <div class="label">Surface Restraint</div>
+                <div class="val"><span>&ge; 85%</span> Matte Dark</div>
+              </div>
+              <div class="hero-meta-item">
+                <div class="label">Geometry Rule</div>
+                <div class="val"><span>0px</span> Sharp Default</div>
+              </div>
+              <div class="hero-meta-item">
+                <div class="label">Signal Contrast</div>
+                <div class="val"><span>14.7:1</span> AAA Ready</div>
+              </div>
+              <div class="hero-meta-item">
+                <div class="label">Motion Profile</div>
+                <div class="val"><span>140ms</span> Zero Bounce</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Live General-Purpose Telemetry HUD Specimen -->
+          <div class="panel-telemetry l-bracket-box">
+            <div class="l-bracket-inner">
+              <div class="telemetry-header">
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <span class="badge-emerald">ONLINE</span>
+                  <span class="badge-orange">LIVE SPECIMEN</span>
+                  <span class="date-pipe">2026.12.01</span>
+                </div>
+                <span class="t-telemetry-sm" style="color: var(--nav-muted);">NODE // SG-04</span>
+              </div>
+
+              <div class="telemetry-metrics">
+                <div class="metric-cell">
+                  <div class="k">Availability</div>
+                  <div class="v emerald" id="liveAvail">99.98%</div>
+                  <div class="skew-bar-group" aria-hidden="true">
+                    <span class="skew-pip active"></span>
+                    <span class="skew-pip active"></span>
+                    <span class="skew-pip active"></span>
+                    <span class="skew-pip active"></span>
+                    <span class="skew-pip active"></span>
+                  </div>
+                </div>
+                <div class="metric-cell">
+                  <div class="k">P95 Latency</div>
+                  <div class="v" id="liveLatency">14.2 ms</div>
+                  <div class="skew-bar-group" aria-hidden="true">
+                    <span class="skew-pip active"></span>
+                    <span class="skew-pip active"></span>
+                    <span class="skew-pip active"></span>
+                    <span class="skew-pip"></span>
+                    <span class="skew-pip"></span>
+                  </div>
+                </div>
+                <div class="metric-cell">
+                  <div class="k">Alert Queue</div>
+                  <div class="v orange" id="liveQueue">02</div>
+                  <div class="skew-bar-group" aria-hidden="true">
+                    <span class="skew-pip orange"></span>
+                    <span class="skew-pip orange"></span>
+                    <span class="skew-pip"></span>
+                    <span class="skew-pip"></span>
+                    <span class="skew-pip"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hud-canvas-preview crosshair-bg">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                  <span class="t-nav-micro" style="color: var(--emerald-primary);">
+                    THROUGHPUT TELEMETRY // TABULAR DIN
+                  </span>
+                  <span class="t-telemetry-sm" style="color: var(--ink-offwhite);" id="liveRps">
+                    48,920 REQ/S
+                  </span>
+                </div>
+                <svg class="hud-wave-svg" viewBox="0 0 460 112" preserveAspectRatio="none" aria-label="实时吞吐折线图">
+                  <defs>
+                    <linearGradient id="emeraldArea" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#0ff796" stop-opacity="0.28"/>
+                      <stop offset="100%" stop-color="#0ff796" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <line x1="0" y1="28" x2="460" y2="28" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 5"/>
+                  <line x1="0" y1="56" x2="460" y2="56" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 5"/>
+                  <line x1="0" y1="84" x2="460" y2="84" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 5"/>
+                  <path
+                    id="telemetryAreaPath"
+                    d="M0,78 L40,70 L82,74 L120,48 L164,54 L208,36 L252,44 L296,26 L340,34 L384,22 L426,30 L460,24 L460,112 L0,112 Z"
+                    fill="url(#emeraldArea)"
+                  />
+                  <polyline
+                    id="telemetryLinePath"
+                    fill="none"
+                    stroke="#0ff796"
+                    stroke-width="2"
+                    points="0,78 40,70 82,74 120,48 164,54 208,36 252,44 296,26 340,34 384,22 426,30 460,24"
+                  />
+                  <circle id="telemetryFocusDot" cx="384" cy="22" r="4" fill="#0ff796"/>
+                  <line x1="384" y1="0" x2="384" y2="112" stroke="rgba(15,247,150,0.35)" stroke-dasharray="2 3"/>
+                  <!-- Secondary Orange Threshold Line -->
+                  <line x1="0" y1="16" x2="460" y2="16" stroke="#ff6c00" stroke-width="1" stroke-dasharray="6 4" opacity="0.75"/>
+                </svg>
+              </div>
+
+              <div class="telemetry-footer">
+                <span>BORDER: 1px #4b5055 · RADIUS: 0px</span>
+                <button
+                  type="button"
+                  id="simulatePulseBtn"
+                  style="color: var(--emerald-primary); font-family: var(--font-din); font-size: 12px; letter-spacing: 0.1em;"
+                >
+                  [ 刷新采样 ↻ ]
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stepped Diagonal Emerald Seam: #020807 -> #0b0f0f -->
+    <div class="stepped-seam" aria-hidden="true" style="background: var(--canvas-phosphor-black);">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+        <polygon points="0,44 0,28 420,28 456,10 1020,10 1052,26 1440,26 1440,44" fill="#0b0f0f"/>
+        <polyline
+          points="0,28 420,28 456,10 1020,10 1052,26 1440,26"
+          fill="none"
+          stroke="#0ff796"
+          stroke-width="2"
+          style="filter: drop-shadow(0 0 6px rgba(10,241,170,0.55));"
+        />
+      </svg>
+    </div>
+
+    <!-- =========================================================================
+         SECTION 2: SIGNATURE 60/40 SPLIT LAYOUT + ORANGE SCROLL TRACK + MASK LIST
+         ========================================================================= -->
+    <section id="layout" class="section-block bg-obsidian">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow-bar t-eyebrow">L A Y O U T &nbsp; P A R A D I G M</div>
+            <h2 class="t-display-section">60 / 40 SPLIT &amp; HUD FEED</h2>
+            <p class="section-head-sub">主次分栏视窗、堆叠式半透枪灰卡、竖向 MORE 窄条与战术橙滚动轨</p>
+          </div>
+          <div class="date-pipe">INTERACTIVE · CLICK CARDS TO INSPECT</div>
+        </div>
+
+        <div class="split-60-40">
+          <!-- Left 60%: Sharp 16:9 Media / Diagram Viewport -->
+          <div class="viewport-stage is-locked" id="stageViewport">
+            <div class="viewport-16x9 crosshair-bg" id="stageVisualArea">
+              <div class="viewport-corner-tag">
+                <span class="badge-emerald" id="stageBadge">MOTIF 01</span>
+                <span class="t-telemetry-sm" style="color: var(--ink-offwhite);" id="stageTokenTag">
+                  surface-panel-glass / border-emerald
+                </span>
+              </div>
+              <div id="stageGraphicSlot" style="width: 100%; max-width: 580px;"></div>
+              <div class="viewport-coord" id="stageCoord">ASPECT 16:9 // RADIUS 0PX // LOCKED</div>
+            </div>
+            <div class="viewport-caption-bar">
+              <div>
+                <div class="date-pipe" id="stageDate">2026.12.01</div>
+                <h3 class="t-heading-lg" style="margin-top: 6px;" id="stageTitle">
+                  光学磷光反馈与四级暗面纵深
+                </h3>
+                <p class="t-body-sm" style="margin-top: 4px;" id="stageSummary">
+                  克制大面积高斯模糊，改用高不透明度哑光半透枪灰叠加锐利 1.5px 翡翠绿激活边框与 12px 磷光微晕。
+                </p>
+              </div>
+              <button type="button" class="btn btn-tactical-outline" id="stageNextBtn">
+                NEXT VIEW →
+              </button>
+            </div>
+          </div>
+
+          <!-- Right 40%: Stacked Gunmetal Cards + 4px Tactical Orange Scroll Track -->
+          <div class="feed-rail-wrap">
+            <div class="feed-scroll-list" id="feedCardList" role="listbox" aria-label="风格特征卡片列表">
+              <!-- Cards populated via JS for clean sync -->
+            </div>
+            <div class="scroll-track-rail" aria-hidden="true">
+              <div class="scroll-track-orange" id="orangeScrollThumb"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Layout Demo: Vertical Rail Tabs + Fade-Masked Vertical List -->
+        <div class="rail-and-mask-grid">
+          <div class="rail-tab-list" id="railTabList" role="tablist" aria-label="侧轨类目切换">
+            <button type="button" class="rail-tab active" data-rail="all" role="tab" aria-selected="true">
+              <span>01 // 全部遥测日志</span>
+              <span>ALL</span>
+            </button>
+            <button type="button" class="rail-tab" data-rail="color" role="tab" aria-selected="false">
+              <span>02 // 色彩信号约束</span>
+              <span>CLR</span>
+            </button>
+            <button type="button" class="rail-tab" data-rail="geo" role="tab" aria-selected="false">
+              <span>03 // 锐角与微几何</span>
+              <span>GEO</span>
+            </button>
+            <button type="button" class="rail-tab" data-rail="motion" role="tab" aria-selected="false">
+              <span>04 // 机械动效节律</span>
+              <span>FX</span>
+            </button>
+          </div>
+
+          <div class="fade-mask-panel">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+              <div>
+                <span class="t-eyebrow" style="color: var(--emerald-primary);">S C R O L L - F A D E D &nbsp; M A S K</span>
+                <span class="t-body-sm" style="margin-left: 12px;">
+                  上下边缘渐隐遮罩 (<code style="font-family: var(--font-mono); color: var(--ink-offwhite);">mask-image: 0% → 20% → 80% → 100%</code>)
+                </span>
+              </div>
+              <span class="badge-orange">SCROLLABLE</span>
+            </div>
+            <div class="fade-mask-scroll" id="fadeMaskList">
+              <!-- Rows populated via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stepped Diagonal Emerald Seam: #0b0f0f -> #020807 -->
+    <div class="stepped-seam" aria-hidden="true" style="background: var(--canvas-obsidian);">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+        <polygon points="0,44 0,14 540,14 576,30 1120,30 1152,14 1440,14 1440,44" fill="#020807"/>
+        <polyline
+          points="0,14 540,14 576,30 1120,30 1152,14 1440,14"
+          fill="none"
+          stroke="#0ff796"
+          stroke-width="2"
+          style="filter: drop-shadow(0 0 6px rgba(10,241,170,0.55));"
+        />
+      </svg>
+    </div>
+
+    <!-- =========================================================================
+         SECTION 3: COLOR PALETTE & ELEVATION LADDER (#020807)
+         ========================================================================= -->
+    <section id="palette" class="section-block bg-phosphor">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow-bar t-eyebrow">C O L O R &nbsp; A R C H I T E C T U R E</div>
+            <h2 class="t-display-section">PHOSPHOR &amp; GUNMETAL</h2>
+            <p class="section-head-sub">冷钢墨黑基底与荧光翡翠绿信号体系 · 点击任意色卡即刻复制色值</p>
+          </div>
+
+          <!-- Flanking-Tick Tabs (tab-tick-default / tab-tick-active) -->
+          <div class="tab-tick-group" id="paletteTabs" role="tablist" aria-label="色板分类筛选">
+            <button type="button" class="tab-tick active" data-cat="all" role="tab" aria-selected="true">
+              全部色板<span class="tick-line" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="tab-tick" data-cat="signal" role="tab" aria-selected="false">
+              信号强调色<span class="tick-line" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="tab-tick" data-cat="surface" role="tab" aria-selected="false">
+              枪灰与暗底<span class="tick-line" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="tab-tick" data-cat="ink" role="tab" aria-selected="false">
+              文字与语义<span class="tick-line" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="swatch-grid" id="swatchGrid"></div>
+
+        <!-- 4-Level Elevation & Depth Specimen -->
+        <div style="margin-top: 56px;">
+          <div class="date-pipe" style="margin-bottom: 14px;">ELEVATION &amp; DEPTH LADDER // LEVEL 0 — LEVEL 3</div>
+          <div class="elevation-grid">
+            <div class="elev-card elev-0">
+              <div>
+                <span class="t-nav-micro" style="color: var(--caption-muted);">LEVEL 0 // BASE CANVAS</span>
+                <h3 class="t-heading-md" style="margin-top: 8px; color: var(--on-dark);">深暗底幕</h3>
+                <p class="t-body-sm" style="margin-top: 8px;">无边框、无投影。以纯黑与墨绿夜视黑承担留白降噪区。</p>
+              </div>
+              <span class="t-telemetry-sm" style="color: var(--nav-muted);">#000000 / #020807</span>
+            </div>
+
+            <div class="elev-card elev-1">
+              <div>
+                <span class="t-nav-micro" style="color: var(--nav-muted);">LEVEL 1 // SURFACE</span>
+                <h3 class="t-heading-md" style="margin-top: 8px; color: var(--on-dark);">哑光枪灰细框</h3>
+                <p class="t-body-sm" style="margin-top: 8px;">半透炭灰面板配 1px 枪灰结构框，定义常规卡片与输入容器。</p>
+              </div>
+              <span class="t-telemetry-sm" style="color: var(--ink-offwhite);">1px solid #4b5055</span>
+            </div>
+
+            <div class="elev-card elev-2">
+              <div>
+                <span class="t-nav-micro" style="color: var(--emerald-primary);">LEVEL 2 // ACTIVE FOCUS</span>
+                <h3 class="t-heading-md" style="margin-top: 8px; color: var(--on-dark);">翡翠激活磷光</h3>
+                <p class="t-body-sm" style="margin-top: 8px;">1.5px 亮翠边框叠加克制 12px 磷光微晕，瞬间锁定交互焦点。</p>
+              </div>
+              <span class="t-telemetry-sm" style="color: var(--emerald-primary);">0 0 12px emerald-glow</span>
+            </div>
+
+            <div class="elev-card elev-3">
+              <div>
+                <span class="t-nav-micro" style="color: var(--emerald-bright);">LEVEL 3 // DOUBLE FRAME</span>
+                <h3 class="t-heading-md" style="margin-top: 8px; color: var(--on-dark);">外扩双框浮层</h3>
+                <p class="t-body-sm" style="margin-top: 8px;">核心容器外扩 4px 独立细框与深黑压暗遮罩，用于最高优先级操作。</p>
+              </div>
+              <button type="button" class="t-telemetry-sm" id="elevModalTrigger" style="color: var(--emerald-primary); justify-content: flex-start;">
+                [ 触发压暗浮层 DEMO → ]
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 4: TYPOGRAPHY & GEOMETRIC MICRO-MOTIFS (#0b0f0f)
+         ========================================================================= -->
+    <section id="typography" class="section-block bg-obsidian" style="border-top: 1px solid var(--border-dark);">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow-bar t-eyebrow">T Y P O G R A P H Y &nbsp; &amp; &nbsp; G E O M E T R Y</div>
+            <h2 class="t-display-section">CONDENSED × DIN PRECISION</h2>
+            <p class="section-head-sub">宽字距眉标 × 高瘦压缩大标 × 等宽 DIN 工程数字 × 战术微几何原语</p>
+          </div>
+        </div>
+
+        <!-- Signature Formula Visual Callout -->
+        <div class="type-formula-box l-bracket-box">
+          <div class="l-bracket-inner">
+            <div class="t-eyebrow" style="color: var(--emerald-primary); margin-bottom: 10px;">
+              S Y S T E M &nbsp; O V E R V I E W &nbsp; // &nbsp; 0 . 1 8 E M &nbsp; T R A C K I N G
+            </div>
+            <div class="t-display-hero" style="font-size: clamp(44px, 6vw, 76px);">
+              PRECISION INTERFACE
+            </div>
+            <div class="t-heading-lg" style="margin-top: 14px; color: var(--ink-offwhite);">
+              眉标拉宽 0.18em 与超窄压缩大标 0.92 行高的建筑级反差
+            </div>
+            <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
+              <span class="date-pipe">2026.12.01 · 13:27:47</span>
+              <span class="t-telemetry-lg" style="color: var(--emerald-primary);">001 · 99.94% · 14.20ms</span>
+            </div>
+          </div>
+
+          <div style="border-left: 1px solid var(--border-dark); padding-left: 24px; display: flex; flex-direction: column; gap: 14px;">
+            <div>
+              <div class="t-nav-micro" style="color: var(--emerald-primary);">DISPLAY STACK</div>
+              <div class="t-body-strong" style="margin-top: 2px;">Barlow Condensed 700 / 800</div>
+              <div class="t-caption-sm">替代 DharmaGothicE ExBold · 行高 0.92–0.96</div>
+            </div>
+            <div>
+              <div class="t-nav-micro" style="color: var(--emerald-primary);">ENGINEERING / TELEMETRY</div>
+              <div class="t-body-strong" style="margin-top: 2px;">Barlow 400–600 &amp; JetBrains Mono</div>
+              <div class="t-caption-sm">替代 DIN-2014 · 强制 tabular-nums 等宽防抖</div>
+            </div>
+            <div>
+              <div class="t-nav-micro" style="color: var(--emerald-primary);">CJK BASE</div>
+              <div class="t-body-strong" style="margin-top: 2px;">Noto Sans SC 400 / 700</div>
+              <div class="t-caption-sm">横平竖直硬朗黑体，零圆润修饰</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Type Hierarchy Table -->
+        <div style="overflow-x: auto;">
+          <table class="type-table">
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Spec (Size / Wt / LH / Track)</th>
+                <th>Live Specimen</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code style="font-family: var(--font-mono); color: var(--emerald-primary);">display-section</code></td>
+                <td class="t-telemetry-sm">56px / 800 / 0.96 / 0.02em</td>
+                <td><span class="t-display-section" style="font-size: 40px;">TACTICAL GRID</span></td>
+              </tr>
+              <tr>
+                <td><code style="font-family: var(--font-mono); color: var(--emerald-primary);">heading-xl</code></td>
+                <td class="t-telemetry-sm">36px / 700 / 1.20 / 0.02em</td>
+                <td><span class="t-heading-xl" style="font-size: 28px;">高密度精密仪表系统</span></td>
+              </tr>
+              <tr>
+                <td><code style="font-family: var(--font-mono); color: var(--emerald-primary);">telemetry-lg</code></td>
+                <td class="t-telemetry-sm">22px / 600 / 1.10 / 0.04em</td>
+                <td><span class="t-telemetry-lg" style="color: var(--emerald-primary);">12,480.00 // 99.98%</span></td>
+              </tr>
+              <tr>
+                <td><code style="font-family: var(--font-mono); color: var(--emerald-primary);">eyebrow-tracked</code></td>
+                <td class="t-telemetry-sm">13px / 500 / 1.20 / 0.18em</td>
+                <td><span class="t-eyebrow" style="color: var(--emerald-primary);">S Y S T E M &nbsp; M O D U L E</span></td>
+              </tr>
+              <tr>
+                <td><code style="font-family: var(--font-mono); color: var(--emerald-primary);">body-md</code></td>
+                <td class="t-telemetry-sm">15px / 400 / 1.60 / 0</td>
+                <td><span class="t-body-md" style="color: var(--ink-offwhite);">哑光冷白 #e7e7e7 在暗夜黑曜底上达到 15.8:1 阅读对比度。</span></td>
+              </tr>
+              <tr>
+                <td><code style="font-family: var(--font-mono); color: var(--emerald-primary);">nav-micro</code></td>
+                <td class="t-telemetry-sm">11px / 400 / 1.15 / 0.08em</td>
+                <td><span class="t-nav-micro" style="color: var(--caption-muted);">SECONDARY BILINGUAL LABEL // STATUS BADGE</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tactical Micro-Motifs Gallery -->
+        <div class="motif-grid">
+          <div class="motif-card">
+            <div class="motif-demo">
+              <div style="display: flex; align-items: center; gap: 16px;">
+                <div style="width: 48px; height: 32px; background: var(--surface-gunmetal); border: 1px solid var(--emerald-primary); display: grid; place-items: center; font-family: var(--font-mono); font-size: 11px;">0px</div>
+                <div style="width: 48px; height: 32px; background: var(--surface-slate-dark); border: 1px solid var(--border-gunmetal); border-radius: 2px; display: grid; place-items: center; font-family: var(--font-mono); font-size: 11px;">2px</div>
+                <div style="width: 36px; height: 36px; border: 1px solid var(--emerald-primary); border-radius: 50%; display: grid; place-items: center; font-family: var(--font-mono); font-size: 10px;">50%</div>
+              </div>
+            </div>
+            <div>
+              <div class="t-body-strong">98% 锐利零圆角律</div>
+              <p class="t-body-sm" style="margin-top: 4px;">面板、卡片、按钮绝对 0px，输入框微倒 2px，仅快捷图标使用 50% 正圆细线框。</p>
+            </div>
+          </div>
+
+          <div class="motif-card">
+            <div class="motif-demo">
+              <div class="tab-tick active" style="pointer-events: none;">
+                DETACHED FLANKING TICKS
+                <span class="tick-line"></span>
+              </div>
+            </div>
+            <div>
+              <div class="t-body-strong">底边分离式刻度横杠</div>
+              <p class="t-body-sm" style="margin-top: 4px;">激活态 1.5px 翡翠绿主线左右断开 5px 后再续一段 4px 微短刻度线，呈现精密瞄具质感。</p>
+            </div>
+          </div>
+
+          <div class="motif-card">
+            <div class="motif-demo">
+              <div style="display: flex; align-items: center; gap: 20px;">
+                <span class="date-pipe">2026.12.01</span>
+                <div style="display: flex; gap: 4px;">
+                  <span class="skew-pip active"></span>
+                  <span class="skew-pip active"></span>
+                  <span class="skew-pip active"></span>
+                  <span class="skew-pip orange"></span>
+                  <span class="skew-pip"></span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="t-body-strong">垂直绿竖线 &amp; 45° 斜切格</div>
+              <p class="t-body-sm" style="margin-top: 4px;">日期前配 2px 亮翠竖线快速锚定起读点；状态进度条以 skew(-45deg) 保持锐利节奏。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stepped Diagonal Emerald Seam: #0b0f0f -> #020807 -->
+    <div class="stepped-seam" aria-hidden="true" style="background: var(--canvas-obsidian);">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+        <polygon points="0,44 0,26 300,26 336,10 880,10 916,28 1440,28 1440,44" fill="#020807"/>
+        <polyline
+          points="0,26 300,26 336,10 880,10 916,28 1440,28"
+          fill="none"
+          stroke="#0ff796"
+          stroke-width="2"
+          style="filter: drop-shadow(0 0 6px rgba(10,241,170,0.55));"
+        />
+      </svg>
+    </div>
+
+    <!-- =========================================================================
+         SECTION 5: INTERACTIVE COMPONENT MATRIX & FEATURE COLUMNS (#020807)
+         ========================================================================= -->
+    <section id="components" class="section-block bg-phosphor">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow-bar t-eyebrow">U I &nbsp; P R I M I T I V E S</div>
+            <h2 class="t-display-section">COMPONENT MATRIX</h2>
+            <p class="section-head-sub">全部通用交互原语实测区 · 悬停、聚焦与点击体验零回弹机械反馈</p>
+          </div>
+        </div>
+
+        <div class="component-grid">
+          <!-- Panel 1: Buttons & Tactile Controls -->
+          <div class="panel-telemetry l-bracket-box">
+            <div class="l-bracket-inner">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="t-eyebrow" style="color: var(--emerald-primary);">01 // BUTTONS &amp; ACTIONS</span>
+                <span class="t-nav-micro" style="color: var(--caption-muted);">ON-SIGNAL: #000000</span>
+              </div>
+              <p class="t-body-sm" style="margin-top: 8px;">
+                高饱和亮绿、战术橙与哑光金表面强制使用纯黑字 <code style="font-family: var(--font-mono);">#000000</code>，确保全光线环境清晰锐利。
+              </p>
+
+              <div class="demo-row">
+                <button type="button" class="btn btn-emerald-primary" data-toast="触发 button-emerald-primary (#0ff796)">
+                  主行动按钮 Primary
+                </button>
+                <button type="button" class="btn btn-emerald-framed" data-toast="触发 button-emerald-framed (双层外框锁定)">
+                  双层外框主按钮
+                </button>
+              </div>
+
+              <div class="demo-row">
+                <button type="button" class="btn btn-tactical-outline" data-toast="触发 button-tactical-outline (顶缘倒三角缺口)">
+                  TACTICAL OUTLINE
+                </button>
+                <button type="button" class="btn btn-orange-priority" data-toast="触发 button-orange-priority (#ff6c00)">
+                  PRIORITY ACTION
+                </button>
+                <button type="button" class="btn btn-gold-secondary" data-toast="触发 button-gold-secondary (#f4cf67)">
+                  GOLD SECONDARY
+                </button>
+              </div>
+
+              <div class="demo-row" style="padding-top: 16px; border-top: 1px solid var(--border-dark);">
+                <span class="t-nav-micro" style="color: var(--nav-muted); margin-right: 4px;">ICON-CIRCLE-OUTLINE (50%):</span>
+                <button type="button" class="icon-circle-outline" data-toast="icon-circle-outline · 分享" aria-label="分享">
+                  <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+                </button>
+                <button type="button" class="icon-circle-outline" data-toast="icon-circle-outline · 终端" aria-label="终端">
+                  <svg viewBox="0 0 24 24"><path d="M4 17l6-5-6-5M12 19h8"/></svg>
+                </button>
+                <button type="button" class="icon-circle-outline" data-toast="icon-circle-outline · 设置" aria-label="设置">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Inputs, Badges & Semantic Feedback -->
+          <div class="panel-telemetry l-bracket-box">
+            <div class="l-bracket-inner">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="t-eyebrow" style="color: var(--emerald-primary);">02 // INPUTS, BADGES &amp; STATUS</span>
+                <span class="t-nav-micro" style="color: var(--caption-muted);">RADIUS: 2PX / 0PX</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="hudInputDemo">TEXT-INPUT-HUD (点击体验聚焦翡翠边框与底色下沉)</label>
+                <input
+                  id="hudInputDemo"
+                  type="text"
+                  class="text-input-hud"
+                  placeholder="输入项目标识或检索关键字，例如 telemetry-cluster-01..."
+                />
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 20px;">
+                <span class="t-nav-micro" style="color: var(--nav-muted);">BADGES:</span>
+                <span class="badge-emerald">NEW</span>
+                <span class="badge-emerald">ONLINE</span>
+                <span class="badge-emerald">ACTIVE</span>
+                <span class="badge-orange">HOT</span>
+                <span class="badge-orange">PRIORITY</span>
+                <span class="badge-gold">EDITION</span>
+              </div>
+
+              <div class="semantic-stack">
+                <div class="semantic-pill err">
+                  <div class="t-nav-micro">ERROR</div>
+                  <div style="margin-top: 3px;">#FF3B3B · 异常中断</div>
+                </div>
+                <div class="semantic-pill warn">
+                  <div class="t-nav-micro">WARNING</div>
+                  <div style="margin-top: 3px;">#FFB020 · 阈值预警</div>
+                </div>
+                <div class="semantic-pill inf">
+                  <div class="t-nav-micro">INFO</div>
+                  <div style="margin-top: 3px;">#00D4FF · 链路同步</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Column Feature Columns Dark (Matte Gunmetal + Tactical Orange Left Bar) -->
+        <div class="feature-columns-grid">
+          <article class="feature-column-dark">
+            <div class="feature-orange-head">
+              <h3 class="t-heading-md">01 // 暗夜降噪与克制信号</h3>
+            </div>
+            <p class="t-body-sm" style="color: var(--ink-offwhite);">
+              使用 <code style="font-family: var(--font-mono);">#272e33</code> 哑光枪灰与
+              <code style="font-family: var(--font-mono);">#020807</code> 夜视墨黑承载大面积信息，避免赛博紫粉渐变或滥用霓虹，让翡翠绿与战术橙在毫秒内被捕获。
+            </p>
+          </article>
+
+          <article class="feature-column-dark">
+            <div class="feature-orange-head">
+              <h3 class="t-heading-md">02 // 冷暖节律与垂直锚点</h3>
+            </div>
+            <p class="t-body-sm" style="color: var(--ink-offwhite);">
+              在以翡翠绿为主交互信号的冷色调体系中，通过 2px 战术橙竖线与右侧 4px 橙色滚动指示条局部引入暖色焦点，迅速拉开层级对比。
+            </p>
+          </article>
+
+          <article class="feature-column-dark">
+            <div class="feature-orange-head">
+              <h3 class="t-heading-md">03 // 题材解耦与工业通用性</h3>
+            </div>
+            <p class="t-body-sm" style="color: var(--ink-offwhite);">
+              本视觉规范与业务领域完全解耦——无论应用于云平台监控、开发者文档、数据分析工具还是作品集展示，都能保持一致的精密仪器质感。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       Pure Black Minimal Footer (footer-section)
+       ========================================================================= -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="footer-socials">
+        <a href="#overview" class="icon-circle-outline" aria-label="设计概览">
+          <svg viewBox="0 0 24 24"><path d="M12 3l9 4.5v9L12 21l-9-4.5v-9L12 3z"/></svg>
+        </a>
+        <a href="#palette" class="icon-circle-outline" aria-label="色彩规范">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg>
+        </a>
+        <a href="#typography" class="icon-circle-outline" aria-label="字体规范">
+          <svg viewBox="0 0 24 24"><path d="M5 6h14M12 6v12M8 18h8"/></svg>
+        </a>
+        <button type="button" class="icon-circle-outline" id="footerCopyBtn" aria-label="复制 CSS">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11"/><path d="M5 15H4V4h11v1"/></svg>
+        </button>
+      </div>
+
+      <div class="footer-links">
+        <a href="#overview">OVERVIEW</a>
+        <span class="footer-pipe">|</span>
+        <a href="#layout">LAYOUT HUD</a>
+        <span class="footer-pipe">|</span>
+        <a href="#palette">PALETTE</a>
+        <span class="footer-pipe">|</span>
+        <a href="#typography">TYPOGRAPHY</a>
+        <span class="footer-pipe">|</span>
+        <a href="#components">COMPONENTS</a>
+      </div>
+
+      <p class="t-caption-sm">
+        DELTAFORCE-STYLE DESIGN SYSTEM · NIGHT-VISION PHOSPHOR EMERALD &amp; MATTE GUNMETAL · SPEC ALPHA
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       Modal Scrim & Token Export Dialog (Level 3 Overlay)
+       ========================================================================= -->
+  <div class="modal-scrim" id="tokenModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel l-bracket-box">
+      <div class="l-bracket-inner">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+          <div>
+            <div class="t-eyebrow" style="color: var(--emerald-primary);">D E S I G N &nbsp; T O K E N S</div>
+            <h3 id="modalTitle" class="t-heading-lg" style="margin-top: 6px;">CSS Custom Properties (:root)</h3>
+          </div>
+          <button type="button" class="icon-circle-outline" id="closeTokenModal" aria-label="关闭弹窗">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <pre class="code-block" id="tokenCodePreview"></pre>
+
+        <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-tactical-outline" id="modalCloseSecondary">CLOSE</button>
+          <button type="button" class="btn btn-emerald-primary" id="modalCopyAllBtn">一键复制全部变量</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sharp HUD Toast -->
+  <div class="hud-toast" id="hudToast" role="status" aria-live="polite">
+    <span class="badge-emerald">OK</span>
+    <span id="hudToastText">TOKEN COPIED</span>
+  </div>
+
+  <script>
+    /* =========================================================================
+       Data Definitions (100% Aligned with DESIGN-deltaforce.md Frontmatter)
+       ========================================================================= */
+    const STAGE_ITEMS = [
+      {
+        id: 'motif-01',
+        badge: 'MOTIF 01',
+        date: '2026.12.01',
+        token: 'surface-panel-glass / border-emerald',
+        title: '光学磷光反馈与哑光半透枪灰层级',
+        summary: '克制大面积高斯模糊，改用高不透明度哑光半透枪灰叠加锐利 1.5px 翡翠绿激活边框与 12px 磷光微晕。',
+        coord: 'ELEVATION LV.2 // BOX-SHADOW 0 0 12PX',
+        svg: `
+          <svg viewBox="0 0 540 240" width="100%" height="100%" style="display:block;">
+            <rect x="20" y="24" width="210" height="190" fill="#111618" stroke="#4b5055" stroke-width="1"/>
+            <text x="36" y="50" fill="#727476" font-family="Barlow, sans-serif" font-size="11" letter-spacing="2">LEVEL 1 // DEFAULT CARD</text>
+            <rect x="36" y="68" width="178" height="10" fill="#272e33"/>
+            <rect x="36" y="88" width="132" height="8" fill="#272e33"/>
+            <rect x="36" y="120" width="178" height="72" fill="#0b0f0f" stroke="rgba(255,255,255,0.1)"/>
+
+            <path d="M242 118 L286 118" stroke="#0ff796" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <polygon points="286,113 296,118 286,123" fill="#0ff796"/>
+
+            <rect x="308" y="24" width="212" height="190" fill="rgba(33,38,39,0.86)" stroke="#11f89e" stroke-width="1.5" style="filter: drop-shadow(0 0 10px rgba(10,241,170,0.4));"/>
+            <rect x="324" y="42" width="2" height="12" fill="#11f89e"/>
+            <text x="334" y="52" fill="#0ff796" font-family="Barlow, sans-serif" font-size="11" letter-spacing="2">LEVEL 2 // ACTIVE FOCUS</text>
+            <rect x="324" y="70" width="144" height="12" fill="#ffffff"/>
+            <rect x="324" y="92" width="120" height="8" fill="#9d9e9e"/>
+            <rect x="492" y="24" width="28" height="190" fill="rgba(15,247,150,0.1)" stroke="rgba(17,248,158,0.4)"/>
+            <text x="506" y="114" fill="#0ff796" font-family="Barlow, sans-serif" font-size="10" letter-spacing="3" transform="rotate(90 506 114)" text-anchor="middle">MORE</text>
+          </svg>
+        `
+      },
+      {
+        id: 'motif-02',
+        badge: 'MOTIF 02',
+        date: '2026.11.28',
+        token: 'button-emerald-framed / button-tactical-outline',
+        title: '双层独立外框与顶缘倒三角准星缺口',
+        summary: '主行动键以实心深翠内核外扩 4px 独立细绿框形成锁定感；线框暗按钮顶边居中嵌入 6px 向下翡翠小三角。',
+        coord: 'OFFSET 4PX // NOTCH 6PX // RADIUS 0PX',
+        svg: `
+          <svg viewBox="0 0 540 240" width="100%" height="100%" style="display:block;">
+            <rect x="42" y="56" width="206" height="58" fill="none" stroke="#11f8a0" stroke-width="1"/>
+            <rect x="46" y="60" width="198" height="50" fill="#10c47c"/>
+            <text x="145" y="90" fill="#000000" font-family="Noto Sans SC, sans-serif" font-weight="700" font-size="15" text-anchor="middle">双层外框主按钮</text>
+            <line x1="42" y1="36" x2="46" y2="36" stroke="#ff6c00" stroke-width="1.5"/>
+            <text x="42" y="28" fill="#ff6c00" font-family="JetBrains Mono, monospace" font-size="11">4px OUTER GAP</text>
+
+            <rect x="292" y="64" width="204" height="46" fill="rgba(33,38,39,0.85)" stroke="#11f8a0" stroke-width="1"/>
+            <polygon points="388,64 400,64 394,71" fill="#0ff796"/>
+            <text x="394" y="92" fill="#e7e7e7" font-family="Barlow, sans-serif" font-weight="600" font-size="13" letter-spacing="2" text-anchor="middle">TACTICAL OUTLINE</text>
+            <line x1="394" y1="40" x2="394" y2="60" stroke="#0ff796" stroke-dasharray="2 2"/>
+            <text x="394" y="32" fill="#0ff796" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">6px TOP NOTCH</text>
+
+            <line x1="42" y1="168" x2="496" y2="168" stroke="rgba(255,255,255,0.12)"/>
+            <text x="42" y="194" fill="#9d9e9e" font-family="JetBrains Mono, monospace" font-size="11">SHAPE LAW: 98% 0PX SHARP CORNERS + 50% CIRCULAR UTILITY ICONS ONLY</text>
+          </svg>
+        `
+      },
+      {
+        id: 'motif-03',
+        badge: 'MOTIF 03',
+        date: '2026.11.23',
+        token: 'seam-divider-emerald / tab-tick-active',
+        title: '折线阶梯章节接缝与分离式刻度标签',
+        summary: '相邻区块通过 2px 荧光翡翠绿折线阶梯边切分；激活标签底部主线左右各留 5px 空隙后接微短刻度横杠。',
+        coord: 'SEAM 2PX // FLANKING TICKS 4PX',
+        svg: `
+          <svg viewBox="0 0 540 240" width="100%" height="100%" style="display:block;">
+            <polyline points="20,90 170,90 200,56 360,56 390,90 520,90" fill="none" stroke="#0ff796" stroke-width="2.5" style="filter: drop-shadow(0 0 6px rgba(10,241,170,0.65));"/>
+            <text x="280" y="42" fill="#0ff796" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">STEPPED DIAGONAL SEAM (2PX #0FF796)</text>
+
+            <text x="270" y="162" fill="#0ff796" font-family="Barlow, sans-serif" font-weight="700" font-size="18" letter-spacing="3" text-anchor="middle">ACTIVE TAB</text>
+            <line x1="196" y1="178" x2="344" y2="178" stroke="#0ff796" stroke-width="2"/>
+            <line x1="180" y1="178" x2="188" y2="178" stroke="#0ff796" stroke-width="2"/>
+            <line x1="352" y1="178" x2="360" y2="178" stroke="#0ff796" stroke-width="2"/>
+            <text x="270" y="206" fill="#9d9e9e" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">DETACHED FLANKING TICKS (5PX GAP + 4PX TICK)</text>
+          </svg>
+        `
+      },
+      {
+        id: 'motif-04',
+        badge: 'MOTIF 04',
+        date: '2026.11.19',
+        token: 'accent-orange / scroll-track-orange',
+        title: '战术橙冷暖点缀与右侧 4px 进度指示条',
+        summary: '避免绿橙大面积平铺：以翡翠绿统治交互焦点，仅将战术橙 #ff6c00 克制用于右缘滚动轨、特性竖线与高优角标。',
+        coord: 'SIGNAL RATIO: EMERALD PRIMARY / ORANGE SURGICAL',
+        svg: `
+          <svg viewBox="0 0 540 240" width="100%" height="100%" style="display:block;">
+            <rect x="44" y="34" width="380" height="172" fill="#272e33" stroke="rgba(255,255,255,0.12)"/>
+            <rect x="68" y="60" width="3" height="24" fill="#ff6c00"/>
+            <text x="84" y="78" fill="#ff6c00" font-family="Barlow, sans-serif" font-weight="600" font-size="18" letter-spacing="1.5">HIGH-PRIORITY SECTION</text>
+            <rect x="68" y="102" width="316" height="10" fill="#464a4a"/>
+            <rect x="68" y="122" width="268" height="10" fill="#464a4a"/>
+            <rect x="68" y="152" width="110" height="26" fill="#ff6c00"/>
+            <text x="123" y="169" fill="#000000" font-family="Barlow, sans-serif" font-weight="700" font-size="11" letter-spacing="1.5" text-anchor="middle">PRIORITY CTA</text>
+
+            <rect x="466" y="34" width="4" height="172" fill="rgba(255,255,255,0.12)"/>
+            <rect x="466" y="66" width="4" height="68" fill="#ff6c00" style="filter: drop-shadow(0 0 6px rgba(255,108,0,0.6));"/>
+            <text x="484" y="104" fill="#ff6c00" font-family="JetBrains Mono, monospace" font-size="11">4px</text>
+          </svg>
+        `
+      },
+      {
+        id: 'motif-05',
+        badge: 'MOTIF 05',
+        date: '2026.11.12',
+        token: 'eyebrow-tracked / display-hero',
+        title: '极宽眉标 × 超窄大标 × 等宽 DIN 数据',
+        summary: '上方 0.18em 宽字距微型英文眉标，下方紧贴 0.92 行高压缩大标题，辅以 tabular-nums 工程数字稳定排版。',
+        coord: 'TRACKING 0.18EM VS LINE-HEIGHT 0.92',
+        svg: `
+          <svg viewBox="0 0 540 240" width="100%" height="100%" style="display:block;">
+            <rect x="40" y="38" width="2" height="14" fill="#0ff796"/>
+            <text x="52" y="49" fill="#0ff796" font-family="Barlow, sans-serif" font-size="12" letter-spacing="4.5">S Y S T E M  O V E R V I E W</text>
+            <text x="40" y="122" fill="#ffffff" font-family="Barlow Condensed, Impact, sans-serif" font-weight="800" font-size="76" letter-spacing="1.5">PRECISION HUD</text>
+            <line x1="40" y1="146" x2="500" y2="146" stroke="rgba(255,255,255,0.14)"/>
+            <rect x="40" y="168" width="2" height="14" fill="#11f89e"/>
+            <text x="52" y="180" fill="#e7e7e7" font-family="Barlow, sans-serif" font-size="16" letter-spacing="1">2026.12.01   //   99.98%   //   0.18EM × 0.92LH</text>
+          </svg>
+        `
+      }
+    ];
+
+    const RAIL_LOGS = [
+      { time: '13:27:41', cat: 'color', tag: 'SIGNAL', msg: '主交互信号锁定 emerald-primary (#0ff796)，亮底强制 #000000 文本。' },
+      { time: '13:26:18', cat: 'geo', tag: 'RADIUS', msg: '卡片、按钮、导航条统一执行 0px 零圆角，仅工具图标保留 50% 正圆。' },
+      { time: '13:25:04', cat: 'motion', tag: 'TIMING', msg: '采用 cubic-bezier(0.2, 0, 0, 1) 140ms 快进快出机械响应，禁用弹性过冲。' },
+      { time: '13:24:12', cat: 'color', tag: 'SURFACE', msg: '页面 87.4% 区域沉淀于 #020807 / #0b0f0f / #272e33 哑光暗面。' },
+      { time: '13:22:55', cat: 'geo', tag: 'SEAM', msg: '章节边界挂载 2px 折线阶梯状翡翠绿接缝，强化硬核终端视觉节奏。' },
+      { time: '13:21:09', cat: 'color', tag: 'ORANGE', msg: '战术橙 #ff6c00 仅作用于 4px 右缘滚动指示条、特性左竖线与高优角标。' },
+      { time: '13:19:40', cat: 'geo', tag: 'NOTCH', msg: 'button-tactical-outline 顶边居中装配 6px 向下翡翠绿三角缺口。' },
+      { time: '13:18:15', cat: 'motion', tag: 'HOVER', msg: '所有悬停磷光与边框亮起态均包裹于 @media (any-hover: hover) 防止触屏粘滞。' },
+      { time: '13:16:33', cat: 'geo', tag: 'MASK', msg: '垂直索引区应用 mask-image 180deg 上下 20% 渐隐遮罩，消除生硬裁切。' }
+    ];
+
+    const COLOR_SWATCHES = [
+      { token: 'emerald-primary', hex: '#0ff796', cat: 'signal', role: '核心荧光翡翠绿 · 主按钮 / 激活标签 / 折线接缝' },
+      { token: 'emerald-bright', hex: '#11f89e', cat: 'signal', role: '亮翠边框绿 · 激活卡片描边 / 日期左竖线' },
+      { token: 'emerald-mid', hex: '#12e38d', cat: 'signal', role: '中翠绿填充 · 侧轨激活标签与渐变中段' },
+      { token: 'emerald-deep', hex: '#10c47c', cat: 'signal', role: '沉稳翡翠绿 · 双层外框主 CTA 实心内核' },
+      { token: 'accent-orange', hex: '#ff6c00', cat: 'signal', role: '高优战术橙 · 滚动指示条 / 重点竖线 / 优先按钮' },
+      { token: 'accent-gold', hex: '#f4cf67', cat: 'signal', role: '哑光军工金 · 次级金属感强调按钮与专题区分' },
+      { token: 'canvas-black', hex: '#000000', cat: 'surface', role: '绝对黑底幕 · 极简页脚与最高反差展示背景' },
+      { token: 'canvas-phosphor-black', hex: '#020807', cat: 'surface', role: '墨绿夜视黑 · 带微弱冷绿倾向的首屏与移动抽屉' },
+      { token: 'canvas-obsidian', hex: '#0b0f0f', cat: 'surface', role: '暗夜黑曜底 · 默认主体画布与未激活侧轨基底' },
+      { token: 'surface-slate-dark', hex: '#111618', cat: 'surface', role: '冷钢暗面板 · 遥测数据容器与输入框默认表面' },
+      { token: 'surface-gunmetal', hex: '#272e33', cat: 'surface', role: '哑光枪灰层 · 多列特性块基底 (悬停 #464a4a)' },
+      { token: 'surface-panel-glass', hex: 'rgba(33,38,39,0.78)', cat: 'surface', role: '半透枪灰面 · 激活态卡片与线框按钮底面' },
+      { token: 'on-dark', hex: '#ffffff', cat: 'ink', role: '高亮纯白 · 大标题、激活卡片标题与焦点图标' },
+      { token: 'ink-offwhite', hex: '#e7e7e7', cat: 'ink', role: '哑光冷白 · 暗底主正文 (15.8:1 对比度)' },
+      { token: 'body-muted', hex: '#b8b8b8', cat: 'ink', role: '次要说明灰 · 卡片摘要与辅助段落说明' },
+      { token: 'nav-muted', hex: '#9d9e9e', cat: 'ink', role: '未激活导航灰 · 顶栏常规项与页脚链接' },
+      { token: 'error', hex: '#ff3b3b', cat: 'ink', role: '语义错误红 · 异常告警与危险态反馈' },
+      { token: 'info', hex: '#00d4ff', cat: 'ink', role: '扫描信息蓝 · 链路同步与常规状态提示' }
+    ];
+
+    const CSS_EXPORT_SNIPPET = `:root {
+  /* Phosphor Emerald & Tactical Signals */
+  --emerald-primary: #0ff796;
+  --emerald-bright: #11f89e;
+  --emerald-mid: #12e38d;
+  --emerald-deep: #10c47c;
+  --emerald-glow: rgba(10, 241, 170, 0.45);
+  --emerald-tint: rgba(15, 247, 150, 0.16);
+  --on-signal: #000000;
+  --accent-orange: #ff6c00;
+  --accent-gold: #f4cf67;
+
+  /* Matte Gunmetal & Obsidian Surfaces */
+  --canvas-black: #000000;
+  --canvas-phosphor-black: #020807;
+  --canvas-obsidian: #0b0f0f;
+  --surface-slate-dark: #111618;
+  --surface-gunmetal: #272e33;
+  --surface-gunmetal-hover: #464a4a;
+  --surface-panel-glass: rgba(33, 38, 39, 0.78);
+  --surface-card-charcoal: rgba(49, 49, 52, 0.74);
+  --surface-dropdown-dark: rgba(16, 20, 20, 0.88);
+  --surface-scrim: rgba(0, 0, 0, 0.75);
+
+  /* Inks & Borders */
+  --on-dark: #ffffff;
+  --ink-offwhite: #e7e7e7;
+  --body-muted: #b8b8b8;
+  --nav-muted: #9d9e9e;
+  --caption-muted: #727476;
+  --border-dark: rgba(255, 255, 255, 0.14);
+  --border-gunmetal: #4b5055;
+  --border-hairline: rgba(138, 138, 138, 0.45);
+  --border-emerald: #11f8a0;
+}`;
+
+    /* =========================================================================
+       HUD Toast Utility
+       ========================================================================= */
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('hudToast');
+      const text = document.getElementById('hudToastText');
+      text.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    async function copyText(str, label) {
+      try {
+        await navigator.clipboard.writeText(str);
+        showToast(label || `COPIED: ${str}`);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(label || `COPIED: ${str}`);
+      }
+    }
+
+    /* =========================================================================
+       1. Interactive 60/40 Split Cards + Orange Scroll Track Sync
+       ========================================================================= */
+    let activeStageIdx = 0;
+    const feedCardList = document.getElementById('feedCardList');
+    const orangeThumb = document.getElementById('orangeScrollThumb');
+
+    function renderStage(index) {
+      activeStageIdx = index;
+      const item = STAGE_ITEMS[index];
+      document.getElementById('stageBadge').textContent = item.badge;
+      document.getElementById('stageTokenTag').textContent = item.token;
+      document.getElementById('stageGraphicSlot').innerHTML = item.svg;
+      document.getElementById('stageCoord').textContent = item.coord;
+      document.getElementById('stageDate').textContent = item.date;
+      document.getElementById('stageTitle').textContent = item.title;
+      document.getElementById('stageSummary').textContent = item.summary;
+
+      feedCardList.querySelectorAll('.card-gunmetal').forEach((card, i) => {
+        const isActive = i === index;
+        card.classList.toggle('active', isActive);
+        card.setAttribute('aria-selected', String(isActive));
+      });
+      syncOrangeTrack();
+    }
+
+    function syncOrangeTrack() {
+      const rail = orangeThumb.parentElement;
+      if (!rail || rail.offsetHeight === 0) return;
+      const maxScroll = feedCardList.scrollHeight - feedCardList.clientHeight;
+      let ratio = 0;
+      if (maxScroll > 10) {
+        ratio = feedCardList.scrollTop / maxScroll;
+      } else {
+        ratio = activeStageIdx / Math.max(1, STAGE_ITEMS.length - 1);
+      }
+      const maxTop = Math.max(0, rail.clientHeight - orangeThumb.clientHeight);
+      orangeThumb.style.top = `${Math.round(ratio * maxTop)}px`;
+    }
+
+    STAGE_ITEMS.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `card-gunmetal${idx === 0 ? ' active' : ''}`;
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+      btn.innerHTML = `
+        <div class="card-gunmetal-body">
+          <div class="card-gunmetal-meta">
+            <span class="date-pipe">${item.date}</span>
+            <span class="${idx === 3 ? 'badge-orange' : 'badge-emerald'}">${item.badge}</span>
+          </div>
+          <div class="card-gunmetal-title">${item.title}</div>
+          <p class="card-gunmetal-desc">${item.summary}</p>
+        </div>
+        <div class="card-more-strip" aria-hidden="true">
+          <span class="more-text">MORE</span>
+          <span class="more-tri"></span>
+        </div>
+      `;
+      btn.addEventListener('click', () => renderStage(idx));
+      feedCardList.appendChild(btn);
+    });
+
+    feedCardList.addEventListener('scroll', syncOrangeTrack);
+    document.getElementById('stageNextBtn').addEventListener('click', () => {
+      const next = (activeStageIdx + 1) % STAGE_ITEMS.length;
+      renderStage(next);
+      const card = feedCardList.children[next];
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    renderStage(0);
+
+    /* =========================================================================
+       2. Rail Tabs + Fade-Masked Vertical List
+       ========================================================================= */
+    const fadeMaskList = document.getElementById('fadeMaskList');
+    function renderRailLogs(filter) {
+      const rows = filter === 'all' ? RAIL_LOGS : RAIL_LOGS.filter(r => r.cat === filter);
+      fadeMaskList.innerHTML = rows.map(r => `
+        <div class="fade-log-row">
+          <span class="date-pipe">${r.time}</span>
+          <span class="log-cat t-nav-micro" style="color: var(--emerald-primary);">${r.tag}</span>
+          <span class="t-body-sm" style="color: var(--ink-offwhite);">${r.msg}</span>
+          <span class="log-status badge-emerald">VERIFIED</span>
+        </div>
+      `).join('');
+    }
+    document.querySelectorAll('#railTabList .rail-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('#railTabList .rail-tab').forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        renderRailLogs(tab.dataset.rail);
+      });
+    });
+    renderRailLogs('all');
+
+    /* =========================================================================
+       3. Color Swatches + Flanking-Tick Tab Filtering
+       ========================================================================= */
+    const swatchGrid = document.getElementById('swatchGrid');
+    function renderSwatches(category) {
+      const list = category === 'all'
+        ? COLOR_SWATCHES
+        : COLOR_SWATCHES.filter(s => s.cat === category);
+
+      swatchGrid.innerHTML = list.map(s => `
+        <button type="button" class="swatch-card" data-copy="${s.hex}" data-token="${s.token}">
+          <div class="swatch-chip" style="background: ${s.hex};">
+            <span class="copy-hint">CLICK TO COPY</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-token">--${s.token}</div>
+            <div class="swatch-hex tabular">${s.hex}</div>
+            <div class="swatch-role">${s.role}</div>
+          </div>
+        </button>
+      `).join('');
+
+      swatchGrid.querySelectorAll('.swatch-card').forEach(card => {
+        card.addEventListener('click', () => {
+          copyText(card.dataset.copy, `已复制 --${card.dataset.token}: ${card.dataset.copy}`);
+        });
+      });
+    }
+
+    document.querySelectorAll('#paletteTabs .tab-tick').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('#paletteTabs .tab-tick').forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        renderSwatches(tab.dataset.cat);
+      });
+    });
+    renderSwatches('all');
+
+    /* =========================================================================
+       4. Hero Telemetry Interactive Refresh
+       ========================================================================= */
+    document.getElementById('simulatePulseBtn').addEventListener('click', () => {
+      const avail = (99.94 + Math.random() * 0.05).toFixed(2) + '%';
+      const lat = (11.4 + Math.random() * 6.2).toFixed(1) + ' ms';
+      const q = '0' + Math.floor(1 + Math.random() * 4);
+      const rps = Math.floor(42000 + Math.random() * 14000).toLocaleString('en-US') + ' REQ/S';
+
+      document.getElementById('liveAvail').textContent = avail;
+      document.getElementById('liveLatency').textContent = lat;
+      document.getElementById('liveQueue').textContent = q;
+      document.getElementById('liveRps').textContent = rps;
+
+      const xs = [0, 40, 82, 120, 164, 208, 252, 296, 340, 384, 426, 460];
+      const pts = xs.map(x => [x, Math.round(22 + Math.random() * 62)]);
+      const poly = pts.map(p => p.join(',')).join(' ');
+      const area = `M${pts[0][0]},${pts[0][1]} ` + pts.slice(1).map(p => `L${p[0]},${p[1]}`).join(' ') + ' L460,112 L0,112 Z';
+      document.getElementById('telemetryLinePath').setAttribute('points', poly);
+      document.getElementById('telemetryAreaPath').setAttribute('d', area);
+      document.getElementById('telemetryFocusDot').setAttribute('cy', pts[9][1]);
+      showToast('TELEMETRY SAMPLE UPDATED');
+    });
+
+    /* =========================================================================
+       5. Navbar Dropdown, Grid Overlay, Mobile Drawer, Modal & Active Scroll
+       ========================================================================= */
+    const specDropdownBtn = document.getElementById('specDropdownBtn');
+    const specDropdownMenu = document.getElementById('specDropdownMenu');
+    const tokenModal = document.getElementById('tokenModal');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    document.getElementById('tokenCodePreview').textContent = CSS_EXPORT_SNIPPET;
+
+    function toggleGridOverlay() {
+      const active = document.body.classList.toggle('show-grid');
+      document.getElementById('navGridToggle').classList.toggle('is-active', active);
+      document.getElementById('railGridToggle').classList.toggle('is-active', active);
+      showToast(active ? '64PX 网格辅助线已开启' : '64PX 网格辅助线已关闭');
+    }
+
+    function openModal() {
+      tokenModal.classList.add('open');
+      specDropdownMenu.classList.remove('open');
+    }
+    function closeModal() {
+      tokenModal.classList.remove('open');
+    }
+
+    specDropdownBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = specDropdownMenu.classList.toggle('open');
+      specDropdownBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', () => {
+      specDropdownMenu.classList.remove('open');
+      specDropdownBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    specDropdownMenu.querySelectorAll('.dropdown-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const act = item.dataset.action;
+        if (act === 'copy-css') copyText(CSS_EXPORT_SNIPPET, '已复制全部 CSS Design Tokens');
+        if (act === 'toggle-grid') toggleGridOverlay();
+        if (act === 'open-modal') openModal();
+      });
+    });
+
+    document.getElementById('navGridToggle').addEventListener('click', toggleGridOverlay);
+    document.getElementById('railGridToggle').addEventListener('click', toggleGridOverlay);
+    document.getElementById('railCopyCss').addEventListener('click', () => copyText(CSS_EXPORT_SNIPPET, '已复制全部 CSS Design Tokens'));
+    document.getElementById('footerCopyBtn').addEventListener('click', () => copyText(CSS_EXPORT_SNIPPET, '已复制全部 CSS Design Tokens'));
+    document.getElementById('railOpenModal').addEventListener('click', openModal);
+    document.getElementById('openTokenModalNav').addEventListener('click', openModal);
+    document.getElementById('heroOpenTokens').addEventListener('click', openModal);
+    document.getElementById('elevModalTrigger').addEventListener('click', openModal);
+    document.getElementById('openTokenModalDrawer').addEventListener('click', () => {
+      mobileDrawer.classList.remove('open');
+      openModal();
+    });
+    document.getElementById('closeTokenModal').addEventListener('click', closeModal);
+    document.getElementById('modalCloseSecondary').addEventListener('click', closeModal);
+    tokenModal.addEventListener('click', (e) => { if (e.target === tokenModal) closeModal(); });
+    document.getElementById('modalCopyAllBtn').addEventListener('click', () => copyText(CSS_EXPORT_SNIPPET, '已复制全部 CSS Design Tokens'));
+
+    // Mobile drawer
+    document.getElementById('openMobileDrawer').addEventListener('click', () => {
+      mobileDrawer.classList.add('open');
+      mobileDrawer.setAttribute('aria-hidden', 'false');
+    });
+    document.getElementById('closeMobileDrawer').addEventListener('click', () => {
+      mobileDrawer.classList.remove('open');
+      mobileDrawer.setAttribute('aria-hidden', 'true');
+    });
+    mobileDrawer.querySelectorAll('.drawer-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
+      });
+    });
+
+    // Generic toast triggers on demo buttons
+    document.querySelectorAll('[data-toast]').forEach(el => {
+      el.addEventListener('click', () => showToast(el.dataset.toast));
+    });
+
+    // Scroll spy for primary-nav-framed
+    const sections = ['overview', 'layout', 'palette', 'typography', 'components'];
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY + 140;
+      let current = 'overview';
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= y) current = id;
+      }
+      navLinks.forEach(a => a.classList.toggle('active', a.dataset.section === current));
+    }, { passive: true });
+  </script>
+</body>
+</html>

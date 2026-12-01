@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game UI Design Systems — 8 套游戏风格主题与 DESIGN.md 规范库</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #0c0e12;
+      --surface: #141820;
+      --surface-hover: #1b212c;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text: #f3f5f8;
+      --muted: #9aa4b2;
+      --accent: #38bdf8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 70% 45% at 50% -10%, rgba(56, 189, 248, 0.12), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 40px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(30px, 4.2vw, 46px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .lead {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+    .filter-btn.active {
+      background: var(--text);
+      color: #0c0e12;
+      border-color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 200ms ease, border-color 200ms ease, background-color 200ms ease;
+    }
+    @media (any-hover: hover) {
+      .card:hover {
+        transform: translateY(-3px);
+        border-color: var(--border-strong);
+        background: var(--surface-hover);
+      }
+    }
+
+    .palette-strip {
+      height: 10px;
+      display: flex;
+      width: 100%;
+    }
+    .palette-strip span {
+      flex: 1;
+    }
+
+    .card-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-en {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .card-title {
+      font-size: 21px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .polarity-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+    .swatch-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .swatch-dot i {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 150ms ease, background-color 150ms ease, border-color 150ms ease;
+    }
+    .btn-primary {
+      background: var(--text);
+      color: #0c0e12;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    @media (any-hover: hover) {
+      .btn-primary:hover { opacity: 0.9; }
+      .btn-secondary:hover { background: rgba(255, 255, 255, 0.08); }
+    }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 820px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">DESIGN.MD COLLECTION // 8 THEMES + LIVE SHOWCASES</div>
+      <h1>游戏 UI 风格主题规范库</h1>
+      <p class="lead">
+        精选 8 套高辨识度游戏视觉语言，完整抽象为内容解耦的结构化 <strong>DESIGN.md</strong>（含 YAML Token、排印阶梯、微几何原语与组件规范）及对应的单文件交互示例网页，专为 AI 辅助前端创作与设计系统参考打造。
+      </p>
+      <div class="filter-row" role="tablist" aria-label="明暗风格筛选">
+        <button type="button" class="filter-btn active" data-filter="all">全部 8 套</button>
+        <button type="button" class="filter-btn" data-filter="dark">暗色原生系 (4)</button>
+        <button type="button" class="filter-btn" data-filter="light">明亮通透系 (3)</button>
+        <button type="button" class="filter-btn" data-filter="dual">双极性对比 (1)</button>
+      </div>
+    </header>
+
+    <main class="grid" id="themeGrid"></main>
+
+    <footer>
+      <span>Game UI Design Systems · Content-Agnostic Visual Specs for AI Creation</span>
+      <a href="./README.md">阅读使用指南 (README.md) →</a>
+    </footer>
+  </div>
+
+  <script>
+    const THEMES = [
+      {
+        id: 'arknights',
+        en: 'ARKNIGHTS STYLE THEME',
+        zh: '明日方舟风格主题',
+        polarity: 'dark',
+        polarityLabel: 'DARK INDUSTRIAL',
+        desc: '瑞士国际主义 × 数字粗野主义：0px 锐利直角、裸露 1px 网格线、五轨字排与信号青/警示黄单信号聚焦，附纯白反转阅读抽屉。',
+        colors: ['#1b1b1b', '#18d1ff', '#ffd200', '#cfdbe0', '#b01f2e'],
+        md: './designs/DESIGN-arknights.md',
+        demo: './showcases/arknights-style-showcase.html'
+      },
+      {
+        id: 'bluearchive',
+        en: 'BLUE ARCHIVE STYLE THEME',
+        zh: '蔚蓝档案风格主题',
+        polarity: 'light',
+        polarityLabel: 'LIGHT FLAT 2.0',
+        desc: '晴空白与等边三角晶面画布、统一 -12° 外斜内正平行四边形几何、确认黄与秩序蔚蓝双引擎，兼具轻快活力与秩序感。',
+        colors: ['#ffffff', '#128afa', '#ffe800', '#f7b1d1', '#1f2f46'],
+        md: './designs/DESIGN-bluearchive.md',
+        demo: './showcases/bluearchive-style-showcase.html'
+      },
+      {
+        id: 'deltaforce',
+        en: 'DELTA FORCE STYLE THEME',
+        zh: '三角洲行动风格主题',
+        polarity: 'dark',
+        polarityLabel: 'NIGHT-VISION HUD',
+        desc: '夜视仪墨黑与哑光枪灰基底、荧光翡翠绿主信号与战术橙极克制点缀，配双层外框按钮、分离刻度标签与折线阶梯接缝。',
+        colors: ['#020807', '#272e33', '#0ff796', '#ff6c00', '#f4cf67'],
+        md: './designs/DESIGN-deltaforce.md',
+        demo: './showcases/deltaforce-style-showcase.html'
+      },
+      {
+        id: 'endfield',
+        en: 'ENDFIELD STYLE THEME',
+        zh: '明日方舟：终末地风格主题',
+        polarity: 'light',
+        polarityLabel: 'NEO-INDUSTRIAL',
+        desc: '高明度实验室纯白 × 碳黑对比章节 × 工程警示黄竖带，融合 0px 锐角结构主体与 9999px 灵动交互胶囊的双重几何秩序。',
+        colors: ['#ffffff', '#ffd800', '#191919', '#cbff40', '#eaeaea'],
+        md: './designs/DESIGN-endfield.md',
+        demo: './showcases/endfield-style-showcase.html'
+      },
+      {
+        id: 'genshin',
+        en: 'GENSHIN IMPACT STYLE THEME',
+        zh: '原神风格主题',
+        polarity: 'dual',
+        polarityLabel: 'DUAL-POLARITY',
+        desc: '温润象牙羊皮纸 × 沉静暮光蓝灰 × 哑光香槟金，配 5px 内缩双金框、菱端分割线、天蓝辉光导航与 9999px 胶囊按钮家族。',
+        colors: ['#3b4354', '#ece5d8', '#d3bc8e', '#69e0ff', '#1c2029'],
+        md: './designs/DESIGN-genshin.md',
+        demo: './showcases/genshin-style-showcase.html'
+      },
+      {
+        id: 'honkai3rd',
+        en: 'HONKAI IMPACT 3RD STYLE THEME',
+        zh: '崩坏3风格主题',
+        polarity: 'dark',
+        polarityLabel: 'SCI-FI HUD',
+        desc: '深空暗蓝黑基底搭配高纯信号青与警示琥珀、0.5s 亮灰反白平扫交互、开放角括 HUD 框、四向放射三角与可伸长琥珀章节轨。',
+        colors: ['#06060c', '#37e7ff', '#ffa827', '#e8e8ea', '#121226'],
+        md: './designs/DESIGN-honkai3rd.md',
+        demo: './showcases/honkai3rd-style-showcase.html'
+      },
+      {
+        id: 'starrail',
+        en: 'HONKAI: STAR RAIL STYLE THEME',
+        zh: '崩坏：星穹铁道风格主题',
+        polarity: 'dark',
+        polarityLabel: 'ART DECO COSMIC',
+        desc: '黑曜石墨蓝 × 香槟黄铜金细线 × 建筑象牙白高反差反转，以 0/15px 对角不对称圆角、阶梯角括与星盘轨道呈现轻奢太空歌剧。',
+        colors: ['#0b0d17', '#e1b066', '#f2f0ec', '#191e2e', '#9c7847'],
+        md: './designs/DESIGN-starrail.md',
+        demo: './showcases/starrail-style-showcase.html'
+      },
+      {
+        id: 'stellasora',
+        en: 'STELLA SORA STYLE THEME',
+        zh: '星塔旅人风格主题',
+        polarity: 'light',
+        polarityLabel: 'CEL-POP STATIONERY',
+        desc: '零纯黑清新赛璐璐手账波普：冰白蓝图格、深靛青替代纯黑、18px 赛璐璐厚底边大卡、滑槽胶囊开关与半圆缺口薄荷票根条。',
+        colors: ['#ffffff', '#1bc7c9', '#2e3a63', '#c9f2ee', '#f6c844'],
+        md: './designs/DESIGN-stellasora.md',
+        demo: './showcases/stellasora-style-showcase.html'
+      }
+    ];
+
+    const grid = document.getElementById('themeGrid');
+    function render(filter) {
+      const list = filter === 'all' ? THEMES : THEMES.filter(t => t.polarity === filter);
+      grid.innerHTML = list.map(t => `
+        <article class="card">
+          <div class="palette-strip" aria-hidden="true">
+            ${t.colors.map(c => `<span style="background:${c};"></span>`).join('')}
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <div>
+                <div class="card-en">${t.en}</div>
+                <h2 class="card-title">${t.zh}</h2>
+              </div>
+              <span class="polarity-tag">${t.polarityLabel}</span>
+            </div>
+            <p class="card-desc">${t.desc}</p>
+            <div class="swatches">
+              ${t.colors.slice(0, 4).map(c => `<span class="swatch-dot"><i style="background:${c};"></i>${c}</span>`).join('')}
+            </div>
+            <div class="card-actions">
+              <a class="btn-primary" href="${t.demo}" target="_blank" rel="noopener">预览交互示例页 →</a>
+              <a class="btn-secondary" href="${t.md}" target="_blank" rel="noopener">查看 DESIGN.md</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        render(btn.dataset.filter);
+      });
+    });
+    render('all');
+  </script>
+</body>
+</html>

@@ -1,0 +1,4546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蔚蓝档案风格主题 — Blue Archive Style Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM TOKENS (100% Mapped from YAML Frontmatter)
+       ========================================================================== */
+    :root {
+      /* Sky Azure & Brand Blues */
+      --azure-brand: #128afa;
+      --azure-action: #0c72d6;
+      --azure-sky: #1ea7fd;
+      --azure-hover: #4db8ff;
+      --azure-tint: #e3f3ff;
+      --azure-checker: #78d6ff;
+
+      /* Action Yellow & Pop Rose Accents */
+      --action-yellow: #ffe135;
+      --action-yellow-hover: #ffea66;
+      --rose-pastel: #fb8e9c;
+      --rose-action: #cc3d60;
+
+      /* Daylight White & Translucent Slate Surfaces */
+      --canvas-white: #ffffff;
+      --surface-ice: #f4f8fc;
+      --surface-sky-pale: #eaf2fb;
+      --surface-mosaic-grey: #e2ecf6;
+      --surface-frosted-white: rgba(255, 255, 255, 0.92);
+      --surface-slate-dark: #1a2330;
+      --surface-slate-card: #243142;
+      --surface-nav-glass: rgba(22, 31, 44, 0.88);
+      --surface-overlay-dark: rgba(20, 28, 39, 0.82);
+
+      /* Navy Inks, Borders & Semantic */
+      --navy-deep: #142136;
+      --navy-ink: #263952;
+      --slate-body: #4a5e78;
+      --slate-muted: #5e718a;
+      --on-dark: #ffffff;
+      --on-dark-muted: #b8c7d9;
+      --border-sky: #c8dff5;
+      --border-hairline: rgba(38, 57, 82, 0.14);
+      --border-dark: rgba(255, 255, 255, 0.16);
+      --shadow-sky: rgba(31, 47, 70, 0.12);
+      --error: #e0485a;
+      --success: #1da875;
+
+      /* Typography Stacks (Open-Source Google Font Substitutes per Spec) */
+      --font-display: 'Jost', 'Futura', 'Montserrat', -apple-system, sans-serif;
+      --font-sans: 'Noto Sans SC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+      /* Radii Scale */
+      --rounded-none: 0px;
+      --rounded-xs: 4px;
+      --rounded-sm: 6px;
+      --rounded-md: 10px;
+      --rounded-lg: 14px;
+      --rounded-full: 9999px;
+
+      /* Spacing Scale (8px Base Grid) */
+      --space-xxs: 4px;
+      --space-xs: 8px;
+      --space-sm: 12px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-xxl: 48px;
+      --space-section: 88px;
+
+      /* Dynamic Slant Geometry */
+      --skew-deg: -12deg;
+      --unskew-deg: 12deg;
+      --nav-height: 64px;
+      --container-max: 1320px;
+
+      /* Elevation Shadows */
+      --elev-2: 0 4px 12px var(--shadow-sky);
+      --elev-3: 0 10px 24px var(--shadow-sky);
+      --sheen-inset: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+
+      /* Inline SVG Faceted Triangle Mosaic Data URIs (Low-Contrast Daylight & Button Acrylic) */
+      --mosaic-canvas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cpolygon points='0,0 60,0 30,52' fill='%23f4f8fc'/%3E%3Cpolygon points='60,0 120,0 90,52' fill='%23ffffff'/%3E%3Cpolygon points='30,52 90,52 60,0' fill='%23eaf2fb' fill-opacity='0.62'/%3E%3Cpolygon points='0,0 30,52 0,52' fill='%23e2ecf6' fill-opacity='0.45'/%3E%3Cpolygon points='120,0 120,52 90,52' fill='%23e2ecf6' fill-opacity='0.45'/%3E%3Cpolygon points='30,52 60,104 0,104' fill='%23ffffff'/%3E%3Cpolygon points='90,52 120,104 60,104' fill='%23f4f8fc'/%3E%3Cpolygon points='30,52 90,52 60,104' fill='%23e2ecf6' fill-opacity='0.52'/%3E%3Cpolygon points='0,52 30,52 0,104' fill='%23eaf2fb' fill-opacity='0.55'/%3E%3Cpolygon points='90,52 120,52 120,104' fill='%23eaf2fb' fill-opacity='0.55'/%3E%3C/svg%3E");
+      --mosaic-btn-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='48' viewBox='0 0 56 48'%3E%3Cpolygon points='0,0 28,0 14,24' fill='%23ffffff' fill-opacity='0.14'/%3E%3Cpolygon points='28,0 56,0 42,24' fill='%23ffffff' fill-opacity='0.05'/%3E%3Cpolygon points='14,24 42,24 28,0' fill='%23ffffff' fill-opacity='0.1'/%3E%3Cpolygon points='14,24 28,48 0,48' fill='%23ffffff' fill-opacity='0.06'/%3E%3Cpolygon points='42,24 56,48 28,48' fill='%23ffffff' fill-opacity='0.12'/%3E%3Cpolygon points='14,24 42,24 28,48' fill='%23142136' fill-opacity='0.04'/%3E%3C/svg%3E");
+      --mosaic-btn-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='48' viewBox='0 0 56 48'%3E%3Cpolygon points='0,0 28,0 14,24' fill='%23ffffff' fill-opacity='0.12'/%3E%3Cpolygon points='28,0 56,0 42,24' fill='%23ffffff' fill-opacity='0.04'/%3E%3Cpolygon points='14,24 42,24 28,0' fill='%23ffffff' fill-opacity='0.08'/%3E%3Cpolygon points='42,24 56,48 28,48' fill='%23ffffff' fill-opacity='0.1'/%3E%3C/svg%3E");
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE CANVAS (Level 0 — Faceted Daylight Canvas)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--canvas-white);
+      background-image: var(--mosaic-canvas);
+      background-size: 160px 138px;
+      color: var(--navy-ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    h1, h2, h3, h4, p, ul, figure {
+      margin: 0;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--surface-sky-pale);
+      color: var(--azure-action);
+      padding: 2px 6px;
+      border-radius: var(--rounded-xs);
+      font-weight: 500;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    .section-block {
+      padding: var(--space-section) 0;
+      position: relative;
+    }
+
+    .section-block--tinted {
+      background: linear-gradient(180deg, rgba(244, 248, 252, 0.78) 0%, rgba(234, 242, 251, 0.56) 100%);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    /* Signature Cyan Diagonal Hatch Divider (divider-hatch-cyan) */
+    .divider-hatch-cyan {
+      width: 100%;
+      height: 6px;
+      border-radius: var(--rounded-none);
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--azure-sky) 0px,
+        var(--azure-sky) 2px,
+        transparent 2px,
+        transparent 6px
+      );
+      display: block;
+    }
+
+    .divider-hatch-cyan--short {
+      width: 124px;
+    }
+
+    /* Section Header Grammar */
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      flex-wrap: wrap;
+    }
+
+    .section-header__left {
+      max-width: 720px;
+    }
+
+    .eyebrow-slash {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--azure-action);
+      margin-bottom: 10px;
+    }
+
+    .eyebrow-slash__bars {
+      color: var(--azure-sky);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .heading-xl {
+      font-family: var(--font-sans);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+      color: var(--navy-ink);
+    }
+
+    .heading-lg {
+      font-family: var(--font-sans);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+      color: var(--navy-ink);
+    }
+
+    .heading-md {
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+    }
+
+    .section-lead {
+      margin-top: 10px;
+      color: var(--slate-body);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .counter-num {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.05em;
+      color: var(--navy-ink);
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      user-select: none;
+    }
+
+    .counter-num__slash {
+      color: var(--azure-sky);
+      font-size: 20px;
+    }
+
+    .counter-num__total {
+      color: var(--slate-muted);
+      font-size: 16px;
+    }
+
+    /* ==========================================================================
+       3. PRIMARY NAVIGATION (primary-nav-light & primary-nav-dark) + DRAWER
+       ========================================================================== */
+    .primary-nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      height: var(--nav-height);
+      width: 100%;
+      background: var(--surface-frosted-white);
+      color: var(--navy-ink);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hairline);
+      box-shadow: 0 4px 16px rgba(31, 47, 70, 0.06);
+      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .primary-nav.is-dark {
+      background: var(--surface-nav-glass);
+      color: var(--on-dark);
+      border-bottom: 1px solid var(--border-dark);
+      box-shadow: 0 6px 20px rgba(10, 16, 26, 0.28);
+    }
+
+    .primary-nav__inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .primary-nav__brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-text__en {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-text__sub {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--slate-muted);
+      margin-top: 2px;
+    }
+
+    .primary-nav.is-dark .brand-text__sub {
+      color: var(--on-dark-muted);
+    }
+
+    .primary-nav__inner > nav {
+      height: 100%;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .primary-nav__links {
+      display: flex;
+      align-items: stretch;
+      height: 100%;
+      gap: 6px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .primary-nav__item {
+      display: flex;
+      align-items: stretch;
+      height: 100%;
+    }
+
+    .primary-nav__link {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 0 16px 6px;
+      text-decoration: none;
+      color: var(--navy-ink);
+      transition: color 0.18s ease;
+    }
+
+    .primary-nav.is-dark .primary-nav__link {
+      color: var(--on-dark);
+    }
+
+    .primary-nav__label {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .primary-nav__sub {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+      color: var(--slate-muted);
+      margin-top: 2px;
+    }
+
+    .primary-nav.is-dark .primary-nav__sub {
+      color: var(--on-dark-muted);
+    }
+
+    /* Light Mode Active Triangle Cursor */
+    .primary-nav__link::after {
+      content: "";
+      position: absolute;
+      bottom: 1px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-bottom: 6px solid var(--azure-brand);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .primary-nav__link.is-active {
+      color: var(--azure-action);
+    }
+
+    .primary-nav__link.is-active .primary-nav__sub {
+      color: var(--azure-brand);
+    }
+
+    .primary-nav__link.is-active::after {
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* Dark Mode Top 3px Sky Bar */
+    .primary-nav.is-dark .primary-nav__link::after {
+      display: none;
+    }
+
+    .primary-nav.is-dark .primary-nav__link::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10px;
+      right: 10px;
+      height: 3px;
+      background: var(--azure-sky);
+      transform: scaleX(0);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .primary-nav.is-dark .primary-nav__link.is-active {
+      color: var(--azure-sky);
+    }
+
+    .primary-nav.is-dark .primary-nav__link.is-active .primary-nav__sub {
+      color: var(--on-dark);
+    }
+
+    .primary-nav.is-dark .primary-nav__link.is-active::before {
+      transform: scaleX(1);
+    }
+
+    .primary-nav__actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .nav-counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-sky-pale);
+      border: 1px solid var(--border-sky);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--navy-ink);
+    }
+
+    .primary-nav.is-dark .nav-counter-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--border-dark);
+      color: var(--on-dark);
+    }
+
+    /* Hamburger Trigger (Visible <= 1023px) */
+    .nav-hamburger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded-sm);
+      border: 1.5px solid var(--border-sky);
+      background: var(--canvas-white);
+      color: var(--azure-brand);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px var(--shadow-sky);
+    }
+
+    .primary-nav.is-dark .nav-hamburger {
+      background: var(--surface-slate-card);
+      border-color: var(--border-dark);
+      color: var(--azure-sky);
+    }
+
+    /* Mobile Stacked White Card Drawer (mobile-card-drawer) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(20, 28, 39, 0.56);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-card-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(320px, 86vw);
+      z-index: 1010;
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transform: translateX(-104%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+      background: transparent;
+    }
+
+    .mobile-card-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header-card {
+      background: var(--surface-slate-dark);
+      color: var(--on-dark);
+      border-radius: var(--rounded-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--elev-3);
+      border: 1px solid var(--border-dark);
+    }
+
+    .drawer-card-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+      padding: 12px 18px;
+      background: var(--canvas-white);
+      color: var(--navy-ink);
+      text-decoration: none;
+      border-radius: var(--rounded-sm);
+      border-left: 4px solid var(--azure-sky);
+      box-shadow: var(--elev-2);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .drawer-card-link.is-active {
+      border-left-color: var(--action-yellow);
+      background: var(--azure-tint);
+    }
+
+    .drawer-card-link__titles {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .drawer-card-link__en {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--navy-ink);
+    }
+
+    .drawer-card-link__zh {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--azure-action);
+    }
+
+    .drawer-card-link__num {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--slate-muted);
+    }
+
+    /* ==========================================================================
+       4. BUTTONS, TABS, INPUTS & BADGES (Canonical Flat 2.0 Primitives)
+       ========================================================================== */
+    .btn-skew {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 46px;
+      padding: 0 28px;
+      border-radius: var(--rounded-sm);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transform: skewX(var(--skew-deg));
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      box-shadow: 0 4px 10px var(--shadow-sky), var(--sheen-inset);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .btn-skew:active {
+      transform: skewX(var(--skew-deg)) scale(0.97);
+    }
+
+    .btn-skew__inner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transform: skewX(var(--unskew-deg));
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    /* button-skew-yellow */
+    .btn-skew--yellow {
+      background-color: var(--action-yellow);
+      background-image: var(--mosaic-btn-light), linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 60%);
+      background-size: 56px 48px, 100% 100%;
+      color: var(--navy-deep);
+    }
+
+    /* button-skew-azure */
+    .btn-skew--azure {
+      background-color: var(--azure-action);
+      background-image: var(--mosaic-btn-dark), linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(0, 0, 0, 0.06) 100%);
+      background-size: 56px 48px, 100% 100%;
+      color: var(--on-dark);
+    }
+
+    /* button-skew-white */
+    .btn-skew--white {
+      background-color: var(--canvas-white);
+      background-image: var(--mosaic-btn-light);
+      background-size: 56px 48px;
+      border: 1.5px solid var(--border-sky);
+      color: var(--navy-ink);
+    }
+
+    /* button-skew-rose */
+    .btn-skew--rose {
+      height: 42px;
+      padding: 0 22px;
+      background-color: var(--rose-action);
+      background-image: var(--mosaic-btn-dark), linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(0, 0, 0, 0.05) 100%);
+      background-size: 56px 48px, 100% 100%;
+      color: var(--on-dark);
+    }
+
+    .btn-skew--rose .btn-skew__inner {
+      font-family: var(--font-display);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+    }
+
+    /* button-pill-outline */
+    .btn-pill-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 24px;
+      background: var(--canvas-white);
+      color: var(--navy-ink);
+      border: 1.5px solid var(--border-sky);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(31, 47, 70, 0.06);
+      transition: border-color 0.16s ease, color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-pill-outline__tri {
+      color: var(--azure-sky);
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    /* icon-circle-utility (Strict CSS Hygiene) */
+    .icon-circle-utility {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded-full);
+      background: var(--canvas-white);
+      border: 1px solid var(--border-hairline);
+      color: var(--navy-ink);
+      cursor: pointer;
+      box-shadow: 0 3px 8px var(--shadow-sky);
+      transition: border-color 0.16s ease, color 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .primary-nav.is-dark .icon-circle-utility {
+      background: var(--surface-slate-card);
+      border-color: var(--border-dark);
+      color: var(--on-dark);
+    }
+
+    /* tab-skew-default & tab-skew-active */
+    .tab-skew-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-left: 6px;
+    }
+
+    .tab-skew {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      padding: 0 20px;
+      border-radius: var(--rounded-xs);
+      border: 1px solid var(--border-sky);
+      background: var(--surface-sky-pale);
+      color: var(--slate-body);
+      cursor: pointer;
+      transform: skewX(var(--skew-deg));
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .tab-skew__inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transform: skewX(var(--unskew-deg));
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .tab-skew.is-active {
+      background-color: var(--azure-action);
+      background-image: var(--mosaic-btn-dark);
+      background-size: 48px 42px;
+      border-color: var(--azure-action);
+      color: var(--on-dark);
+      box-shadow: 0 4px 10px var(--shadow-sky);
+    }
+
+    /* text-input-sky */
+    .text-input-sky {
+      width: 100%;
+      height: 44px;
+      padding: 10px 14px;
+      background: var(--surface-ice);
+      border: 1.5px solid var(--border-sky);
+      border-radius: var(--rounded-sm);
+      color: var(--navy-ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.5;
+      outline: none;
+      transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .text-input-sky::placeholder {
+      color: var(--slate-muted);
+    }
+
+    .text-input-sky:focus {
+      background: var(--canvas-white);
+      border-color: var(--azure-brand);
+      box-shadow: 0 0 0 3px rgba(18, 138, 250, 0.16);
+    }
+
+    .text-input-sky.is-error {
+      border-color: var(--error);
+      background: #fff8f9;
+      box-shadow: 0 0 0 3px rgba(224, 72, 90, 0.14);
+    }
+
+    .text-input-sky.is-success {
+      border-color: var(--success);
+      background: #f5fdf9;
+      box-shadow: 0 0 0 3px rgba(29, 168, 117, 0.14);
+    }
+
+    /* Badges */
+    .badge-sky-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 12px;
+      border-radius: var(--rounded-full);
+      background: var(--azure-sky);
+      color: var(--navy-deep);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-rose-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: var(--rounded-xs);
+      background: var(--rose-action);
+      color: var(--on-dark);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-semantic {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: var(--rounded-xs);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-semantic--success {
+      background: rgba(29, 168, 117, 0.14);
+      color: #117550;
+      border: 1px solid rgba(29, 168, 117, 0.35);
+    }
+
+    .badge-semantic--error {
+      background: rgba(224, 72, 90, 0.14);
+      color: #b52a3b;
+      border: 1px solid rgba(224, 72, 90, 0.35);
+    }
+
+    /* ==========================================================================
+       5. SIGNATURE CARDS & PANELS
+       ========================================================================== */
+    /* card-frosted-bevel: Frosted White + Dark Slate Top-Left Bevel + 4px Sky Title Bar */
+    .card-frosted-bevel {
+      position: relative;
+      background: var(--surface-frosted-white);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(200, 223, 245, 0.8);
+      border-radius: var(--rounded-md);
+      padding: var(--space-lg);
+      box-shadow: var(--elev-3), var(--sheen-inset);
+      overflow: hidden;
+      color: var(--navy-ink);
+    }
+
+    .card-frosted-bevel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 24px;
+      height: 24px;
+      background: var(--surface-slate-dark);
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+      pointer-events: none;
+    }
+
+    .bevel-card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--navy-ink);
+      margin-bottom: 12px;
+    }
+
+    .bevel-card-title::before {
+      content: "";
+      width: 4px;
+      height: 20px;
+      border-radius: 2px;
+      background: var(--azure-sky);
+      flex-shrink: 0;
+    }
+
+    /* card-header-azure + card-header-bar */
+    .card-header-azure {
+      background: var(--canvas-white);
+      border-radius: var(--rounded-md);
+      overflow: hidden;
+      border: 1px solid var(--border-sky);
+      box-shadow: 0 6px 16px var(--shadow-sky);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-header-bar {
+      background-color: var(--azure-action);
+      background-image: var(--mosaic-btn-dark);
+      background-size: 56px 48px;
+      color: var(--on-dark);
+      padding: 10px 16px;
+      border-radius: var(--rounded-none);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-header-bar__title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+    }
+
+    .card-header-bar__code {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      opacity: 0.88;
+    }
+
+    .card-header-azure__media {
+      aspect-ratio: 16 / 9;
+      background: var(--surface-ice);
+      border-bottom: 1px solid var(--border-hairline);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-header-azure__body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    /* panel-dark-tablet */
+    .panel-dark-tablet {
+      background: var(--surface-overlay-dark);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--rounded-md);
+      color: var(--on-dark);
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(14, 22, 34, 0.26);
+    }
+
+    .panel-dark-tablet__inner {
+      padding: 28px;
+    }
+
+    /* panel-rose-message */
+    .panel-rose-message {
+      background: var(--rose-pastel);
+      color: var(--navy-deep);
+      border-radius: var(--rounded-md);
+      padding: 16px 20px;
+      font-size: 14px;
+      line-height: 1.55;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 4px 12px rgba(204, 61, 96, 0.16);
+    }
+
+    /* card-checker-sky (Strict Button-as-Card Hygiene) */
+    .checker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .card-checker {
+      display: flex;
+      flex-direction: column;
+      white-space: normal;
+      align-items: stretch;
+      justify-content: flex-start;
+      width: 100%;
+      text-align: left;
+      padding: 18px;
+      border-radius: var(--rounded-xs);
+      border: 1px solid var(--border-sky);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .card-checker--sky {
+      background: var(--azure-checker);
+      background-image: var(--mosaic-btn-light);
+      background-size: 56px 48px;
+      color: var(--navy-deep);
+      border-color: rgba(18, 138, 250, 0.35);
+    }
+
+    .card-checker--white {
+      background: var(--canvas-white);
+      color: var(--navy-ink);
+    }
+
+    .card-checker.is-selected {
+      outline: 2.5px solid var(--azure-action);
+      outline-offset: 1px;
+    }
+
+    /* ==========================================================================
+       6. HERO SECTION (Asymmetric Daylight Editorial + Live Specimen)
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      padding: 64px 0 76px;
+      overflow: hidden;
+    }
+
+    /* Subtle Geometric Concentric Orbital Backdrop */
+    .hero-orbit-bg {
+      position: absolute;
+      top: -110px;
+      right: -90px;
+      width: 620px;
+      height: 620px;
+      pointer-events: none;
+      opacity: 0.72;
+      z-index: 0;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-display-stack {
+      margin-bottom: 16px;
+    }
+
+    .display-outline {
+      font-family: var(--font-display);
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--azure-brand);
+      display: block;
+      user-select: none;
+    }
+
+    .display-hero {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--navy-deep);
+      display: block;
+      margin-top: 6px;
+    }
+
+    .hero-zh-title {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      color: var(--navy-ink);
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      color: var(--slate-body);
+      font-size: 15px;
+      line-height: 1.7;
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+      padding-left: 6px;
+    }
+
+    .hero-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .hero-kpi {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-kpi__val {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--azure-action);
+      line-height: 1.15;
+    }
+
+    .hero-kpi__label {
+      font-size: 12px;
+      color: var(--slate-muted);
+    }
+
+    /* Hero Right: Asymmetric Tilted Frame + Live Frosted Specimen */
+    .hero-stage {
+      position: relative;
+      padding: 20px 16px;
+    }
+
+    .hero-stage__tilt-frame {
+      position: absolute;
+      inset: 8px 6px 8px 18px;
+      border: 1.5px solid var(--border-sky);
+      border-radius: var(--rounded-lg);
+      background: linear-gradient(135deg, rgba(227, 243, 255, 0.7) 0%, rgba(255, 255, 255, 0.35) 100%);
+      transform: rotate(-3deg);
+      pointer-events: none;
+    }
+
+    .hero-stage__yellow-tri {
+      position: absolute;
+      top: -12px;
+      right: 12px;
+      width: 96px;
+      height: 96px;
+      pointer-events: none;
+    }
+
+    .hero-specimen {
+      position: relative;
+      z-index: 2;
+    }
+
+    .specimen-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .specimen-preview-box {
+      position: relative;
+      border-radius: var(--rounded-md);
+      padding: 20px;
+      margin: 14px 0 16px;
+      border: 1px solid var(--border-sky);
+      background: var(--surface-ice);
+      overflow: hidden;
+      transition: background-color 0.24s ease, border-color 0.24s ease;
+    }
+
+    .specimen-preview-box.mode-azure {
+      background: linear-gradient(135deg, #e3f3ff 0%, #f4f8fc 100%);
+      border-color: var(--azure-sky);
+    }
+
+    .specimen-preview-box.mode-yellow {
+      background: linear-gradient(135deg, #fff9d6 0%, #f4f8fc 100%);
+      border-color: #e6c620;
+    }
+
+    .specimen-preview-box.mode-rose {
+      background: linear-gradient(135deg, #ffe9ed 0%, #f4f8fc 100%);
+      border-color: var(--rose-pastel);
+    }
+
+    .specimen-texture-layer {
+      position: absolute;
+      inset: 0;
+      background-image: var(--mosaic-btn-light);
+      background-size: 64px 55px;
+      opacity: 1;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .specimen-preview-box.no-texture .specimen-texture-layer {
+      opacity: 0;
+    }
+
+    .specimen-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .scroll-cue {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .scroll-cue__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--slate-muted);
+      text-decoration: none;
+    }
+
+    .scroll-cue__tri {
+      color: var(--azure-brand);
+      font-size: 13px;
+      animation: bounceCue 2s infinite ease-in-out;
+    }
+
+    @keyframes bounceCue {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    /* ==========================================================================
+       7. SECTION 02: LAYOUT PARADIGM & CARD MECHANICS
+       ========================================================================== */
+    .layout-stage-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--rounded-md);
+      margin-top: 20px;
+    }
+
+    /* Optional Faceted Wipe Flash Overlay */
+    .wipe-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      background: linear-gradient(108deg, transparent 0%, rgba(255, 255, 255, 0.96) 22%, rgba(30, 167, 253, 0.22) 52%, transparent 78%);
+      transform: translateX(-120%);
+      opacity: 0;
+    }
+
+    .wipe-overlay.is-wiping {
+      animation: slantWipe 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slantWipe {
+      0% { transform: translateX(-110%); opacity: 1; }
+      100% { transform: translateX(120%); opacity: 0.3; }
+    }
+
+    .layout-panel {
+      display: none;
+    }
+
+    .layout-panel.is-active {
+      display: block;
+    }
+
+    .azure-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .tablet-split {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.42fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .tablet-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tablet-nav-btn {
+      display: flex;
+      flex-direction: column;
+      white-space: normal;
+      align-items: stretch;
+      justify-content: flex-start;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--rounded-sm);
+      border: 1px solid var(--border-dark);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--on-dark-muted);
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .tablet-nav-btn.is-active {
+      background: rgba(30, 167, 253, 0.18);
+      border-color: var(--azure-sky);
+      color: var(--on-dark);
+    }
+
+    .tablet-detail-card {
+      background: var(--surface-slate-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--rounded-md);
+      padding: 20px;
+    }
+
+    .asymmetric-showcase {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .breakpoint-strip {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .bp-chip {
+      background: var(--canvas-white);
+      border: 1px solid var(--border-sky);
+      border-radius: var(--rounded-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bp-chip__name {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--azure-action);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .bp-chip__range {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--navy-ink);
+      font-weight: 600;
+    }
+
+    .bp-chip__note {
+      font-size: 12px;
+      color: var(--slate-muted);
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       8. SECTION 03: COLOR SYSTEM (Balanced 3-Col Grid) & ELEVATION LADDER
+       ========================================================================== */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    /* Strict Card-Button Hygiene */
+    .swatch-card {
+      display: flex;
+      flex-direction: column;
+      white-space: normal;
+      align-items: stretch;
+      justify-content: flex-start;
+      width: 100%;
+      padding: 0;
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--border-sky);
+      background: var(--canvas-white);
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 4px 12px rgba(31, 47, 70, 0.07);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .swatch-card.is-hidden {
+      display: none;
+    }
+
+    .swatch-card__chip {
+      height: 82px;
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .swatch-card__chip--glass {
+      background-image:
+        linear-gradient(45deg, #c8dff5 25%, transparent 25%),
+        linear-gradient(-45deg, #c8dff5 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #c8dff5 75%),
+        linear-gradient(-45deg, transparent 75%, #c8dff5 75%);
+      background-size: 14px 14px;
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+    }
+
+    .swatch-card__chip-overlay {
+      position: absolute;
+      inset: 0;
+    }
+
+    .swatch-card__contrast {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--navy-deep);
+    }
+
+    .swatch-card__copy-tag {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: var(--rounded-xs);
+      background: rgba(20, 33, 54, 0.78);
+      color: var(--on-dark);
+    }
+
+    .swatch-card__meta {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .swatch-card__top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-card__name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy-ink);
+    }
+
+    .swatch-card__hex {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--azure-action);
+    }
+
+    .swatch-card__token {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--slate-muted);
+    }
+
+    .swatch-card__role {
+      font-size: 12px;
+      color: var(--slate-body);
+      line-height: 1.45;
+      margin-top: 2px;
+    }
+
+    /* Extended Auxiliary 12-Token Grid (Balanced 4x3 on Desktop, 2x6 Tablet) */
+    .aux-tokens-box {
+      margin-top: 22px;
+      background: var(--canvas-white);
+      border: 1px solid var(--border-sky);
+      border-radius: var(--rounded-md);
+      padding: 18px 20px;
+    }
+
+    .aux-tokens-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .aux-chip-btn {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      white-space: normal;
+      width: 100%;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--rounded-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-ice);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .aux-chip-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--rounded-xs);
+      border: 1px solid var(--border-hairline);
+      flex-shrink: 0;
+    }
+
+    .aux-chip-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .aux-chip-token {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--navy-ink);
+      overflow-wrap: anywhere;
+    }
+
+    .aux-chip-val {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--slate-muted);
+      overflow-wrap: anywhere;
+    }
+
+    /* Contrast Guardrail Banner */
+    .contrast-guardrail {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .guardrail-card {
+      background: var(--canvas-white);
+      border: 1px solid var(--border-sky);
+      border-radius: var(--rounded-md);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Elevation Ladder (Level 0 - 3) */
+    .elevation-stage {
+      margin-top: 36px;
+      padding: 28px;
+      border-radius: var(--rounded-lg);
+      background-color: var(--surface-sky-pale);
+      background-image:
+        radial-gradient(circle at 88% 22%, rgba(30, 167, 253, 0.24) 0%, transparent 40%),
+        var(--mosaic-canvas);
+      background-size: auto, 130px 112px;
+      border: 1px solid var(--border-sky);
+    }
+
+    .elevation-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .elev-card {
+      border-radius: var(--rounded-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 196px;
+    }
+
+    .elev-card--0 {
+      background-color: var(--canvas-white);
+      background-image: var(--mosaic-canvas);
+      background-size: 90px 78px;
+      border: 1px dashed var(--border-sky);
+    }
+
+    .elev-card--1 {
+      background: var(--canvas-white);
+      border: 1px solid var(--border-sky);
+    }
+
+    .elev-card--2 {
+      background: linear-gradient(180deg, #ffffff 0%, #f4f8fc 100%);
+      border: 1px solid rgba(200, 223, 245, 0.9);
+      box-shadow: var(--elev-2), var(--sheen-inset);
+    }
+
+    .elev-card--3 {
+      position: relative;
+      background: var(--surface-frosted-white);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--elev-3), var(--sheen-inset);
+      overflow: hidden;
+    }
+
+    .elev-card--3::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 20px;
+      height: 20px;
+      background: var(--surface-slate-dark);
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+    }
+
+    .elev-level-tag {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--azure-action);
+    }
+
+    /* ==========================================================================
+       9. SECTION 04: TYPOGRAPHY SCALE & GEOMETRIC MICRO-MOTIFS
+       ========================================================================== */
+    .type-ladder {
+      background: var(--canvas-white);
+      border: 1px solid var(--border-sky);
+      border-radius: var(--rounded-md);
+      overflow: hidden;
+      box-shadow: var(--elev-2);
+    }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr) 230px;
+      gap: 20px;
+      align-items: center;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .type-row:last-child {
+      border-bottom: none;
+    }
+
+    .type-row__token {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--azure-action);
+    }
+
+    .type-row__font {
+      font-size: 11px;
+      color: var(--slate-muted);
+      margin-top: 2px;
+    }
+
+    .type-row__specs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .spec-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: var(--rounded-xs);
+      background: var(--surface-ice);
+      border: 1px solid var(--border-hairline);
+      color: var(--slate-body);
+    }
+
+    /* Geometric Micro-Motifs Lab */
+    .motifs-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .motif-card {
+      background: var(--canvas-white);
+      border: 1px solid var(--border-sky);
+      border-radius: var(--rounded-md);
+      padding: 20px;
+      box-shadow: var(--elev-2);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .motif-card--wide {
+      grid-column: span 2;
+    }
+
+    .slant-lab-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 24px 16px;
+      border-radius: var(--rounded-sm);
+      background: var(--surface-ice);
+      border: 1px dashed var(--border-sky);
+    }
+
+    .slant-demo-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      padding: 0 28px;
+      border-radius: var(--rounded-sm);
+      background-color: var(--action-yellow);
+      background-image: var(--mosaic-btn-light);
+      background-size: 52px 44px;
+      color: var(--navy-deep);
+      box-shadow: var(--elev-2);
+      transition: transform 0.2s ease;
+    }
+
+    .slant-demo-box__label {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      transition: transform 0.2s ease;
+    }
+
+    .radius-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .radius-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .radius-sample {
+      width: 48px;
+      height: 48px;
+      background: var(--azure-tint);
+      border: 2px solid var(--azure-brand);
+    }
+
+    .hex-chip {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--azure-brand), var(--azure-sky));
+      clip-path: polygon(50% 2%, 93% 26%, 93% 74%, 50% 98%, 7% 74%, 7% 26%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-dark);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* ==========================================================================
+       10. SECTION 05: INTERACTIVE COMPONENT MATRIX
+       ========================================================================== */
+    .component-matrix {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .matrix-panel {
+      background: var(--canvas-white);
+      border: 1px solid var(--border-sky);
+      border-radius: var(--rounded-md);
+      padding: 24px;
+      box-shadow: var(--elev-2);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .matrix-panel--full {
+      grid-column: 1 / -1;
+    }
+
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding-left: 4px;
+    }
+
+    .action-readout {
+      padding: 10px 14px;
+      border-radius: var(--rounded-sm);
+      background: var(--surface-ice);
+      border: 1px solid var(--border-hairline);
+      font-size: 13px;
+      color: var(--slate-body);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-ink);
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--slate-muted);
+    }
+
+    .spacing-ruler {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spacing-bar-row {
+      display: grid;
+      grid-template-columns: 110px 56px minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+    }
+
+    .spacing-bar-track {
+      height: 16px;
+      background: var(--surface-ice);
+      border-radius: var(--rounded-xs);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .spacing-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--azure-action), var(--azure-sky));
+      border-radius: var(--rounded-xs);
+    }
+
+    /* ==========================================================================
+       11. FOOTER (footer-section — Pure White + Pipe Links + Crosshair Row)
+       ========================================================================== */
+    .footer-section {
+      background: var(--canvas-white);
+      color: var(--slate-body);
+      padding: 40px 32px;
+      border-top: 1px solid var(--border-hairline);
+      text-align: center;
+    }
+
+    .footer-brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      color: var(--navy-ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 15px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 14px;
+      font-size: 12px;
+      line-height: 1.5;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+
+    .footer-links a {
+      color: var(--slate-body);
+      text-decoration: none;
+      transition: color 0.16s ease;
+    }
+
+    .footer-links__sep {
+      color: var(--border-sky);
+      user-select: none;
+    }
+
+    .footer-caption {
+      font-size: 12px;
+      color: var(--slate-muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 24px;
+    }
+
+    .footer-crosshairs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 960px;
+      margin: 0 auto;
+      color: rgba(38, 57, 82, 0.24);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       12. TOKEN EXPORT MODAL & STYLE-MATCHED TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background: rgba(20, 28, 39, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .token-modal {
+      width: 100%;
+      max-width: 760px;
+      max-height: 86vh;
+      background: var(--canvas-white);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--border-sky);
+      box-shadow: 0 20px 48px rgba(14, 24, 38, 0.34);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.is-open .token-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .token-modal__head {
+      padding: 20px 24px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .token-modal__toolbar {
+      padding: 14px 24px;
+      background: var(--surface-ice);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .token-modal__body {
+      padding: 0;
+      overflow: auto;
+      background: var(--surface-slate-dark);
+      color: #e6f1ff;
+      flex: 1;
+    }
+
+    .token-modal__pre {
+      margin: 0;
+      padding: 20px 24px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      white-space: pre;
+      tab-size: 2;
+    }
+
+    /* Custom Styled Scrollbar inside Token Modal */
+    .token-modal__body::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    .token-modal__body::-webkit-scrollbar-track {
+      background: #141d28;
+    }
+
+    .token-modal__body::-webkit-scrollbar-thumb {
+      background: #334a66;
+      border-radius: 5px;
+      border: 2px solid #141d28;
+    }
+
+    .token-modal__body::-webkit-scrollbar-thumb:hover {
+      background: var(--azure-sky);
+    }
+
+    .token-modal__foot {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--canvas-white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast Notification */
+    .toast-host {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1200;
+      pointer-events: none;
+    }
+
+    .sky-toast {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      background: var(--surface-slate-dark);
+      color: var(--on-dark);
+      border-left: 4px solid var(--action-yellow);
+      border-radius: var(--rounded-sm);
+      box-shadow: 0 10px 24px rgba(14, 24, 38, 0.28);
+      transform: skewX(var(--skew-deg)) translateY(20px);
+      opacity: 0;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    .sky-toast.is-visible {
+      transform: skewX(var(--skew-deg)) translateY(0);
+      opacity: 1;
+    }
+
+    .sky-toast__inner {
+      transform: skewX(var(--unskew-deg));
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    /* ==========================================================================
+       13. HOVER INTERACTIONS (Strictly Scoped to @media (any-hover: hover))
+       ========================================================================== */
+    @media (any-hover: hover) {
+      .primary-nav__link:hover {
+        color: var(--azure-brand);
+      }
+
+      .primary-nav.is-dark .primary-nav__link:hover {
+        color: var(--azure-hover);
+      }
+
+      .btn-skew--yellow:hover {
+        background-color: var(--action-yellow-hover);
+        transform: skewX(var(--skew-deg)) translateY(-2px);
+        box-shadow: 0 7px 16px rgba(31, 47, 70, 0.16), var(--sheen-inset);
+      }
+
+      .btn-skew--azure:hover {
+        background-color: var(--azure-brand);
+        transform: skewX(var(--skew-deg)) translateY(-2px);
+        box-shadow: 0 7px 16px rgba(18, 138, 250, 0.26), var(--sheen-inset);
+      }
+
+      .btn-skew--white:hover {
+        border-color: var(--azure-brand);
+        color: var(--azure-action);
+        transform: skewX(var(--skew-deg)) translateY(-2px);
+      }
+
+      .btn-skew--rose:hover {
+        background-color: #df486d;
+        transform: skewX(var(--skew-deg)) translateY(-2px);
+      }
+
+      .btn-pill-outline:hover {
+        border-color: var(--azure-brand);
+        color: var(--azure-action);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 14px var(--shadow-sky);
+      }
+
+      .icon-circle-utility:hover {
+        border-color: var(--azure-brand);
+        color: var(--azure-brand);
+        transform: translateY(-1px);
+      }
+
+      .tab-skew:not(.is-active):hover {
+        background: var(--azure-tint);
+        border-color: var(--azure-sky);
+        color: var(--azure-action);
+      }
+
+      .card-header-azure:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 24px var(--shadow-sky);
+        border-color: var(--azure-sky);
+      }
+
+      .swatch-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 22px var(--shadow-sky);
+        border-color: var(--azure-sky);
+      }
+
+      .aux-chip-btn:hover {
+        border-color: var(--azure-brand);
+        background: var(--azure-tint);
+      }
+
+      .card-checker:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--elev-2);
+      }
+
+      .tablet-nav-btn:not(.is-active):hover {
+        background: rgba(255, 255, 255, 0.09);
+        color: var(--on-dark);
+      }
+
+      .footer-links a:hover {
+        color: var(--azure-action);
+      }
+
+      .drawer-card-link:hover {
+        transform: translateX(4px);
+      }
+    }
+
+    /* ==========================================================================
+       14. RESPONSIVE BREAKPOINTS (1600+ / 1280 / 1024 / 768 / <=767)
+       ========================================================================== */
+    @media (min-width: 1600px) {
+      :root {
+        --container-max: 1360px;
+      }
+    }
+
+    @media (max-width: 1279px) {
+      .display-outline {
+        font-size: 54px;
+      }
+
+      .display-hero {
+        font-size: 42px;
+      }
+
+      .azure-cards-grid {
+        gap: 18px;
+      }
+
+      .aux-tokens-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 1023px) {
+      .primary-nav__links,
+      .nav-counter-pill {
+        display: none;
+      }
+
+      .nav-hamburger {
+        display: inline-flex;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .azure-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .swatch-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .elevation-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .motifs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .motif-card--wide {
+        grid-column: span 2;
+      }
+
+      .asymmetric-showcase,
+      .tablet-split,
+      .component-matrix,
+      .contrast-guardrail {
+        grid-template-columns: 1fr;
+      }
+
+      .breakpoint-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .type-row {
+        grid-template-columns: 160px minmax(0, 1fr);
+      }
+
+      .type-row__specs {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+      }
+
+      .checker-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 767px) {
+      :root {
+        --nav-height: 56px;
+        --space-section: 48px;
+        --skew-deg: -6deg;
+        --unskew-deg: 6deg;
+      }
+
+      .container {
+        padding: 0 var(--space-md);
+      }
+
+      .hero-section {
+        padding: 36px 0 44px;
+      }
+
+      .display-outline {
+        font-size: 40px;
+      }
+
+      .display-hero {
+        font-size: 34px;
+      }
+
+      .heading-xl {
+        font-size: 25px;
+      }
+
+      .hero-zh-title {
+        font-size: 22px;
+      }
+
+      .hero-kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .icon-circle-utility {
+        width: 44px;
+        height: 44px;
+      }
+
+      .azure-cards-grid,
+      .swatch-grid,
+      .elevation-grid,
+      .motifs-grid,
+      .form-grid,
+      .aux-tokens-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .motif-card--wide {
+        grid-column: span 1;
+      }
+
+      .breakpoint-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .radius-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .type-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 16px;
+      }
+
+      .spacing-bar-row {
+        grid-template-columns: 92px 46px minmax(0, 1fr);
+      }
+
+      .card-frosted-bevel {
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+
+      .btn-skew {
+        padding: 0 20px;
+      }
+
+      .toast-host {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        display: flex;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       PRIMARY NAVIGATION (Light / Dark Dual-Mode Toggle + Mobile Drawer Trigger)
+       ======================================================================== -->
+  <header class="primary-nav" id="primaryNav">
+    <div class="container primary-nav__inner">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button type="button" class="nav-hamburger" id="openDrawerBtn" aria-label="打开导航抽屉" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+
+        <a href="#overview" class="primary-nav__brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <polygon points="8,4 34,4 28,32 2,32" fill="#0c72d6"/>
+              <polygon points="10,7 22,7 14,22" fill="#1ea7fd" opacity="0.72"/>
+              <polygon points="22,7 31,7 26,20" fill="#ffe135"/>
+              <path d="M13 24L23 12" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="24" cy="24" r="2.6" fill="#ffffff"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-text__en">BLUE ARCHIVE</span>
+            <span class="brand-text__sub">蔚蓝档案风格主题</span>
+          </span>
+        </a>
+      </div>
+
+      <nav aria-label="主导航">
+        <ul class="primary-nav__links">
+          <li class="primary-nav__item">
+            <a href="#overview" class="primary-nav__link is-active" data-section="overview">
+              <span class="primary-nav__label">OVERVIEW</span>
+              <span class="primary-nav__sub">系统概览</span>
+            </a>
+          </li>
+          <li class="primary-nav__item">
+            <a href="#layout" class="primary-nav__link" data-section="layout">
+              <span class="primary-nav__label">LAYOUT</span>
+              <span class="primary-nav__sub">版式卡片</span>
+            </a>
+          </li>
+          <li class="primary-nav__item">
+            <a href="#colors" class="primary-nav__link" data-section="colors">
+              <span class="primary-nav__label">COLORS</span>
+              <span class="primary-nav__sub">色彩层级</span>
+            </a>
+          </li>
+          <li class="primary-nav__item">
+            <a href="#typography" class="primary-nav__link" data-section="typography">
+              <span class="primary-nav__label">TYPE &amp; MOTIFS</span>
+              <span class="primary-nav__sub">排印几何</span>
+            </a>
+          </li>
+          <li class="primary-nav__item">
+            <a href="#components" class="primary-nav__link" data-section="components">
+              <span class="primary-nav__label">COMPONENTS</span>
+              <span class="primary-nav__sub">组件矩阵</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="primary-nav__actions">
+        <span class="nav-counter-pill" aria-live="polite">
+          <span id="navCounterCurrent">01</span>
+          <span style="color: var(--azure-sky);">/</span>
+          <span style="opacity: 0.65;">05</span>
+        </span>
+
+        <button type="button" class="icon-circle-utility" id="toggleNavThemeBtn" title="切换晴空白 / 暗蓝灰双模式顶栏" aria-label="切换导航栏浅色或深色模式">
+          <svg id="navThemeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-circle-utility" id="openTokenModalBtn" title="导出 CSS / JSON 设计令牌" aria-label="打开设计令牌导出弹窗">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="divider-hatch-cyan" aria-hidden="true"></div>
+
+  <!-- Mobile Stacked Card Drawer (mobile-card-drawer) -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-card-drawer" id="mobileDrawer" aria-label="移动端叠卡抽屉导航" aria-hidden="true">
+    <div class="drawer-header-card">
+      <div>
+        <div style="font-family: var(--font-display); font-size: 15px; font-weight: 700; letter-spacing: 0.08em;">AERO SLANT</div>
+        <div style="font-size: 11px; color: var(--on-dark-muted);">FLAT 2.0 // NAVIGATION</div>
+      </div>
+      <button type="button" class="icon-circle-utility" id="closeDrawerBtn" aria-label="关闭导航抽屉" style="width: 36px; height: 36px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <a href="#overview" class="drawer-card-link is-active" data-section="overview">
+      <span class="drawer-card-link__titles">
+        <span class="drawer-card-link__en">OVERVIEW</span>
+        <span class="drawer-card-link__zh">系统概览与实时标本</span>
+      </span>
+      <span class="drawer-card-link__num">01</span>
+    </a>
+    <a href="#layout" class="drawer-card-link" data-section="layout">
+      <span class="drawer-card-link__titles">
+        <span class="drawer-card-link__en">LAYOUT PARADIGM</span>
+        <span class="drawer-card-link__zh">杂志版式与卡片结构</span>
+      </span>
+      <span class="drawer-card-link__num">02</span>
+    </a>
+    <a href="#colors" class="drawer-card-link" data-section="colors">
+      <span class="drawer-card-link__titles">
+        <span class="drawer-card-link__en">COLORS &amp; DEPTH</span>
+        <span class="drawer-card-link__zh">晴空色板与层级阶梯</span>
+      </span>
+      <span class="drawer-card-link__num">03</span>
+    </a>
+    <a href="#typography" class="drawer-card-link" data-section="typography">
+      <span class="drawer-card-link__titles">
+        <span class="drawer-card-link__en">TYPE &amp; MOTIFS</span>
+        <span class="drawer-card-link__zh">排印阶梯与几何微件</span>
+      </span>
+      <span class="drawer-card-link__num">04</span>
+    </a>
+    <a href="#components" class="drawer-card-link" data-section="components">
+      <span class="drawer-card-link__titles">
+        <span class="drawer-card-link__en">COMPONENTS</span>
+        <span class="drawer-card-link__zh">交互组件与间距标尺</span>
+      </span>
+      <span class="drawer-card-link__num">05</span>
+    </a>
+  </aside>
+
+  <main>
+    <!-- ======================================================================
+         SECTION 01: HERO & INTERACTIVE LIVE SPECIMEN
+         ====================================================================== -->
+    <section id="overview" class="hero-section">
+      <!-- Subtle Concentric Orbital Rings SVG Backdrop -->
+      <svg class="hero-orbit-bg" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+        <circle cx="320" cy="280" r="240" stroke="#128afa" stroke-opacity="0.14" stroke-width="1"/>
+        <circle cx="320" cy="280" r="180" stroke="#1ea7fd" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="6 6"/>
+        <circle cx="320" cy="280" r="120" stroke="#128afa" stroke-opacity="0.12" stroke-width="1"/>
+        <circle cx="560" cy="280" r="4.5" fill="#1ea7fd"/>
+        <circle cx="194" cy="152" r="3.5" fill="#128afa"/>
+        <circle cx="448" cy="408" r="4" fill="#ffe135" stroke="#142136" stroke-width="1"/>
+        <line x1="80" y1="280" x2="560" y2="280" stroke="#c8dff5" stroke-opacity="0.45" stroke-width="1"/>
+        <line x1="320" y1="40" x2="320" y2="520" stroke="#c8dff5" stroke-opacity="0.45" stroke-width="1"/>
+      </svg>
+
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left Editorial Column -->
+          <div>
+            <div class="eyebrow-slash">
+              <span>FLAT DESIGN 2.0</span>
+              <span class="eyebrow-slash__bars">///</span>
+              <span>MODERN YOUTH DIGITAL-POP</span>
+            </div>
+
+            <div class="hero-display-stack">
+              <span class="display-outline">BLUE ARCHIVE</span>
+              <h1 class="display-hero">STYLE THEME</h1>
+            </div>
+
+            <h2 class="hero-zh-title">蔚蓝档案风格主题</h2>
+
+            <p class="hero-desc">
+              以明朗通透的晴空白底与极低对比度等边三角晶面为画布，通过统一 <strong>-12° 动态倾斜几何</strong>（外斜内正校正）、高能确认黄、秩序蔚蓝与破冰柔粉的三色直觉，构建轻盈、爽快且完全内容中立的 Flat 2.0 现代数字界面规范。
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#components" class="btn-skew btn-skew--yellow">
+                <span class="btn-skew__inner">
+                  <span>探索组件矩阵</span>
+                  <span aria-hidden="true">▷</span>
+                </span>
+              </a>
+              <button type="button" class="btn-skew btn-skew--azure" id="heroOpenModalBtn">
+                <span class="btn-skew__inner">
+                  <span>导出设计令牌</span>
+                </span>
+              </button>
+              <a href="#layout" class="btn-pill-outline">
+                <span>LAYOUT PARADIGM</span>
+                <span class="btn-pill-outline__tri" aria-hidden="true">▷</span>
+              </a>
+            </div>
+
+            <div class="hero-kpi-strip">
+              <div class="hero-kpi">
+                <span class="hero-kpi__val">-12°</span>
+                <span class="hero-kpi__label">统一标准倾斜角</span>
+              </div>
+              <div class="hero-kpi">
+                <span class="hero-kpi__val">31</span>
+                <span class="hero-kpi__label">通用语义色彩令牌</span>
+              </div>
+              <div class="hero-kpi">
+                <span class="hero-kpi__val">Lv 0–3</span>
+                <span class="hero-kpi__label">Flat 2.0 轻透层级</span>
+              </div>
+              <div class="hero-kpi">
+                <span class="hero-kpi__val">AA+</span>
+                <span class="hero-kpi__label">全色阶对比度校验</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Live Specimen -->
+          <div class="hero-stage">
+            <div class="hero-stage__tilt-frame" aria-hidden="true"></div>
+            <svg class="hero-stage__yellow-tri" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <polygon points="52,8 94,84 10,84" stroke="#ffe135" stroke-width="3" fill="rgba(255,225,53,0.16)"/>
+            </svg>
+
+            <div class="card-frosted-bevel hero-specimen">
+              <div class="specimen-header">
+                <div class="bevel-card-title" style="margin-bottom: 0;">实时表面与三色语义标本</div>
+                <div class="counter-num">
+                  <span>01</span>
+                  <span class="counter-num__slash">/</span>
+                  <span class="counter-num__total">05</span>
+                </div>
+              </div>
+
+              <div class="tab-skew-group" role="tablist" aria-label="切换三色语义预设">
+                <button type="button" class="tab-skew is-active" role="tab" aria-selected="true" data-specimen-mode="azure">
+                  <span class="tab-skew__inner">ORDER 蔚蓝</span>
+                </button>
+                <button type="button" class="tab-skew" role="tab" aria-selected="false" data-specimen-mode="yellow">
+                  <span class="tab-skew__inner">ACTION 明黄</span>
+                </button>
+                <button type="button" class="tab-skew" role="tab" aria-selected="false" data-specimen-mode="rose">
+                  <span class="tab-skew__inner">HIGHLIGHT 玫粉</span>
+                </button>
+              </div>
+
+              <div class="specimen-preview-box mode-azure" id="heroSpecimenBox">
+                <div class="specimen-texture-layer" aria-hidden="true"></div>
+                <div style="position: relative; z-index: 1;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+                    <span class="badge-sky-pill" id="specimenBadge">SYSTEM ORDER // #0c72d6</span>
+                    <span class="badge-rose-tag" id="specimenContrastBadge">AA 4.69:1</span>
+                  </div>
+
+                  <p id="specimenDesc" style="font-size: 14px; color: var(--navy-ink); margin-bottom: 14px; line-height: 1.55;">
+                    蔚蓝系负责常规秩序、激活标签与纯蓝顶栏；叠加 6%–10% 低对比度等边三角晶面，使 Flat 2.0 色块呈现通透轻盈的压克力层次。
+                  </p>
+
+                  <!-- Inline SVG Live Telemetry Waveform -->
+                  <svg viewBox="0 0 380 86" width="100%" height="86" fill="none" aria-label="几何波形示意图">
+                    <rect x="0.5" y="0.5" width="379" height="85" rx="6" fill="#ffffff" fill-opacity="0.82" stroke="#c8dff5"/>
+                    <line x1="16" y1="26" x2="364" y2="26" stroke="#eaf2fb" stroke-width="1"/>
+                    <line x1="16" y1="54" x2="364" y2="54" stroke="#eaf2fb" stroke-width="1"/>
+                    <polygon id="specimenArea" points="16,66 74,48 134,54 196,24 256,34 316,18 364,28 364,74 16,74" fill="#128afa" fill-opacity="0.14"/>
+                    <polyline id="specimenLine" points="16,66 74,48 134,54 196,24 256,34 316,18 364,28" stroke="#0c72d6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle id="specimenNode1" cx="196" cy="24" r="4.5" fill="#ffffff" stroke="#0c72d6" stroke-width="2.2"/>
+                    <circle id="specimenNode2" cx="316" cy="18" r="5" fill="#ffe135" stroke="#142136" stroke-width="2"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="specimen-controls-row">
+                <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--navy-ink); cursor: pointer;">
+                  <input type="checkbox" id="toggleSpecimenTexture" checked style="accent-color: var(--azure-action); width: 16px; height: 16px;">
+                  <span>叠加三角晶面纹理（Faceted Texture）</span>
+                </label>
+
+                <button type="button" class="btn-skew btn-skew--yellow" id="specimenTriggerBtn" style="height: 38px; padding: 0 18px;">
+                  <span class="btn-skew__inner" style="font-size: 13px;">测试轻弹反馈</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-cue">
+          <div class="divider-hatch-cyan divider-hatch-cyan--short" aria-hidden="true"></div>
+          <a href="#layout" class="scroll-cue__link">
+            <span>SCROLL TO PARADIGMS</span>
+            <span class="scroll-cue__tri" aria-hidden="true">∇</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 02: SIGNATURE LAYOUT PARADIGM & CARD MECHANICS
+         ====================================================================== -->
+    <section id="layout" class="section-block section-block--tinted">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__left">
+            <div class="eyebrow-slash">
+              <span>02</span>
+              <span class="eyebrow-slash__bars">///</span>
+              <span>LAYOUT PARADIGM &amp; CARD MECHANICS</span>
+            </div>
+            <h2 class="heading-xl">杂志化晴空版式与三大卡片范式</h2>
+            <p class="section-lead">
+              完全解耦具体业务题材，提供三类可自由组合的容器原语：纯蓝顶栏媒体矩阵、暗蓝灰平板双栏浮窗，以及面向高频扫描与强光阅读的蓝白交替棋盘格。点击切换标签体验斜向切面转场。
+            </p>
+          </div>
+          <div class="counter-num">
+            <span>02</span>
+            <span class="counter-num__slash">/</span>
+            <span class="counter-num__total">05</span>
+          </div>
+        </div>
+
+        <div class="divider-hatch-cyan" style="margin-bottom: 22px;" aria-hidden="true"></div>
+
+        <!-- Paradigm Switcher Tabs -->
+        <div class="tab-skew-group" role="tablist" aria-label="切换版式展示范式">
+          <button type="button" class="tab-skew is-active" role="tab" aria-selected="true" data-layout-tab="azure-grid">
+            <span class="tab-skew__inner">纯蓝顶栏图集矩阵</span>
+          </button>
+          <button type="button" class="tab-skew" role="tab" aria-selected="false" data-layout-tab="dark-tablet">
+            <span class="tab-skew__inner">暗蓝平板双栏浮窗</span>
+          </button>
+          <button type="button" class="tab-skew" role="tab" aria-selected="false" data-layout-tab="checker-sky">
+            <span class="tab-skew__inner">蓝白交替棋盘格</span>
+          </button>
+        </div>
+
+        <div class="layout-stage-wrap">
+          <div class="wipe-overlay" id="layoutWipeOverlay" aria-hidden="true"></div>
+
+          <!-- Panel 1: 3-Column card-header-azure -->
+          <div class="layout-panel is-active" id="panel-azure-grid" role="tabpanel">
+            <div class="azure-cards-grid">
+              <!-- Card 1 -->
+              <article class="card-header-azure">
+                <div class="card-header-bar">
+                  <span class="card-header-bar__title">模块化 12 列容器架构</span>
+                  <span class="card-header-bar__code">GRID // 01</span>
+                </div>
+                <div class="card-header-azure__media">
+                  <svg viewBox="0 0 320 180" width="100%" height="100%" fill="none" aria-label="12列网格结构示意图">
+                    <rect width="320" height="180" fill="#f4f8fc"/>
+                    <g fill="#e3f3ff" stroke="#c8dff5" stroke-width="1">
+                      <rect x="20" y="20" width="38" height="140" rx="3"/>
+                      <rect x="68" y="20" width="38" height="140" rx="3"/>
+                      <rect x="116" y="20" width="38" height="140" rx="3"/>
+                      <rect x="164" y="20" width="38" height="140" rx="3"/>
+                      <rect x="212" y="20" width="38" height="140" rx="3"/>
+                      <rect x="260" y="20" width="38" height="140" rx="3"/>
+                    </g>
+                    <rect x="34" y="42" width="144" height="46" rx="6" fill="#ffffff" stroke="#128afa" stroke-width="1.6"/>
+                    <rect x="190" y="42" width="96" height="96" rx="6" fill="#0c72d6" fill-opacity="0.12" stroke="#0c72d6" stroke-width="1.6"/>
+                    <rect x="34" y="98" width="144" height="40" rx="6" fill="#ffe135" fill-opacity="0.85"/>
+                    <line x1="46" y1="60" x2="122" y2="60" stroke="#263952" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="46" y1="73" x2="96" y2="73" stroke="#5e718a" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="48" y1="118" x2="112" y2="118" stroke="#142136" stroke-width="4" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="card-header-azure__body">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <span class="badge-sky-pill">16:9 媒体框</span>
+                    <span style="font-size: 12px; color: var(--slate-muted);">1240–1360px 上限</span>
+                  </div>
+                  <p style="font-size: 14px; color: var(--slate-body); line-height: 1.55;">
+                    顶部铺设高对比实心行动蓝标题条（#0c72d6），下方平整承载 16:9 图表、产品截图或架构视图，圆角固定 10px。
+                  </p>
+                </div>
+              </article>
+
+              <!-- Card 2 -->
+              <article class="card-header-azure">
+                <div class="card-header-bar">
+                  <span class="card-header-bar__title">不对称倾斜相框与轨道环</span>
+                  <span class="card-header-bar__code">FRAME // 02</span>
+                </div>
+                <div class="card-header-azure__media">
+                  <svg viewBox="0 0 320 180" width="100%" height="100%" fill="none" aria-label="不对称倾斜构图示意图">
+                    <rect width="320" height="180" fill="#f4f8fc"/>
+                    <circle cx="220" cy="90" r="66" stroke="#128afa" stroke-opacity="0.28" stroke-width="1.2"/>
+                    <circle cx="220" cy="90" r="44" stroke="#1ea7fd" stroke-opacity="0.36" stroke-width="1" stroke-dasharray="4 4"/>
+                    <polygon points="86,28 134,114 38,114" stroke="#ffe135" stroke-width="3" fill="rgba(255,225,53,0.18)"/>
+                    <g transform="rotate(-4 160 90)">
+                      <rect x="86" y="42" width="148" height="96" rx="8" fill="#ffffff" stroke="#c8dff5" stroke-width="1.5"/>
+                      <polygon points="86,42 104,42 86,60" fill="#1a2330"/>
+                      <rect x="102" y="60" width="4" height="18" rx="2" fill="#1ea7fd"/>
+                      <line x1="114" y1="69" x2="188" y2="69" stroke="#263952" stroke-width="4" stroke-linecap="round"/>
+                      <line x1="102" y1="92" x2="210" y2="92" stroke="#c8dff5" stroke-width="3" stroke-linecap="round"/>
+                      <line x1="102" y1="106" x2="178" y2="106" stroke="#c8dff5" stroke-width="3" stroke-linecap="round"/>
+                    </g>
+                    <circle cx="286" cy="90" r="4" fill="#128afa"/>
+                  </svg>
+                </div>
+                <div class="card-header-azure__body">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <span class="badge-sky-pill">3°–6° 微倾叠层</span>
+                    <span style="font-size: 12px; color: var(--slate-muted);">杂志节奏</span>
+                  </div>
+                  <p style="font-size: 14px; color: var(--slate-body); line-height: 1.55;">
+                    在焦点视觉区通过轻微偏转外框叠加黄线三角与 1px 天蓝同心轨道环，打破传统居中排布的静态呆板。
+                  </p>
+                </div>
+              </article>
+
+              <!-- Card 3 -->
+              <article class="card-header-azure">
+                <div class="card-header-bar">
+                  <span class="card-header-bar__title">数据流与斜向切面节拍</span>
+                  <span class="card-header-bar__code">MOTION // 03</span>
+                </div>
+                <div class="card-header-azure__media">
+                  <svg viewBox="0 0 320 180" width="100%" height="100%" fill="none" aria-label="斜向动效节拍示意图">
+                    <rect width="320" height="180" fill="#f4f8fc"/>
+                    <polygon points="48,144 96,36 146,36 98,144" fill="#e3f3ff"/>
+                    <polygon points="116,144 164,36 214,36 166,144" fill="#1ea7fd" fill-opacity="0.22"/>
+                    <polygon points="184,144 232,36 266,36 218,144" fill="#ffe135" fill-opacity="0.72"/>
+                    <path d="M52 126 C110 126, 130 56, 206 56 L268 56" stroke="#0c72d6" stroke-width="2.6" stroke-linecap="round"/>
+                    <polygon points="266,50 278,56 266,62" fill="#0c72d6"/>
+                    <circle cx="52" cy="126" r="5" fill="#ffffff" stroke="#0c72d6" stroke-width="2.2"/>
+                    <circle cx="206" cy="56" r="5" fill="#cc3d60"/>
+                  </svg>
+                </div>
+                <div class="card-header-azure__body">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <span class="badge-rose-tag">250–350ms</span>
+                    <span style="font-size: 12px; color: var(--slate-muted);">利落微弹</span>
+                  </div>
+                  <p style="font-size: 14px; color: var(--slate-body); line-height: 1.55;">
+                    配合轻阻尼微缩按压与斜向三角马赛克扫掠过渡，令标签切换、面板展开与操作确认均保持干脆的速度感。
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Panel 2: panel-dark-tablet -->
+          <div class="layout-panel" id="panel-dark-tablet" role="tabpanel">
+            <div class="panel-dark-tablet">
+              <div class="divider-hatch-cyan" aria-hidden="true"></div>
+              <div class="panel-dark-tablet__inner">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
+                  <div>
+                    <div style="font-family: var(--font-display); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: var(--azure-sky);">
+                      PANEL-DARK-TABLET /// RGBA(20, 28, 39, 0.82)
+                    </div>
+                    <h3 class="heading-lg" style="color: var(--on-dark); margin-top: 4px;">暗蓝灰半透数字平板双栏面板</h3>
+                  </div>
+                  <span class="badge-sky-pill">BACKDROP BLUR 10PX</span>
+                </div>
+
+                <div class="tablet-split">
+                  <div class="tablet-nav-list" role="tablist" aria-label="平板浮窗规格项">
+                    <button type="button" class="tablet-nav-btn is-active" data-tablet-item="0">
+                      <span style="font-family: var(--font-display); font-size: 12px; color: var(--azure-sky); font-weight: 700;">SPEC // 01</span>
+                      <span style="font-size: 14px; font-weight: 700; margin-top: 2px;">高对比文字层级（On-Dark）</span>
+                    </button>
+                    <button type="button" class="tablet-nav-btn" data-tablet-item="1">
+                      <span style="font-family: var(--font-display); font-size: 12px; color: var(--azure-sky); font-weight: 700;">SPEC // 02</span>
+                      <span style="font-size: 14px; font-weight: 700; margin-top: 2px;">顶部天蓝斜杠锚定带</span>
+                    </button>
+                    <button type="button" class="tablet-nav-btn" data-tablet-item="2">
+                      <span style="font-family: var(--font-display); font-size: 12px; color: var(--azure-sky); font-weight: 700;">SPEC // 03</span>
+                      <span style="font-size: 14px; font-weight: 700; margin-top: 2px;">窄屏降级为蓝白棋盘格</span>
+                    </button>
+                  </div>
+
+                  <div class="tablet-detail-card" id="tabletDetailBox">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap;">
+                      <h4 id="tabletDetailTitle" style="font-size: 18px; font-weight: 700; color: var(--on-dark);">高对比文字层级（On-Dark）</h4>
+                      <span id="tabletDetailTag" class="badge-rose-tag">CONTRAST 13.8:1</span>
+                    </div>
+                    <p id="tabletDetailDesc" style="font-size: 14px; color: var(--on-dark-muted); line-height: 1.65; margin-bottom: 16px;">
+                      暗蓝灰半透面板用于媒体轮播带、配置检视器或对比展示区。核心文字使用纯白 #ffffff，辅助说明与时间戳使用浅蓝灰 #b8c7d9，搭配 1px rgba(255,255,255,0.16) 细描边维持精密终端质感。
+                    </p>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                      <div style="padding: 10px 12px; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-dark);">
+                        <div style="font-size: 11px; color: var(--on-dark-muted);">SURFACE</div>
+                        <div id="tabletMeta1" style="font-family: var(--font-mono); font-size: 12px; color: var(--azure-sky); margin-top: 2px;">#243142</div>
+                      </div>
+                      <div style="padding: 10px 12px; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-dark);">
+                        <div style="font-size: 11px; color: var(--on-dark-muted);">INK PRIMARY</div>
+                        <div id="tabletMeta2" style="font-family: var(--font-mono); font-size: 12px; color: var(--on-dark); margin-top: 2px;">#ffffff</div>
+                      </div>
+                      <div style="padding: 10px 12px; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-dark);">
+                        <div style="font-size: 11px; color: var(--on-dark-muted);">BORDER</div>
+                        <div id="tabletMeta3" style="font-family: var(--font-mono); font-size: 12px; color: var(--action-yellow); margin-top: 2px;">16% White</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: card-checker-sky (Balanced 6-item alternating matrix) -->
+          <div class="layout-panel" id="panel-checker-sky" role="tabpanel">
+            <div class="checker-grid" id="checkerGrid">
+              <button type="button" class="card-checker card-checker--sky is-selected" data-checker="01">
+                <span style="font-family: var(--font-display); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; opacity: 0.8;">TILE // 01</span>
+                <span style="font-size: 16px; font-weight: 700; margin-top: 6px;">冰天蓝交替块（#78d6ff）</span>
+                <span style="font-size: 13px; margin-top: 6px; line-height: 1.5;">强制搭配深海靛黑 #142136 墨字，对比度高达 8.9:1，在户外强光下仍清晰锐利。</span>
+              </button>
+
+              <button type="button" class="card-checker card-checker--white" data-checker="02">
+                <span style="font-family: var(--font-display); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--azure-action);">TILE // 02</span>
+                <span style="font-size: 16px; font-weight: 700; margin-top: 6px;">晴空纯白块（#ffffff）</span>
+                <span style="font-size: 13px; margin-top: 6px; color: var(--slate-body); line-height: 1.5;">与冰天蓝格交错排列，形成明快的视觉节奏与自然分栏边界，无需厚重分隔线。</span>
+              </button>
+
+              <button type="button" class="card-checker card-checker--sky" data-checker="03">
+                <span style="font-family: var(--font-display); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; opacity: 0.8;">TILE // 03</span>
+                <span style="font-size: 16px; font-weight: 700; margin-top: 6px;">4px 紧凑微圆角</span>
+                <span style="font-size: 13px; margin-top: 6px; line-height: 1.5;">使用 rounded.xs（4px）与 18px 内边距，兼顾高密度目录列表的规整秩序感。</span>
+              </button>
+
+              <button type="button" class="card-checker card-checker--white" data-checker="04">
+                <span style="font-family: var(--font-display); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--azure-action);">TILE // 04</span>
+                <span style="font-size: 16px; font-weight: 700; margin-top: 6px;">移动端双列自适应</span>
+                <span style="font-size: 13px; margin-top: 6px; color: var(--slate-body); line-height: 1.5;">当视口进入 767px 以下时，桌面复杂表格可直接转译为清爽的 2 列交替棋盘格。</span>
+              </button>
+
+              <button type="button" class="card-checker card-checker--sky" data-checker="05">
+                <span style="font-family: var(--font-display); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; opacity: 0.8;">TILE // 05</span>
+                <span style="font-size: 16px; font-weight: 700; margin-top: 6px;">轻质压克力三角底纹</span>
+                <span style="font-size: 13px; margin-top: 6px; line-height: 1.5;">冰天蓝块内置极淡白色三角马赛克，在保持扁平轻盈的同时消除大块纯色的单调感。</span>
+              </button>
+
+              <button type="button" class="card-checker card-checker--white" data-checker="06">
+                <span style="font-family: var(--font-display); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--azure-action);">TILE // 06</span>
+                <span style="font-size: 16px; font-weight: 700; margin-top: 6px;">完整触控热区</span>
+                <span style="font-size: 13px; margin-top: 6px; color: var(--slate-body); line-height: 1.5;">整卡作为交互按钮，采用完整换行对齐规范，点击任意区块即可触发选中反馈。</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Asymmetric Editorial Highlight + Rose Message Panel -->
+        <div class="asymmetric-showcase">
+          <div class="card-frosted-bevel">
+            <div class="bevel-card-title">磨砂切角悬浮卡（card-frosted-bevel）解剖</div>
+            <p style="font-size: 14px; color: var(--slate-body); line-height: 1.65; margin-bottom: 14px;">
+              左上角嵌有一枚深蓝灰（#1a2330）45° 斜切饰角，标题左侧配 4px 宽圆角亮天蓝竖条（#1ea7fd）。面板基底为 92% 不透明度磨砂白叠加 12px 高斯模糊，在低性能移动设备上自动优雅降级为 96% 纯白。
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <span class="spec-pill">radius: 10px</span>
+              <span class="spec-pill">blur: 12px</span>
+              <span class="spec-pill">bevel: #1a2330</span>
+              <span class="spec-pill">bar: 4px #1ea7fd</span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 14px; justify-content: space-between;">
+            <div class="panel-rose-message">
+              <div>
+                <div style="font-weight: 700; font-size: 15px; margin-bottom: 4px;">柔粉轻沟通面板（panel-rose-message）</div>
+                <div>温和明快的柔粉底色（#fb8e9c）配深海靛黑墨字（#142136，对比度 6.8:1），用于在理性蓝白秩序中温柔破冰，承载公告提示、通知摘要或精选提醒。</div>
+              </div>
+              <span class="badge-rose-tag" style="flex-shrink: 0;">NOTICE</span>
+            </div>
+
+            <div style="background: var(--canvas-white); border: 1px solid var(--border-sky); border-radius: var(--rounded-md); padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+              <div>
+                <div style="font-size: 13px; font-weight: 700; color: var(--navy-ink);">内容完全解耦原则</div>
+                <div style="font-size: 12px; color: var(--slate-muted);">本设计系统仅规范视觉语言与组件原语，适配任意科技产品、文档站与数字工具。</div>
+              </div>
+              <span class="badge-sky-pill">CONTENT-AGNOSTIC</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Responsive Breakpoints Overview -->
+        <div class="breakpoint-strip" aria-label="响应式断点策略">
+          <div class="bp-chip">
+            <span class="bp-chip__name">Ultrawide</span>
+            <span class="bp-chip__range">&gt;= 1600px</span>
+            <span class="bp-chip__note">主容器上限 1360px，三角晶面自然铺展</span>
+          </div>
+          <div class="bp-chip">
+            <span class="bp-chip__name">Desktop</span>
+            <span class="bp-chip__range">1280–1599px</span>
+            <span class="bp-chip__note">64px 顶栏、3 列图集卡与完整倾斜钮组</span>
+          </div>
+          <div class="bp-chip">
+            <span class="bp-chip__name">Laptop</span>
+            <span class="bp-chip__range">1024–1279px</span>
+            <span class="bp-chip__note">槽宽收紧至 18–20px，描边大字微缩</span>
+          </div>
+          <div class="bp-chip">
+            <span class="bp-chip__name">Tablet</span>
+            <span class="bp-chip__range">768–1023px</span>
+            <span class="bp-chip__note">切换左上三道杠抽屉键，3 列收至 2 列</span>
+          </div>
+          <div class="bp-chip">
+            <span class="bp-chip__name">Mobile</span>
+            <span class="bp-chip__range">&lt;= 767px</span>
+            <span class="bp-chip__note">56px 顶栏、白色叠卡抽屉、斜率减至 -6°</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 03: COLOR SYSTEM & ELEVATION LADDER
+         ====================================================================== -->
+    <section id="colors" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__left">
+            <div class="eyebrow-slash">
+              <span>03</span>
+              <span class="eyebrow-slash__bars">///</span>
+              <span>COLOR SYSTEM &amp; ELEVATION LADDER</span>
+            </div>
+            <h2 class="heading-xl">晴空色板体系与 Flat 2.0 层级阶梯</h2>
+            <p class="section-lead">
+              坚持“蓝定秩序、黄推行动、粉做破冰”的色彩分工，以蓝灰阶墨字与冷海蓝阴影替代发脏的纯灰黑。点击任意色块或扩展令牌即可一键复制精确色值。
+            </p>
+          </div>
+          <div class="counter-num">
+            <span>03</span>
+            <span class="counter-num__slash">/</span>
+            <span class="counter-num__total">05</span>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs (Balanced 6 swatches per category / 18 total -> zero orphan rows) -->
+        <div class="tab-skew-group" role="tablist" aria-label="按类别筛选色板">
+          <button type="button" class="tab-skew is-active" role="tab" aria-selected="true" data-color-filter="all">
+            <span class="tab-skew__inner">ALL CORE (18)</span>
+          </button>
+          <button type="button" class="tab-skew" role="tab" aria-selected="false" data-color-filter="accent">
+            <span class="tab-skew__inner">SKY &amp; ACCENTS (6)</span>
+          </button>
+          <button type="button" class="tab-skew" role="tab" aria-selected="false" data-color-filter="surface">
+            <span class="tab-skew__inner">SURFACES &amp; GLASS (6)</span>
+          </button>
+          <button type="button" class="tab-skew" role="tab" aria-selected="false" data-color-filter="ink">
+            <span class="tab-skew__inner">INKS &amp; SEMANTICS (6)</span>
+          </button>
+        </div>
+
+        <!-- Balanced 3-Column Swatch Grid (18 Cards = 6 per Category) -->
+        <div class="swatch-grid" id="swatchGrid">
+          <!-- Category: accent (6) -->
+          <button type="button" class="swatch-card" data-category="accent" data-copy="#128afa" data-token="--azure-brand">
+            <span class="swatch-card__chip" style="background: #128afa;">
+              <span class="swatch-card__contrast">BRAND</span>
+              <span class="swatch-card__copy-tag">COPY</span>
+            </span>
+            <span class="swatch-card__meta">
+              <span class="swatch-card__top">
+                <span class="swatch-card__name">标志蔚蓝 Brand Azure</span>
+                <span class="swatch-card__hex">#128afa</span>
+              </span>
+              <span class="swatch-card__token">colors.azure-brand</span>
+              <span class="swatch-card__role">空心描边大字、同心圆环、导航指示与聚焦边框</span>
+            </span>
+          </button>
+
+          <button type="button" class="swatch-card" data-category="accent" data-copy="#0c72d6" data-token="--azure-action">
+            <span class="swatch-card__chip" style="background: #0c72d6;">
+              <span class="swatch-card__contrast">AA 4.69:1 w/ White</span>
+              <span class="swatch-card__copy-tag">COPY</span>
+            </span>
+            <span class="swatch-card__meta">
+              <span class="swatch-card__top">
+                <span class="swatch-card__name">高对比行动蓝 Action Azure</span>
+                <span class="swatch-card__hex">#0c72d6</span>
+              </span>
+              <span class="swatch-card__token">colors.azure-action</span>
+              <span class="swatch-card__role">白字实心主钮、激活倾斜标签与卡片纯蓝标题栏</span>
+            </span>
+          </button>
+
+          <button type="button" class="swatch-card" data-category="accent" data-copy="#1ea7fd" data-token="--azure-sky">
+            <span class="swatch-card__chip" style="background: #1ea7fd;">
+              <span class="swatch-card__contrast">AA 6.1:1 w/ Deep</span>
+              <span class="swatch-card__copy-tag">COPY</span>
+            </span>
+            <span class="swatch-card__meta">
+              <span class="swatch-card__top">
+                <span class="swatch-card__name">亮晴空天蓝 Bright Sky</span>
+                <span class="swatch-card__hex">#1ea7fd</span>
+              </span>
+              <span class="swatch-card__token">colors.azure-sky</span>
+              <span class="swatch-card__role">斜杠分割带、标题竖条与深墨字胶囊微标</span>
+            </span>
+          </button>
+
+          <button type="button" class="swatch-card" data-category="accent" data-copy="#78d6ff" data-token="--azure-checker">
+            <span class="swatch-card__chip" style="background: #78d6ff;">
+              <span class="swatch-card__contrast">AAA 8.9:1 w/ Deep</span>
+              <span class="swatch-card__copy-tag">COPY</span>
+            </span>
+            <span class="swatch-card__meta">
+              <span class="swatch-card__top">
+                <span class="swatch-card__name">棋盘格冰天蓝 Checker Sky</span>
+                <span class="swatch-card__hex">#78d6ff</span>
+              </span>
+              <span class="swatch-card__token">colors.azure-checker</span>
+              <span class="swatch-card__role">与纯白交替排布的紧凑列表块（配深海靛黑字）</span>
+            </span>
+          </button>
+
+          <button type="button" class="swatch-card" data-category="accent" data-copy="#ffe135" data-token="--action-yellow">
+            <span class="swatch-card__chip" style="background: #ffe135;">
+              <span class="swatch-card__contrast">AAA 12.1:1 w/ Deep</span>
+              <span class="swatch-card__copy-tag">COPY</span>
+            </span>
+            <span class="swatch-card__meta">
+              <span class="swatch-card__top">
+                <span class="swatch-card__name">高能确认黄 Action Yellow</span>
+                <span class="swatch-card__hex">#ffe135</span>
+              </span>
+              <span class="swatch-card__token">colors.action-yellow</span>
+              <span class="swatch-card__role">核心确认与主行动按钮、装饰三角线框点缀</span>
+            </span>
+          </button>
+
+          <button type="button" class="swatch-card" data-category="accent" data-copy="#cc3d60" data-token="--rose-action">
+            <span class="swatch-card__chip" style="background: #cc3d60;">
+              <span class="swatch-card__contrast">AA 4.74:1 w/ White</span>
+              <span class="swatch-card__copy-tag">COPY</span>
+            </span>
+            <span class="swatch-card__meta">
+              <span class="swatch-card__top">
+                <span class="swatch-card__name">高对比玫红 Pop Rose</span>
+                <span class="swatch-card__hex">#cc3d60</span>
+              </span>
+              <span class="swatch-card__token">colors.rose-action</span>
+              <span class="swatch-card__role">纯白文字精选按钮、重要角标与特殊高亮入口</span>
+            </span>
+          </button>
+
+          <!-- Category: surface (6) -->
+          <button type="button" class="swatch-card" data-category="surface" data-copy="#ffffff" data-token="--canvas-white">
+            <span class="swatch-card__chip" style="background: #ffffff;">
+              <span class="swatch-card__contrast">CANVAS</span>
+              <span class="swatch-card__copy-tag">COPY</span>
+            </span>
+            <span class="swatch-card__meta">
+              <span class="swatch-card__top">
+                <span class="swatch-card__name">晴空纯白 Daylight White</span>
+                <span class="swatch-card__hex">#ffffff</span>
+              </span>
+              <span class="swatch-card__token">colors.canvas-white</span>
+              <span class="swatch-card__role">主画布、清爽页脚、纯白主卡与移动端叠卡基底</span>
+            </span>
+          </button>
+
+          <button type="button" class="swatch-card" data-category="surface" data-copy="#f4f8fc" data-token="--surface-ice">
+            <span class="swatch-card__chip" style="background: #f4f8fc;">
+              <span class="swatch-card__contrast">INPUT / SUB</span>
+              <span class="swatch-card__copy-tag">COPY</span>
+            </span>
+            <span class="swatch-card__meta">
+              <span class="swatch-card__top">
+                <span class="swatch-card__name">冰白微蓝面 Ice Surface</span>
+                <span class="swatch-card__hex">#f4f8fc</span>
+              </span>
+              <span class="swatch-card__token">colors.surface-ice</span>
+              <span class="swatch-card__role">输入框默认底面与浅色次级阅读区域</span>
+            </span>
+          </button>
+
+          <button type="button" class="swatch-card" data-category="surface" data-copy="#eaf2fb" data-token="--surface-sky-pale">
+            <span class="swatch-card__chip" style="background: #eaf2fb;">
+              <span class="swatch-card__contrast">TAB / BAND</span>
+              <span class="swatch-card__copy-tag">COPY</span>
+            </span>
+            <span class="swatch-card__meta">
+              <span class="swatch-card__top">
+                <span class="swatch-card__name">浅天蓝次面 Pale Sky</span>
+                <span class="swatch-card__hex">#eaf2fb</span>
+              </span>
+              <span class="swatch-card__token">colors.surface-sky-pale</span>
+              <span class="swatch-card__role">未激活倾斜标签、交替行与辅助浅蓝底带</span>
+            </span>
+          </button>
+
+          <button type="button" class="swatch-card" data-category="surface" data-copy="#e2ecf6" data-token="--surface-mosaic-grey">
+            <span class="swatch-card__chip" style="background: #e2ecf6;">
+              <span class="swatch-card__contrast">MOSAIC</span>
+              <span class="swatch-card__copy-tag">COPY</span>
+            </span>
+            <span class="swatch-card__meta">
+              <span class="swatch-card__top">
+                <span class="swatch-card__name">三角晶面浅灰蓝 Mosaic</span>
+                <span class="swatch-card__hex">#e2ecf6</span>
+              </span>
+              <span class="swatch-card__token">colors.surface-mosaic-grey</span>
+              <span class="swatch-card__role">背景等边三角形马赛克拼接的微对比填色</span>
+            </span>
+          </button>
+
+          <button type="button" class="swatch-card" data-category="surface" data-copy="rgba(255,255,255,0.92)" data-token="--surface-frosted-white">
+            <span class="swatch-card__chip swatch-card__chip--glass">
+              <span class="swatch-card__chip-overlay" style="background: rgba(255,255,255,0.92);"></span>
+              <span class="swatch-card__contrast">BLUR 12PX</span>
+              <span class="swatch-card__copy-tag">COPY</span>
+            </span>
+            <span class="swatch-card__meta">
+              <span class="swatch-card__top">
+                <span class="swatch-card__name">高透磨砂白 Frosted</span>
+                <span class="swatch-card__hex">rgba(255,255,255,0.92)</span>
+              </span>
+              <span class="swatch-card__token">colors.surface-frosted-white</span>
+              <span class="swatch-card__role">切角磨砂主信息卡与浅色半透明导航顶栏</span>
+            </span>
+          </button>
+
+          <button type="button" class="swatch-card" data-category="surface" data-copy="#1a2330" data-token="--surface-slate-dark">
+            <span class="swatch-card__chip" style="background: #1a2330;">
+              <span class="swatch-card__contrast">DARK TABLET</span>
+              <span class="swatch-card__copy-tag">COPY</span>
+            </span>
+            <span class="swatch-card__meta">
+              <span class="swatch-card__top">
+                <span class="swatch-card__name">暗蓝灰平板底 Dark Slate</span>
+                <span class="swatch-card__hex">#1a2330</span>
+              </span>
+              <span class="swatch-card__token">colors.surface-slate-dark</span>
+              <span class="swatch-card__role">深色对比面板、代码区与磨砂卡左上角斜切饰块</span>
+            </span>
+          </button>
+
+          <!-- Category: ink (6) -->
+          <button type="button" class="swatch-card" data-category="ink" data-copy="#142136" data-token="--navy-deep">
+            <span class="swatch-card__chip" style="background: #142136;">
+              <span class="swatch-card__contrast">MAX CONTRAST</span>
+              <span class="swatch-card__copy-tag">COPY</span>
+            </span>
+            <span class="swatch-card__meta">
+              <span class="swatch-card__top">
+                <span class="swatch-card__name">深海靛黑 Deep Navy</span>
+                <span class="swatch-card__hex">#142136</span>
+              </span>
+              <span class="swatch-card__token">colors.navy-deep</span>
+              <span class="swatch-card__role">明黄、亮天蓝与柔粉底上的高对比文字墨色</span>
+            </span>
+          </button>
+
+          <button type="button" class="swatch-card" data-category="ink" data-copy="#263952" data-token="--navy-ink">
+            <span class="swatch-card__chip" style="background: #263952;">
+              <span class="swatch-card__contrast">AAA 11.5:1</span>
+              <span class="swatch-card__copy-tag">COPY</span>
+            </span>
+            <span class="swatch-card__meta">
+              <span class="swatch-card__top">
+                <span class="swatch-card__name">深蓝墨字 Navy Ink</span>
+                <span class="swatch-card__hex">#263952</span>
+              </span>
+              <span class="swatch-card__token">colors.navy-ink</span>
+              <span class="swatch-card__role">晴空白底上的主标题、核心正文与线框图标色</span>
+            </span>
+          </button>
+
+          <button type="button" class="swatch-card" data-category="ink" data-copy="#4a5e78" data-token="--slate-body">
+            <span class="swatch-card__chip" style="background: #4a5e78;">
+              <span class="swatch-card__contrast">AA 6.5:1</span>
+              <span class="swatch-card__copy-tag">COPY</span>
+            </span>
+            <span class="swatch-card__meta">
+              <span class="swatch-card__top">
+                <span class="swatch-card__name">蓝灰常规正文 Slate Body</span>
+                <span class="swatch-card__hex">#4a5e78</span>
+              </span>
+              <span class="swatch-card__token">colors.slate-body</span>
+              <span class="swatch-card__role">长文阅读段落、页脚链接与常规说明文字</span>
+            </span>
+          </button>
+
+          <button type="button" class="swatch-card" data-category="ink" data-copy="#fb8e9c" data-token="--rose-pastel">
+            <span class="swatch-card__chip" style="background: #fb8e9c;">
+              <span class="swatch-card__contrast">AA 6.8:1 w/ Deep</span>
+              <span class="swatch-card__copy-tag">COPY</span>
+            </span>
+            <span class="swatch-card__meta">
+              <span class="swatch-card__top">
+                <span class="swatch-card__name">柔粉沟通色 Pastel Rose</span>
+                <span class="swatch-card__hex">#fb8e9c</span>
+              </span>
+              <span class="swatch-card__token">colors.rose-pastel</span>
+              <span class="swatch-card__role">轻消息条、通知面板与柔和破冰点缀色</span>
+            </span>
+          </button>
+
+          <button type="button" class="swatch-card" data-category="ink" data-copy="#1da875" data-token="--success">
+            <span class="swatch-card__chip" style="background: #1da875;">
+              <span class="swatch-card__contrast">FEEDBACK</span>
+              <span class="swatch-card__copy-tag">COPY</span>
+            </span>
+            <span class="swatch-card__meta">
+              <span class="swatch-card__top">
+                <span class="swatch-card__name">完成正常 Success</span>
+                <span class="swatch-card__hex">#1da875</span>
+              </span>
+              <span class="swatch-card__token">colors.success</span>
+              <span class="swatch-card__role">校验通过、状态正常与操作完成反馈</span>
+            </span>
+          </button>
+
+          <button type="button" class="swatch-card" data-category="ink" data-copy="#e0485a" data-token="--error">
+            <span class="swatch-card__chip" style="background: #e0485a;">
+              <span class="swatch-card__contrast">ALERT</span>
+              <span class="swatch-card__copy-tag">COPY</span>
+            </span>
+            <span class="swatch-card__meta">
+              <span class="swatch-card__top">
+                <span class="swatch-card__name">告警错误 Error</span>
+                <span class="swatch-card__hex">#e0485a</span>
+              </span>
+              <span class="swatch-card__token">colors.error</span>
+              <span class="swatch-card__role">输入报错、异常处理与风险警示态</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Extended 12 Auxiliary Tokens (All remaining YAML color tokens, balanced 4x3) -->
+        <div class="aux-tokens-box">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+            <span style="font-size: 14px; font-weight: 700; color: var(--navy-ink);">扩展辅助与玻璃边框令牌（点击复制，补齐全部 31 项色彩 Token）</span>
+            <span style="font-size: 12px; color: var(--slate-muted);">包含悬停态、暗色浮层、细边线与冷海蓝阴影</span>
+          </div>
+          <div class="aux-tokens-grid">
+            <button type="button" class="aux-chip-btn" data-copy="#4db8ff" data-token="--azure-hover">
+              <span class="aux-chip-dot" style="background: #4db8ff;"></span>
+              <span class="aux-chip-info"><span class="aux-chip-token">azure-hover</span><span class="aux-chip-val">#4db8ff</span></span>
+            </button>
+            <button type="button" class="aux-chip-btn" data-copy="#e3f3ff" data-token="--azure-tint">
+              <span class="aux-chip-dot" style="background: #e3f3ff;"></span>
+              <span class="aux-chip-info"><span class="aux-chip-token">azure-tint</span><span class="aux-chip-val">#e3f3ff</span></span>
+            </button>
+            <button type="button" class="aux-chip-btn" data-copy="#ffea66" data-token="--action-yellow-hover">
+              <span class="aux-chip-dot" style="background: #ffea66;"></span>
+              <span class="aux-chip-info"><span class="aux-chip-token">action-yellow-hover</span><span class="aux-chip-val">#ffea66</span></span>
+            </button>
+            <button type="button" class="aux-chip-btn" data-copy="#243142" data-token="--surface-slate-card">
+              <span class="aux-chip-dot" style="background: #243142;"></span>
+              <span class="aux-chip-info"><span class="aux-chip-token">surface-slate-card</span><span class="aux-chip-val">#243142</span></span>
+            </button>
+            <button type="button" class="aux-chip-btn" data-copy="rgba(22,31,44,0.88)" data-token="--surface-nav-glass">
+              <span class="aux-chip-dot" style="background: rgba(22,31,44,0.88);"></span>
+              <span class="aux-chip-info"><span class="aux-chip-token">surface-nav-glass</span><span class="aux-chip-val">rgba(22,31,44,0.88)</span></span>
+            </button>
+            <button type="button" class="aux-chip-btn" data-copy="rgba(20,28,39,0.82)" data-token="--surface-overlay-dark">
+              <span class="aux-chip-dot" style="background: rgba(20,28,39,0.82);"></span>
+              <span class="aux-chip-info"><span class="aux-chip-token">surface-overlay-dark</span><span class="aux-chip-val">rgba(20,28,39,0.82)</span></span>
+            </button>
+            <button type="button" class="aux-chip-btn" data-copy="#5e718a" data-token="--slate-muted">
+              <span class="aux-chip-dot" style="background: #5e718a;"></span>
+              <span class="aux-chip-info"><span class="aux-chip-token">slate-muted</span><span class="aux-chip-val">#5e718a</span></span>
+            </button>
+            <button type="button" class="aux-chip-btn" data-copy="#b8c7d9" data-token="--on-dark-muted">
+              <span class="aux-chip-dot" style="background: #b8c7d9;"></span>
+              <span class="aux-chip-info"><span class="aux-chip-token">on-dark-muted</span><span class="aux-chip-val">#b8c7d9</span></span>
+            </button>
+            <button type="button" class="aux-chip-btn" data-copy="#c8dff5" data-token="--border-sky">
+              <span class="aux-chip-dot" style="background: #c8dff5;"></span>
+              <span class="aux-chip-info"><span class="aux-chip-token">border-sky</span><span class="aux-chip-val">#c8dff5</span></span>
+            </button>
+            <button type="button" class="aux-chip-btn" data-copy="rgba(38,57,82,0.14)" data-token="--border-hairline">
+              <span class="aux-chip-dot" style="background: rgba(38,57,82,0.14);"></span>
+              <span class="aux-chip-info"><span class="aux-chip-token">border-hairline</span><span class="aux-chip-val">rgba(38,57,82,0.14)</span></span>
+            </button>
+            <button type="button" class="aux-chip-btn" data-copy="rgba(255,255,255,0.16)" data-token="--border-dark">
+              <span class="aux-chip-dot" style="background: #1a2330; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.28);"></span>
+              <span class="aux-chip-info"><span class="aux-chip-token">border-dark</span><span class="aux-chip-val">rgba(255,255,255,0.16)</span></span>
+            </button>
+            <button type="button" class="aux-chip-btn" data-copy="rgba(31,47,70,0.12)" data-token="--shadow-sky">
+              <span class="aux-chip-dot" style="background: rgba(31,47,70,0.16);"></span>
+              <span class="aux-chip-info"><span class="aux-chip-token">shadow-sky</span><span class="aux-chip-val">rgba(31,47,70,0.12)</span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Contrast Pairing Guardrails -->
+        <div class="contrast-guardrail">
+          <div class="guardrail-card">
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: var(--navy-ink);">亮色底强制深靛黑文字（Do）</div>
+              <div style="font-size: 12px; color: var(--slate-muted); margin-top: 2px;">明黄 #ffe135、亮天蓝 #1ea7fd 与棋盘蓝 #78d6ff 必须配 #142136 深墨字。</div>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <span style="padding: 4px 10px; border-radius: 4px; background: #ffe135; color: #142136; font-size: 12px; font-weight: 700;">12.1:1</span>
+              <span style="padding: 4px 10px; border-radius: 4px; background: #1ea7fd; color: #142136; font-size: 12px; font-weight: 700;">6.1:1</span>
+            </div>
+          </div>
+
+          <div class="guardrail-card">
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: var(--navy-ink);">白字按钮专用高对比深蔚蓝 / 玫红（Do）</div>
+              <div style="font-size: 12px; color: var(--slate-muted); margin-top: 2px;">纯白字 #ffffff 仅落在行动蓝 #0c72d6（4.69:1）与高对比玫红 #cc3d60（4.74:1）。</div>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <span style="padding: 4px 10px; border-radius: 4px; background: #0c72d6; color: #ffffff; font-size: 12px; font-weight: 700;">4.69:1</span>
+              <span style="padding: 4px 10px; border-radius: 4px; background: #cc3d60; color: #ffffff; font-size: 12px; font-weight: 700;">4.74:1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Physical Elevation Ladder (Level 0 - 3) -->
+        <div class="elevation-stage">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+            <div>
+              <div class="eyebrow-slash" style="margin-bottom: 4px;">ELEVATION &amp; DEPTH /// LEVEL 0 – 3</div>
+              <h3 class="heading-lg">Flat 2.0 四级物理层级阶梯</h3>
+            </div>
+            <span class="badge-sky-pill">冷海蓝阴影 rgba(31,47,70,0.12)</span>
+          </div>
+
+          <div class="elevation-grid">
+            <div class="elev-card elev-card--0">
+              <span class="elev-level-tag">LEVEL 0</span>
+              <div style="font-size: 16px; font-weight: 700; color: var(--navy-ink);">晴空晶面底幕</div>
+              <p style="font-size: 13px; color: var(--slate-body); line-height: 1.55;">
+                零阴影纯白底或极低对比度等边三角形马赛克平铺，用于页面大画布与极简纯白页脚。
+              </p>
+              <span class="spec-pill" style="margin-top: auto; align-self: flex-start;">shadow: none</span>
+            </div>
+
+            <div class="elev-card elev-card--1">
+              <span class="elev-level-tag">LEVEL 1</span>
+              <div style="font-size: 16px; font-weight: 700; color: var(--navy-ink);">平面斜杠与细边</div>
+              <div class="divider-hatch-cyan" style="margin: 4px 0;"></div>
+              <p style="font-size: 13px; color: var(--slate-body); line-height: 1.55;">
+                依靠 1px 浅蓝细线（#c8dff5）与 6px 对角天蓝斜杠建立轻量分界，用于输入框与列表分隔。
+              </p>
+              <span class="spec-pill" style="margin-top: auto; align-self: flex-start;">1px solid #c8dff5</span>
+            </div>
+
+            <div class="elev-card elev-card--2">
+              <span class="elev-level-tag">LEVEL 2</span>
+              <div style="font-size: 16px; font-weight: 700; color: var(--navy-ink);">Flat 2.0 微光浮面</div>
+              <p style="font-size: 13px; color: var(--slate-body); line-height: 1.55;">
+                极轻线性微光泽 + 顶部 1px 40% 白色内高光 + 轻盈冷海蓝投影，赋予按钮与纯蓝顶栏卡清脆浮起感。
+              </p>
+              <span class="spec-pill" style="margin-top: auto; align-self: flex-start;">0 4px 12px shadow-sky</span>
+            </div>
+
+            <div class="elev-card elev-card--3">
+              <span class="elev-level-tag">LEVEL 3</span>
+              <div style="font-size: 16px; font-weight: 700; color: var(--navy-ink);">高透磨砂浮窗层</div>
+              <p style="font-size: 13px; color: var(--slate-body); line-height: 1.55;">
+                92% 磨砂白或 82% 暗蓝灰浮层叠加 12px 背景模糊与深景阴影，用于切角主信息卡、顶栏与浮窗。
+              </p>
+              <span class="spec-pill" style="margin-top: auto; align-self: flex-start;">blur(12px) · 0 10px 24px</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 04: TYPOGRAPHY SCALE & GEOMETRIC MICRO-MOTIFS
+         ====================================================================== -->
+    <section id="typography" class="section-block section-block--tinted">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__left">
+            <div class="eyebrow-slash">
+              <span>04</span>
+              <span class="eyebrow-slash__bars">///</span>
+              <span>TYPOGRAPHY &amp; GEOMETRIC MICRO-MOTIFS</span>
+            </div>
+            <h2 class="heading-xl">高跳跃率杂志排印与几何微件实验室</h2>
+            <p class="section-lead">
+              采用几何无衬线西文（Jost，开源替代 Futura PT）与现代宽字面中文黑体（Noto Sans SC）协同排布，通过超大空心描边展示字与紧凑斜杠眉标拉开清晰的视觉层次。
+            </p>
+          </div>
+          <div class="counter-num">
+            <span>04</span>
+            <span class="counter-num__slash">/</span>
+            <span class="counter-num__total">05</span>
+          </div>
+        </div>
+
+        <!-- Full Typography Scale Ladder -->
+        <div class="type-ladder">
+          <div class="type-row">
+            <div>
+              <div class="type-row__token">display-outline</div>
+              <div class="type-row__font">Jost Bold (Futura PT sub)</div>
+            </div>
+            <div class="display-outline" style="font-size: clamp(38px, 5vw, 64px);">SKYLINE 2.0</div>
+            <div class="type-row__specs">
+              <span class="spec-pill">64px</span>
+              <span class="spec-pill">700</span>
+              <span class="spec-pill">LH 0.95</span>
+              <span class="spec-pill">0.04em</span>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div>
+              <div class="type-row__token">display-hero</div>
+              <div class="type-row__font">Jost Bold</div>
+            </div>
+            <div class="display-hero" style="font-size: clamp(32px, 4vw, 48px); margin-top: 0;">DYNAMIC SLANT</div>
+            <div class="type-row__specs">
+              <span class="spec-pill">48px</span>
+              <span class="spec-pill">700</span>
+              <span class="spec-pill">LH 1.1</span>
+              <span class="spec-pill">0.03em</span>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div>
+              <div class="type-row__token">heading-xl</div>
+              <div class="type-row__font">Noto Sans SC Bold</div>
+            </div>
+            <div style="font-size: 32px; font-weight: 700; line-height: 1.25; letter-spacing: 0.02em; color: var(--navy-ink);">晴空蓝白页面主标题层级</div>
+            <div class="type-row__specs">
+              <span class="spec-pill">32px</span>
+              <span class="spec-pill">700</span>
+              <span class="spec-pill">LH 1.25</span>
+              <span class="spec-pill">0.02em</span>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div>
+              <div class="type-row__token">counter-num</div>
+              <div class="type-row__font">Jost Bold</div>
+            </div>
+            <div class="counter-num">
+              <span>04</span><span class="counter-num__slash">/</span><span class="counter-num__total">05</span>
+              <span style="margin-left: 16px; color: var(--azure-action);">98.4%</span>
+            </div>
+            <div class="type-row__specs">
+              <span class="spec-pill">24px</span>
+              <span class="spec-pill">700</span>
+              <span class="spec-pill">LH 1.1</span>
+              <span class="spec-pill">0.05em</span>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div>
+              <div class="type-row__token">heading-lg / heading-md</div>
+              <div class="type-row__font">Noto Sans SC Bold</div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span style="font-size: 22px; font-weight: 700; line-height: 1.35; letter-spacing: 0.02em;">区块大标题与平板浮窗标题（22px）</span>
+              <span style="font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: 0.01em; color: var(--azure-action);">卡片纯蓝标题栏与小节标题（18px）</span>
+            </div>
+            <div class="type-row__specs">
+              <span class="spec-pill">22px / 18px</span>
+              <span class="spec-pill">700</span>
+              <span class="spec-pill">1.35 / 1.4</span>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div>
+              <div class="type-row__token">body-strong / body-md</div>
+              <div class="type-row__font">Noto Sans SC Bold / Regular</div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span style="font-size: 16px; font-weight: 700; line-height: 1.5;">重点列表标题与强调句采用深蓝墨字 #263952 保证清晰锚点。</span>
+              <span style="font-size: 15px; font-weight: 400; line-height: 1.65; color: var(--slate-body);">标准正文段落使用蓝灰常规正文 #4a5e78 与 1.65 舒展行高，在磨砂白卡片与浅冰蓝底面上呈现清澈透气的阅读节奏。</span>
+            </div>
+            <div class="type-row__specs">
+              <span class="spec-pill">16px / 15px</span>
+              <span class="spec-pill">700 / 400</span>
+              <span class="spec-pill">1.5 / 1.65</span>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div>
+              <div class="type-row__token">eyebrow-slash / badge / caption</div>
+              <div class="type-row__font">Jost SemiBold + Noto Sans SC</div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px;">
+              <span class="eyebrow-slash" style="margin-bottom: 0;">SYSTEM <span class="eyebrow-slash__bars">///</span> OVERVIEW</span>
+              <span class="badge-sky-pill">12px 胶囊微标</span>
+              <span style="font-size: 12px; color: var(--slate-muted); letter-spacing: 0.02em;">12px 蓝灰浅辅字 · 时间戳与页脚微注</span>
+            </div>
+            <div class="type-row__specs">
+              <span class="spec-pill">13px / 12px</span>
+              <span class="spec-pill">600 / 700 / 400</span>
+              <span class="spec-pill">0.1em / 0.02em</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Slant & Geometric Micro-Motifs Lab -->
+        <div class="motifs-grid">
+          <!-- Interactive Slant & Counter-Skew Lab (Wide 2-col) -->
+          <div class="motif-card motif-card--wide">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+              <div>
+                <div style="font-size: 16px; font-weight: 700; color: var(--navy-ink);">外斜内正阅读守则实验室（Standard Dynamic Slant）</div>
+                <div style="font-size: 13px; color: var(--slate-muted); margin-top: 2px;">拖动滑块测试斜率区间，并切换反向校正开关直观对比文字清晰度。</div>
+              </div>
+              <button type="button" class="btn-pill-outline" id="resetSlantBtn" style="height: 32px; padding: 0 14px; font-size: 12px;">重置 -12°</button>
+            </div>
+
+            <div class="slant-lab-stage">
+              <div class="slant-demo-box" id="slantDemoBox" style="transform: skewX(-12deg);">
+                <span class="slant-demo-box__label" id="slantDemoLabel" style="transform: skewX(12deg);">核心推进动作 CONFIRM</span>
+              </div>
+
+              <div class="slant-demo-box" id="slantDemoBox2" style="background-color: var(--azure-action); background-image: var(--mosaic-btn-dark); color: var(--on-dark); transform: skewX(-12deg);">
+                <span class="slant-demo-box__label" id="slantDemoLabel2" style="transform: skewX(12deg);">系统标准标签 TAB</span>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+              <label style="display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--navy-ink); flex: 1; min-width: 220px;">
+                <span>外框斜率：</span>
+                <input type="range" id="slantRange" min="-15" max="-6" step="1" value="-12" style="flex: 1; accent-color: var(--azure-action);">
+                <code id="slantAngleReadout">-12deg</code>
+              </label>
+
+              <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--navy-ink); cursor: pointer;">
+                <input type="checkbox" id="counterSkewToggle" checked style="accent-color: var(--azure-action); width: 16px; height: 16px;">
+                <span>启用内文反向回正（+12°）</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Hollow Triangles, Orbital Ring & Hexagon -->
+          <div class="motif-card">
+            <div style="font-size: 16px; font-weight: 700; color: var(--navy-ink);">空心三角、同心环与六边形</div>
+            <p style="font-size: 13px; color: var(--slate-body); line-height: 1.5;">
+              等边空心三角（◁ / ▷ / ∇）呼应全站三角形母题；图标或徽章矩阵可选圆角正六边形裁切。
+            </p>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; background: var(--surface-ice); border-radius: var(--rounded-sm); border: 1px solid var(--border-hairline);">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <button type="button" class="icon-circle-utility" id="pagerPrevBtn" aria-label="上一页" style="width: 34px; height: 34px; color: var(--azure-brand);">◁</button>
+                <span id="pagerCounter" style="font-family: var(--font-display); font-weight: 700; font-size: 16px; min-width: 52px; text-align: center;">01 / 04</span>
+                <button type="button" class="icon-circle-utility" id="pagerNextBtn" aria-label="下一页" style="width: 34px; height: 34px; color: var(--azure-brand);">▷</button>
+              </div>
+              <div class="hex-chip" title="Optional Hexagon Clip">HEX</div>
+            </div>
+            <div style="font-size: 12px; color: var(--slate-muted);">点击左右空心三角翻页器测试交互反馈</div>
+          </div>
+
+          <!-- Border Radius Scale (Full Width 3-col span on desktop) -->
+          <div class="motif-card" style="grid-column: 1 / -1;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+              <div>
+                <div style="font-size: 16px; font-weight: 700; color: var(--navy-ink);">圆角几何阶梯（Border Radius Scale）</div>
+                <div style="font-size: 13px; color: var(--slate-muted);">统一 6px 微圆角倾斜钮 + 10px 磨砂信息卡 + 9999px 极简胶囊与正圆工具键。</div>
+              </div>
+              <div class="divider-hatch-cyan divider-hatch-cyan--short" aria-hidden="true"></div>
+            </div>
+
+            <div class="radius-strip">
+              <div class="radius-item">
+                <div class="radius-sample" style="border-radius: 0px;"></div>
+                <code style="font-size: 11px;">none · 0px</code>
+                <span style="font-size: 11px; color: var(--slate-muted);">顶栏 / 蓝条 / 斜杠</span>
+              </div>
+              <div class="radius-item">
+                <div class="radius-sample" style="border-radius: 4px;"></div>
+                <code style="font-size: 11px;">xs · 4px</code>
+                <span style="font-size: 11px; color: var(--slate-muted);">倾斜标签 / 棋盘格</span>
+              </div>
+              <div class="radius-item">
+                <div class="radius-sample" style="border-radius: 6px;"></div>
+                <code style="font-size: 11px;">sm · 6px</code>
+                <span style="font-size: 11px; color: var(--slate-muted);">倾斜主钮 / 输入框</span>
+              </div>
+              <div class="radius-item">
+                <div class="radius-sample" style="border-radius: 10px;"></div>
+                <code style="font-size: 11px;">md · 10px</code>
+                <span style="font-size: 11px; color: var(--slate-muted);">磨砂卡 / 浮窗面板</span>
+              </div>
+              <div class="radius-item">
+                <div class="radius-sample" style="border-radius: 14px;"></div>
+                <code style="font-size: 11px;">lg · 14px</code>
+                <span style="font-size: 11px; color: var(--slate-muted);">专题横幅 / 弹窗</span>
+              </div>
+              <div class="radius-item">
+                <div class="radius-sample" style="border-radius: 9999px;"></div>
+                <code style="font-size: 11px;">full · 9999px</code>
+                <span style="font-size: 11px; color: var(--slate-muted);">胶囊键 / 工具圆钮</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 05: INTERACTIVE COMPONENT MATRIX
+         ====================================================================== -->
+    <section id="components" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__left">
+            <div class="eyebrow-slash">
+              <span>05</span>
+              <span class="eyebrow-slash__bars">///</span>
+              <span>INTERACTIVE COMPONENT MATRIX</span>
+            </div>
+            <h2 class="heading-xl">通用交互组件矩阵与间距标尺</h2>
+            <p class="section-lead">
+              所有按钮、标签、表单输入框、徽章与消息面板均为 100% 可直接交互的通用原语，完整遵循 WCAG 触控尺寸（40px–46px）与悬停隔离规范。
+            </p>
+          </div>
+          <div class="counter-num">
+            <span>05</span>
+            <span class="counter-num__slash">/</span>
+            <span class="counter-num__total">05</span>
+          </div>
+        </div>
+
+        <div class="component-matrix">
+          <!-- Panel A: All 6 Button Variants -->
+          <div class="matrix-panel">
+            <div>
+              <div class="bevel-card-title" style="margin-bottom: 4px;">按钮与正圆工具键家族（6 种原语）</div>
+              <div style="font-size: 13px; color: var(--slate-muted);">所有倾斜按钮均内置极淡等边三角晶面与顶部 40% 微光边。</div>
+            </div>
+
+            <div class="demo-row">
+              <button type="button" class="btn-skew btn-skew--yellow" data-demo-action="button-skew-yellow（高能确认主行动）">
+                <span class="btn-skew__inner">确认执行</span>
+              </button>
+              <button type="button" class="btn-skew btn-skew--azure" data-demo-action="button-skew-azure（蔚蓝系统主操作）">
+                <span class="btn-skew__inner">进入模块</span>
+              </button>
+              <button type="button" class="btn-skew btn-skew--white" data-demo-action="button-skew-white（晴空白次级动作）">
+                <span class="btn-skew__inner">返回上一步</span>
+              </button>
+            </div>
+
+            <div class="demo-row">
+              <button type="button" class="btn-skew btn-skew--rose" data-demo-action="button-skew-rose（玫红精选高亮入口）">
+                <span class="btn-skew__inner">FEATURED 精选</span>
+              </button>
+              <button type="button" class="btn-pill-outline" data-demo-action="button-pill-outline（胶囊线框跳转键）">
+                <span>VIEW MORE</span>
+                <span class="btn-pill-outline__tri" aria-hidden="true">▷</span>
+              </button>
+            </div>
+
+            <div class="demo-row" style="padding-top: 8px; border-top: 1px solid var(--border-hairline);">
+              <span style="font-size: 12px; font-weight: 700; color: var(--slate-muted); margin-right: 4px;">icon-circle-utility (40px / 44px):</span>
+              <button type="button" class="icon-circle-utility" data-demo-action="正圆搜索工具键" aria-label="搜索工具">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </button>
+              <button type="button" class="icon-circle-utility" data-demo-action="正圆刷新工具键" aria-label="刷新工具">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              </button>
+              <button type="button" class="icon-circle-utility" data-demo-action="正圆分享工具键" aria-label="分享工具">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              </button>
+              <button type="button" class="icon-circle-utility" data-demo-action="正圆设置工具键" aria-label="设置工具">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </button>
+            </div>
+
+            <div class="action-readout">
+              <span>最近交互事件：<strong id="actionLogText" style="color: var(--navy-ink);">点击任意按钮查看原语反馈</strong></span>
+              <span class="badge-sky-pill" id="actionLogCount">0 次</span>
+            </div>
+          </div>
+
+          <!-- Panel B: Inputs, Validation, Tabs & Badges -->
+          <div class="matrix-panel">
+            <div>
+              <div class="bevel-card-title" style="margin-bottom: 4px;">冰蓝输入框、倾斜标签与状态微标</div>
+              <div style="font-size: 13px; color: var(--slate-muted);">聚焦输入框可观察纯白高亮底面与 2px 标志蔚蓝聚焦框。</div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field-group">
+                <label class="field-label" for="demoInputDefault">项目标识符（默认 / 聚焦）</label>
+                <input id="demoInputDefault" type="text" class="text-input-sky" placeholder="输入模块名称，例如 grid-system">
+                <span class="field-hint">44px 高度 · #f4f8fc 冰蓝底</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="demoInputState">实时校验状态测试</label>
+                <input id="demoInputState" type="text" class="text-input-sky is-success" value="aero-slant-v1.0" aria-describedby="stateHint">
+                <span class="field-hint" id="stateHint" style="color: #117550;">校验通过 · 可点击下方按钮切换告警态</span>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+              <div class="tab-skew-group" role="tablist" aria-label="切换输入框校验态">
+                <button type="button" class="tab-skew" data-input-state="default"><span class="tab-skew__inner">默认态</span></button>
+                <button type="button" class="tab-skew is-active" data-input-state="success"><span class="tab-skew__inner">通过态</span></button>
+                <button type="button" class="tab-skew" data-input-state="error"><span class="tab-skew__inner">错误态</span></button>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border-hairline);">
+              <span class="badge-sky-pill">NEWS 资讯胶囊</span>
+              <span class="badge-rose-tag">NEW 重要角标</span>
+              <span class="badge-semantic badge-semantic--success">● ONLINE 正常</span>
+              <span class="badge-semantic badge-semantic--error">▲ ALERT 异常</span>
+            </div>
+
+            <div class="panel-rose-message" id="demoNoticePanel">
+              <div>
+                <strong>系统提示：</strong>柔粉消息面板适合承载非阻断式公告或更新说明，点击右侧可演练收起与恢复。
+              </div>
+              <button type="button" class="icon-circle-utility" id="dismissNoticeBtn" aria-label="收起提示条" style="width: 32px; height: 32px; background: rgba(255,255,255,0.85);">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+            <button type="button" class="btn-pill-outline" id="restoreNoticeBtn" style="display: none; align-self: flex-start;">恢复柔粉消息面板 ▷</button>
+          </div>
+
+          <!-- Panel C: Full-Width 8px Spacing Rhythm Ruler -->
+          <div class="matrix-panel matrix-panel--full">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+              <div>
+                <div class="bevel-card-title" style="margin-bottom: 4px;">8px 间距节奏标尺（Spacing Scale）</div>
+                <div style="font-size: 13px; color: var(--slate-muted);">以 8px 为基准节拍、4px 作倾斜按钮水平微调，大面积留白营造被阳光照亮的洁净空气感。</div>
+              </div>
+              <button type="button" class="btn-skew btn-skew--azure" id="matrixOpenModalBtn" style="height: 40px; padding: 0 22px;">
+                <span class="btn-skew__inner" style="font-size: 14px;">查看完整 :root CSS 令牌</span>
+              </button>
+            </div>
+
+            <div class="spacing-ruler">
+              <div class="spacing-bar-row"><code>spacing.xxs</code><span style="font-family: var(--font-mono); font-size: 12px; color: var(--slate-muted);">4px</span><div class="spacing-bar-track"><div class="spacing-bar-fill" style="width: 4.5%;"></div></div></div>
+              <div class="spacing-bar-row"><code>spacing.xs</code><span style="font-family: var(--font-mono); font-size: 12px; color: var(--slate-muted);">8px</span><div class="spacing-bar-track"><div class="spacing-bar-fill" style="width: 9%;"></div></div></div>
+              <div class="spacing-bar-row"><code>spacing.sm</code><span style="font-family: var(--font-mono); font-size: 12px; color: var(--slate-muted);">12px</span><div class="spacing-bar-track"><div class="spacing-bar-fill" style="width: 13.6%;"></div></div></div>
+              <div class="spacing-bar-row"><code>spacing.md</code><span style="font-family: var(--font-mono); font-size: 12px; color: var(--slate-muted);">16px</span><div class="spacing-bar-track"><div class="spacing-bar-fill" style="width: 18.2%;"></div></div></div>
+              <div class="spacing-bar-row"><code>spacing.lg</code><span style="font-family: var(--font-mono); font-size: 12px; color: var(--slate-muted);">24px</span><div class="spacing-bar-track"><div class="spacing-bar-fill" style="width: 27.3%;"></div></div></div>
+              <div class="spacing-bar-row"><code>spacing.xl</code><span style="font-family: var(--font-mono); font-size: 12px; color: var(--slate-muted);">32px</span><div class="spacing-bar-track"><div class="spacing-bar-fill" style="width: 36.4%;"></div></div></div>
+              <div class="spacing-bar-row"><code>spacing.xxl</code><span style="font-family: var(--font-mono); font-size: 12px; color: var(--slate-muted);">48px</span><div class="spacing-bar-track"><div class="spacing-bar-fill" style="width: 54.5%;"></div></div></div>
+              <div class="spacing-bar-row"><code>spacing.section</code><span style="font-family: var(--font-mono); font-size: 12px; color: var(--slate-muted);">88px</span><div class="spacing-bar-track"><div class="spacing-bar-fill" style="width: 100%;"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER (footer-section — Pure White + Pipe Links + Crosshair Alignment Row)
+       ======================================================================== -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="footer-brand-row">
+        <svg width="24" height="24" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <polygon points="8,4 34,4 28,32 2,32" fill="#0c72d6"/>
+          <polygon points="22,7 31,7 26,20" fill="#ffe135"/>
+        </svg>
+        <span>AERO SLANT // FLAT DESIGN 2.0 SPECIFICATION</span>
+      </div>
+
+      <nav class="footer-links" aria-label="页脚快速导航">
+        <a href="#overview">系统概览</a>
+        <span class="footer-links__sep" aria-hidden="true">|</span>
+        <a href="#layout">版式与卡片原语</a>
+        <span class="footer-links__sep" aria-hidden="true">|</span>
+        <a href="#colors">晴空色板与层级</a>
+        <span class="footer-links__sep" aria-hidden="true">|</span>
+        <a href="#typography">排印与几何微件</a>
+        <span class="footer-links__sep" aria-hidden="true">|</span>
+        <a href="#components">组件矩阵</a>
+        <span class="footer-links__sep" aria-hidden="true">|</span>
+        <a href="#overview" id="footerOpenTokenLink">导出 CSS 令牌</a>
+      </nav>
+
+      <p class="footer-caption">
+        Content-Agnostic Daylight Sky-Azure &amp; Dynamic Slant UI Showcase · 100% Pure Design Specification · Open-Source Fonts: Jost &amp; Noto Sans SC
+      </p>
+
+      <div class="footer-crosshairs" aria-hidden="true">
+        <span>+</span><span>+</span><span>+</span><span>+</span><span>+</span><span>+</span><span>+</span><span>+</span><span>+</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       INTERACTIVE TOKEN EXPORT MODAL (CSS :root + JSON)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="tokenModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="tokenModalTitle" aria-hidden="true">
+    <div class="token-modal">
+      <div class="divider-hatch-cyan" aria-hidden="true"></div>
+      <div class="token-modal__head">
+        <div>
+          <div class="eyebrow-slash" style="margin-bottom: 2px;">DESIGN TOKENS /// EXPORT</div>
+          <h3 class="heading-lg" id="tokenModalTitle">完整设计令牌代码导出</h3>
+        </div>
+        <button type="button" class="icon-circle-utility" id="closeTokenModalBtn" aria-label="关闭令牌弹窗">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="token-modal__toolbar">
+        <div class="tab-skew-group" role="tablist" aria-label="切换导出格式">
+          <button type="button" class="tab-skew is-active" role="tab" aria-selected="true" data-export-format="css">
+            <span class="tab-skew__inner">CSS :root 变量</span>
+          </button>
+          <button type="button" class="tab-skew" role="tab" aria-selected="false" data-export-format="json">
+            <span class="tab-skew__inner">JSON Token 字典</span>
+          </button>
+        </div>
+
+        <button type="button" class="btn-skew btn-skew--yellow" id="copyAllTokensBtn" style="height: 38px; padding: 0 20px;">
+          <span class="btn-skew__inner" style="font-size: 13px;">一键复制全部令牌</span>
+        </button>
+      </div>
+
+      <div class="token-modal__body">
+        <pre class="token-modal__pre" id="tokenExportCode"></pre>
+      </div>
+
+      <div class="token-modal__foot">
+        <span style="font-size: 12px; color: var(--slate-muted);">包含全部 31 项色彩、字体栈、6 级圆角、8 级间距与标准斜率变量</span>
+        <button type="button" class="btn-pill-outline" id="closeTokenModalFootBtn" style="height: 34px; padding: 0 18px; font-size: 12px;">关闭窗口</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Host -->
+  <div class="toast-host" aria-live="polite" aria-atomic="true">
+    <div class="sky-toast" id="skyToast">
+      <span class="sky-toast__inner" id="skyToastText">已复制到剪贴板</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         Toast Notification Utility
+         ---------------------------------------------------------------------- */
+      const toastEl = document.getElementById('skyToast');
+      const toastTextEl = document.getElementById('skyToastText');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastTextEl.textContent = message;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-visible');
+        }, 2300);
+      }
+
+      function copyToClipboard(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(label || ('已复制：' + text));
+          }).catch(function () {
+            fallbackCopy(text, label);
+          });
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(label || ('已复制：' + text));
+        } catch (err) {
+          showToast('请手动复制：' + text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* ----------------------------------------------------------------------
+         Navbar Dual-Mode Toggle (primary-nav-light / primary-nav-dark)
+         ---------------------------------------------------------------------- */
+      const primaryNav = document.getElementById('primaryNav');
+      const toggleNavThemeBtn = document.getElementById('toggleNavThemeBtn');
+      const navThemeIcon = document.getElementById('navThemeIcon');
+
+      toggleNavThemeBtn.addEventListener('click', function () {
+        const isDark = primaryNav.classList.toggle('is-dark');
+        if (isDark) {
+          navThemeIcon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+          showToast('顶栏已切换：暗蓝灰半透模式（primary-nav-dark）');
+        } else {
+          navThemeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+          showToast('顶栏已切换：磨砂晴空白模式（primary-nav-light）');
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         Mobile Stacked Card Drawer
+         ---------------------------------------------------------------------- */
+      const openDrawerBtn = document.getElementById('openDrawerBtn');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+      function setDrawerOpen(open) {
+        mobileDrawer.classList.toggle('is-open', open);
+        drawerBackdrop.classList.toggle('is-open', open);
+        mobileDrawer.setAttribute('aria-hidden', String(!open));
+        openDrawerBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      openDrawerBtn.addEventListener('click', function () { setDrawerOpen(true); });
+      closeDrawerBtn.addEventListener('click', function () { setDrawerOpen(false); });
+      drawerBackdrop.addEventListener('click', function () { setDrawerOpen(false); });
+
+      mobileDrawer.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () { setDrawerOpen(false); });
+      });
+
+      /* ----------------------------------------------------------------------
+         Active Scroll Spy + Fractional Counter Sync (01 / 05 .. 05 / 05)
+         ---------------------------------------------------------------------- */
+      const sectionOrder = ['overview', 'layout', 'colors', 'typography', 'components'];
+      const sections = sectionOrder.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+      const navLinks = document.querySelectorAll('.primary-nav__link');
+      const drawerLinks = document.querySelectorAll('.drawer-card-link');
+      const navCounterCurrent = document.getElementById('navCounterCurrent');
+
+      function setActiveSection(id) {
+        const idx = sectionOrder.indexOf(id);
+        if (idx !== -1 && navCounterCurrent) {
+          navCounterCurrent.textContent = '0' + (idx + 1);
+        }
+        navLinks.forEach(function (link) {
+          link.classList.toggle('is-active', link.getAttribute('data-section') === id);
+        });
+        drawerLinks.forEach(function (link) {
+          link.classList.toggle('is-active', link.getAttribute('data-section') === id);
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActiveSection(entry.target.id);
+            }
+          });
+        }, {
+          rootMargin: '-25% 0px -55% 0px',
+          threshold: 0.05
+        });
+
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      /* ----------------------------------------------------------------------
+         Hero Interactive Live Specimen (Tri-Color Semantic + Texture Toggle)
+         ---------------------------------------------------------------------- */
+      const specimenPresets = {
+        azure: {
+          boxClass: 'mode-azure',
+          badge: 'SYSTEM ORDER // #0c72d6',
+          contrast: 'AA 4.69:1',
+          desc: '蔚蓝系负责常规秩序、激活标签与纯蓝顶栏；叠加 6%–10% 低对比度等边三角晶面，使 Flat 2.0 色块呈现通透轻盈的压克力层次。',
+          line: '#0c72d6',
+          area: '#128afa',
+          node2: '#ffe135'
+        },
+        yellow: {
+          boxClass: 'mode-yellow',
+          badge: 'CORE ACTION // #ffe135',
+          contrast: 'AAA 12.1:1',
+          desc: '高能确认黄承载最核心的行动推进按钮与视觉锚点，在晴空白画布上只需极小面积即可瞬间引导点击流向（强制配 #142136 深靛黑字）。',
+          line: '#c49b00',
+          area: '#ffe135',
+          node2: '#0c72d6'
+        },
+        rose: {
+          boxClass: 'mode-rose',
+          badge: 'POP HIGHLIGHT // #cc3d60',
+          contrast: 'AA 4.74:1',
+          desc: '潮流柔粉与高对比玫红在理性冷静的蓝白秩序中扮演破冰者，专用于精选入口、角标提示与温和沟通面板。',
+          line: '#cc3d60',
+          area: '#fb8e9c',
+          node2: '#1ea7fd'
+        }
+      };
+
+      const heroSpecimenBox = document.getElementById('heroSpecimenBox');
+      const specimenBadge = document.getElementById('specimenBadge');
+      const specimenContrastBadge = document.getElementById('specimenContrastBadge');
+      const specimenDesc = document.getElementById('specimenDesc');
+      const specimenLine = document.getElementById('specimenLine');
+      const specimenArea = document.getElementById('specimenArea');
+      const specimenNode1 = document.getElementById('specimenNode1');
+      const specimenNode2 = document.getElementById('specimenNode2');
+      const toggleSpecimenTexture = document.getElementById('toggleSpecimenTexture');
+
+      document.querySelectorAll('[data-specimen-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const mode = btn.getAttribute('data-specimen-mode');
+          const cfg = specimenPresets[mode];
+          if (!cfg) return;
+
+          document.querySelectorAll('[data-specimen-mode]').forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+
+          heroSpecimenBox.classList.remove('mode-azure', 'mode-yellow', 'mode-rose');
+          heroSpecimenBox.classList.add(cfg.boxClass);
+          specimenBadge.textContent = cfg.badge;
+          specimenContrastBadge.textContent = cfg.contrast;
+          specimenDesc.textContent = cfg.desc;
+          specimenLine.setAttribute('stroke', cfg.line);
+          specimenArea.setAttribute('fill', cfg.area);
+          specimenNode1.setAttribute('stroke', cfg.line);
+          specimenNode2.setAttribute('fill', cfg.node2);
+        });
+      });
+
+      toggleSpecimenTexture.addEventListener('change', function () {
+        heroSpecimenBox.classList.toggle('no-texture', !toggleSpecimenTexture.checked);
+        showToast(toggleSpecimenTexture.checked ? '已开启低对比三角晶面纹理' : '已关闭三角晶面纹理（对比纯色平涂）');
+      });
+
+      document.getElementById('specimenTriggerBtn').addEventListener('click', function () {
+        showToast('轻阻尼微弹确认反馈已触发（-12° Dynamic Slant）');
+      });
+
+      /* ----------------------------------------------------------------------
+         Section 02: Layout Paradigm Tabs + Slant Wipe + Tablet & Checkerboard
+         ---------------------------------------------------------------------- */
+      const layoutWipeOverlay = document.getElementById('layoutWipeOverlay');
+      document.querySelectorAll('[data-layout-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetId = 'panel-' + btn.getAttribute('data-layout-tab');
+          document.querySelectorAll('[data-layout-tab]').forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+
+          layoutWipeOverlay.classList.remove('is-wiping');
+          void layoutWipeOverlay.offsetWidth;
+          layoutWipeOverlay.classList.add('is-wiping');
+
+          document.querySelectorAll('.layout-panel').forEach(function (panel) {
+            panel.classList.toggle('is-active', panel.id === targetId);
+          });
+        });
+      });
+
+      const tabletSpecs = [
+        {
+          title: '高对比文字层级（On-Dark）',
+          tag: 'CONTRAST 13.8:1',
+          desc: '暗蓝灰半透面板用于媒体轮播带、配置检视器或对比展示区。核心文字使用纯白 #ffffff，辅助说明与时间戳使用浅蓝灰 #b8c7d9，搭配 1px rgba(255,255,255,0.16) 细描边维持精密终端质感。',
+          m1: '#243142', m2: '#ffffff', m3: '16% White'
+        },
+        {
+          title: '顶部天蓝斜杠锚定带（divider-hatch-cyan）',
+          tag: 'HEIGHT 6PX',
+          desc: '在暗色平板容器顶端铺设一条 6px 45° 天蓝平行斜杠带，将亮色晴空语言自然衔接至深色浮窗，形成鲜明的视觉识别锚点。',
+          m1: '#1ea7fd', m2: '45deg Hatch', m3: '0px Radius'
+        },
+        {
+          title: '窄屏自适应降级策略',
+          tag: 'MOBILE <= 767PX',
+          desc: '当进入移动端窄屏视口时，复杂的暗色双栏浮窗可自动折叠为垂直流式卡片，或直接转为户外高可读性的蓝白交替棋盘格列表。',
+          m1: '#78d6ff', m2: '#142136', m3: '2-Col Grid'
+        }
+      ];
+
+      document.querySelectorAll('[data-tablet-item]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const item = tabletSpecs[Number(btn.getAttribute('data-tablet-item'))];
+          if (!item) return;
+          document.querySelectorAll('[data-tablet-item]').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          document.getElementById('tabletDetailTitle').textContent = item.title;
+          document.getElementById('tabletDetailTag').textContent = item.tag;
+          document.getElementById('tabletDetailDesc').textContent = item.desc;
+          document.getElementById('tabletMeta1').textContent = item.m1;
+          document.getElementById('tabletMeta2').textContent = item.m2;
+          document.getElementById('tabletMeta3').textContent = item.m3;
+        });
+      });
+
+      document.querySelectorAll('#checkerGrid .card-checker').forEach(function (card) {
+        card.addEventListener('click', function () {
+          document.querySelectorAll('#checkerGrid .card-checker').forEach(function (c) {
+            c.classList.toggle('is-selected', c === card);
+          });
+          showToast('已选中棋盘格单元 TILE // ' + card.getAttribute('data-checker'));
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         Section 03: Color Category Filters & Click-to-Copy Swatches
+         ---------------------------------------------------------------------- */
+      const swatchCards = document.querySelectorAll('#swatchGrid .swatch-card');
+
+      document.querySelectorAll('[data-color-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const cat = btn.getAttribute('data-color-filter');
+          document.querySelectorAll('[data-color-filter]').forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+
+          swatchCards.forEach(function (card) {
+            const match = cat === 'all' || card.getAttribute('data-category') === cat;
+            card.classList.toggle('is-hidden', !match);
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const val = btn.getAttribute('data-copy');
+          const token = btn.getAttribute('data-token');
+          copyToClipboard(val, '已复制 ' + token + ' : ' + val);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         Section 04: Interactive Slant Lab & Hollow Triangle Pager
+         ---------------------------------------------------------------------- */
+      const slantRange = document.getElementById('slantRange');
+      const slantAngleReadout = document.getElementById('slantAngleReadout');
+      const counterSkewToggle = document.getElementById('counterSkewToggle');
+      const slantDemoBox = document.getElementById('slantDemoBox');
+      const slantDemoLabel = document.getElementById('slantDemoLabel');
+      const slantDemoBox2 = document.getElementById('slantDemoBox2');
+      const slantDemoLabel2 = document.getElementById('slantDemoLabel2');
+
+      function updateSlantDemo() {
+        const deg = Number(slantRange.value);
+        const unskew = counterSkewToggle.checked ? -deg : 0;
+        slantAngleReadout.textContent = deg + 'deg';
+        slantDemoBox.style.transform = 'skewX(' + deg + 'deg)';
+        slantDemoBox2.style.transform = 'skewX(' + deg + 'deg)';
+        slantDemoLabel.style.transform = 'skewX(' + unskew + 'deg)';
+        slantDemoLabel2.style.transform = 'skewX(' + unskew + 'deg)';
+      }
+
+      slantRange.addEventListener('input', updateSlantDemo);
+      counterSkewToggle.addEventListener('change', updateSlantDemo);
+      document.getElementById('resetSlantBtn').addEventListener('click', function () {
+        slantRange.value = '-12';
+        counterSkewToggle.checked = true;
+        updateSlantDemo();
+        showToast('已重置为标准 -12° 斜率与 +12° 内文回正');
+      });
+
+      let pagerPage = 1;
+      const pagerCounter = document.getElementById('pagerCounter');
+      document.getElementById('pagerPrevBtn').addEventListener('click', function () {
+        pagerPage = pagerPage > 1 ? pagerPage - 1 : 4;
+        pagerCounter.textContent = '0' + pagerPage + ' / 04';
+      });
+      document.getElementById('pagerNextBtn').addEventListener('click', function () {
+        pagerPage = pagerPage < 4 ? pagerPage + 1 : 1;
+        pagerCounter.textContent = '0' + pagerPage + ' / 04';
+      });
+
+      /* ----------------------------------------------------------------------
+         Section 05: Interactive Component Matrix Controls
+         ---------------------------------------------------------------------- */
+      let actionClicks = 0;
+      const actionLogText = document.getElementById('actionLogText');
+      const actionLogCount = document.getElementById('actionLogCount');
+
+      document.querySelectorAll('[data-demo-action]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          actionClicks += 1;
+          const label = btn.getAttribute('data-demo-action');
+          actionLogText.textContent = label;
+          actionLogCount.textContent = actionClicks + ' 次';
+          showToast('触发交互：' + label);
+        });
+      });
+
+      const demoInputState = document.getElementById('demoInputState');
+      const stateHint = document.getElementById('stateHint');
+
+      document.querySelectorAll('[data-input-state]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const state = btn.getAttribute('data-input-state');
+          document.querySelectorAll('[data-input-state]').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          demoInputState.classList.remove('is-success', 'is-error');
+          if (state === 'success') {
+            demoInputState.classList.add('is-success');
+            stateHint.textContent = '校验通过 · 绿松石语义色 #1da875';
+            stateHint.style.color = '#117550';
+          } else if (state === 'error') {
+            demoInputState.classList.add('is-error');
+            stateHint.textContent = '格式告警 · 珊瑚红语义色 #e0485a';
+            stateHint.style.color = '#b52a3b';
+          } else {
+            stateHint.textContent = '默认冰蓝底面 · 聚焦时高亮至 #128afa';
+            stateHint.style.color = 'var(--slate-muted)';
+          }
+        });
+      });
+
+      const demoNoticePanel = document.getElementById('demoNoticePanel');
+      const dismissNoticeBtn = document.getElementById('dismissNoticeBtn');
+      const restoreNoticeBtn = document.getElementById('restoreNoticeBtn');
+
+      dismissNoticeBtn.addEventListener('click', function () {
+        demoNoticePanel.style.display = 'none';
+        restoreNoticeBtn.style.display = 'inline-flex';
+      });
+
+      restoreNoticeBtn.addEventListener('click', function () {
+        demoNoticePanel.style.display = 'flex';
+        restoreNoticeBtn.style.display = 'none';
+      });
+
+      /* ----------------------------------------------------------------------
+         Interactive Token Export Modal (CSS :root & JSON)
+         ---------------------------------------------------------------------- */
+      const cssTokensSource = `:root {
+  /* Sky Azure & Brand Blues */
+  --azure-brand: #128afa;
+  --azure-action: #0c72d6;
+  --azure-sky: #1ea7fd;
+  --azure-hover: #4db8ff;
+  --azure-tint: #e3f3ff;
+  --azure-checker: #78d6ff;
+
+  /* Action Yellow & Pop Rose Accents */
+  --action-yellow: #ffe135;
+  --action-yellow-hover: #ffea66;
+  --rose-pastel: #fb8e9c;
+  --rose-action: #cc3d60;
+
+  /* Daylight White & Translucent Slate Surfaces */
+  --canvas-white: #ffffff;
+  --surface-ice: #f4f8fc;
+  --surface-sky-pale: #eaf2fb;
+  --surface-mosaic-grey: #e2ecf6;
+  --surface-frosted-white: rgba(255, 255, 255, 0.92);
+  --surface-slate-dark: #1a2330;
+  --surface-slate-card: #243142;
+  --surface-nav-glass: rgba(22, 31, 44, 0.88);
+  --surface-overlay-dark: rgba(20, 28, 39, 0.82);
+
+  /* Navy Inks, Borders & Semantic */
+  --navy-deep: #142136;
+  --navy-ink: #263952;
+  --slate-body: #4a5e78;
+  --slate-muted: #5e718a;
+  --on-dark: #ffffff;
+  --on-dark-muted: #b8c7d9;
+  --border-sky: #c8dff5;
+  --border-hairline: rgba(38, 57, 82, 0.14);
+  --border-dark: rgba(255, 255, 255, 0.16);
+  --shadow-sky: rgba(31, 47, 70, 0.12);
+  --error: #e0485a;
+  --success: #1da875;
+
+  /* Typography */
+  --font-display: 'Jost', 'Montserrat', sans-serif;
+  --font-sans: 'Noto Sans SC', 'Inter', sans-serif;
+
+  /* Radii */
+  --rounded-none: 0px;
+  --rounded-xs: 4px;
+  --rounded-sm: 6px;
+  --rounded-md: 10px;
+  --rounded-lg: 14px;
+  --rounded-full: 9999px;
+
+  /* Spacing (8px Base Grid) */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  --space-section: 88px;
+
+  /* Dynamic Slant */
+  --skew-deg: -12deg;
+  --unskew-deg: 12deg;
+}`;
+
+      const jsonTokensSource = JSON.stringify({
+        name: 'sky-azure-dynamic-slant-design-system',
+        version: 'alpha',
+        colors: {
+          'azure-brand': '#128afa',
+          'azure-action': '#0c72d6',
+          'azure-sky': '#1ea7fd',
+          'azure-hover': '#4db8ff',
+          'azure-tint': '#e3f3ff',
+          'azure-checker': '#78d6ff',
+          'action-yellow': '#ffe135',
+          'action-yellow-hover': '#ffea66',
+          'rose-pastel': '#fb8e9c',
+          'rose-action': '#cc3d60',
+          'canvas-white': '#ffffff',
+          'surface-ice': '#f4f8fc',
+          'surface-sky-pale': '#eaf2fb',
+          'surface-mosaic-grey': '#e2ecf6',
+          'surface-frosted-white': 'rgba(255,255,255,0.92)',
+          'surface-slate-dark': '#1a2330',
+          'surface-slate-card': '#243142',
+          'surface-nav-glass': 'rgba(22,31,44,0.88)',
+          'surface-overlay-dark': 'rgba(20,28,39,0.82)',
+          'navy-deep': '#142136',
+          'navy-ink': '#263952',
+          'slate-body': '#4a5e78',
+          'slate-muted': '#5e718a',
+          'on-dark': '#ffffff',
+          'on-dark-muted': '#b8c7d9',
+          'border-sky': '#c8dff5',
+          'border-hairline': 'rgba(38,57,82,0.14)',
+          'border-dark': 'rgba(255,255,255,0.16)',
+          'shadow-sky': 'rgba(31,47,70,0.12)',
+          'error': '#e0485a',
+          'success': '#1da875'
+        },
+        rounded: { none: '0px', xs: '4px', sm: '6px', md: '10px', lg: '14px', full: '9999px' },
+        spacing: { xxs: '4px', xs: '8px', sm: '12px', md: '16px', lg: '24px', xl: '32px', xxl: '48px', section: '88px' },
+        slant: { outerSkew: '-12deg', innerCounterSkew: '12deg' }
+      }, null, 2);
+
+      const tokenModalBackdrop = document.getElementById('tokenModalBackdrop');
+      const tokenExportCode = document.getElementById('tokenExportCode');
+      let currentExportFormat = 'css';
+
+      function renderExportCode() {
+        tokenExportCode.textContent = currentExportFormat === 'css' ? cssTokensSource : jsonTokensSource;
+      }
+
+      function setTokenModalOpen(open) {
+        if (open) renderExportCode();
+        tokenModalBackdrop.classList.toggle('is-open', open);
+        tokenModalBackdrop.setAttribute('aria-hidden', String(!open));
+      }
+
+      document.getElementById('openTokenModalBtn').addEventListener('click', function () { setTokenModalOpen(true); });
+      document.getElementById('heroOpenModalBtn').addEventListener('click', function () { setTokenModalOpen(true); });
+      document.getElementById('matrixOpenModalBtn').addEventListener('click', function () { setTokenModalOpen(true); });
+      document.getElementById('footerOpenTokenLink').addEventListener('click', function (e) {
+        e.preventDefault();
+        setTokenModalOpen(true);
+      });
+      document.getElementById('closeTokenModalBtn').addEventListener('click', function () { setTokenModalOpen(false); });
+      document.getElementById('closeTokenModalFootBtn').addEventListener('click', function () { setTokenModalOpen(false); });
+
+      tokenModalBackdrop.addEventListener('click', function (e) {
+        if (e.target === tokenModalBackdrop) setTokenModalOpen(false);
+      });
+
+      document.querySelectorAll('[data-export-format]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentExportFormat = btn.getAttribute('data-export-format');
+          document.querySelectorAll('[data-export-format]').forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          renderExportCode();
+        });
+      });
+
+      document.getElementById('copyAllTokensBtn').addEventListener('click', function () {
+        const payload = currentExportFormat === 'css' ? cssTokensSource : jsonTokensSource;
+        copyToClipboard(payload, '已复制全部 ' + currentExportFormat.toUpperCase() + ' 设计令牌');
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          setTokenModalOpen(false);
+          setDrawerOpen(false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
